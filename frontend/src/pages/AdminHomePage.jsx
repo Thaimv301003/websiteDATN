@@ -60,7 +60,7 @@ const AdminHomePage = () => {
     });
 
     return () => flatpickrInstance.destroy();
-  }, []);
+  }, [dateRange.startDate, dateRange.endDate]);
 
   useEffect(() => {
     const filtered = orders

@@ -83,7 +83,7 @@ const Profile = () => {
         }
       );
       return response.data.valid;
-    } catch (error) {
+    } catch {
       return false;
     }
   };

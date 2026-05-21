@@ -44,7 +44,7 @@ const CollectionPage = () => {
         limit: 12,
       })
     );
-  }, [dispatch, collection, searchParams]);
+  }, [dispatch, collection, searchParams, setSearchParams]);
 
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
 

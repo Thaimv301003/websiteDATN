@@ -52,7 +52,7 @@ const Login = () => {
         <div className="w-full lg:w-96 xl:w-[420px] p-8 lg:p-10 flex flex-col justify-center bg-white">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div className="text-center">
-              <h2 className="text-2xl font-bold text-gray-800">RabbitStore</h2>
+              <h2 className="text-2xl font-bold text-gray-800">TD Fashion</h2>
               <p className="text-lg font-semibold mt-1 text-gray-700">Chào mừng quay lại!</p>
             </div>
 

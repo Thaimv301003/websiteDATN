@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate, useLocation } from "react-router-dom"; // Thêm useLocation
+import { Link, useLocation } from "react-router-dom"; // Thêm useLocation
 import {
   deleteProduct,
   fetchAdminProducts,
@@ -37,7 +37,6 @@ const Notification = ({ message, type = "success", onClose }) => {
 
 const ProductManagement = () => {
   const dispatch = useDispatch();
-  const navigate = useNavigate();
   const location = useLocation(); // Thêm để nhận state
 
   const { products, loading, error } = useSelector((state) => state.adminProducts);

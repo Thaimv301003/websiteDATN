@@ -24,7 +24,7 @@ const AdminSideBar = () => {
     <div className="p-6">
       <div className="mb-6">
         <Link to="/admin" className="text-2xl font-medium">
-          RabbitStore
+          TD Fashion
         </Link>
       </div>
       <h2 className="text-xl font-medium mb-6 text-center">Trang quản trị</h2>

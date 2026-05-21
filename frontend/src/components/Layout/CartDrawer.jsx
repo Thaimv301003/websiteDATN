@@ -62,7 +62,7 @@ const CartDrawer = ({ drawerOpen, toggleCartDrawer }) => {
           // Lỗi đã được xử lý ở Redux
         });
     }
-  }, [drawerOpen, userId, currentGuestId, dispatch]);
+  }, [drawerOpen, userId, guestId, currentGuestId, dispatch]);
 
   const handleCheckout = () => {
     toggleCartDrawer();

@@ -198,15 +198,23 @@ router.post("/:id/finalize", protect, async (req, res) => {
 });
 
 const ZALOPAY_CONFIG = {
-  app_id: "554",
-  key1: "8NdU5pG5R2spGHGhyO99HN1OhD8IQJBn",
-  key2: "uUfsWgfLkRLzq6W2uNXTCxrfxs51auny",
-  endpoint: "https://sb-openapi.zalopay.vn/v2/create",
+  app_id: process.env.ZALOPAY_APP_ID,
+  key1: process.env.ZALOPAY_KEY1,
+  key2: process.env.ZALOPAY_KEY2,
+  endpoint:
+    process.env.ZALOPAY_ENDPOINT || "https://sb-openapi.zalopay.vn/v2/create",
 };
+
+const validateZaloPayConfig = () =>
+  ZALOPAY_CONFIG.app_id && ZALOPAY_CONFIG.key1 && ZALOPAY_CONFIG.key2;
 
 // 1. Tạo link thanh toán ZaloPay (giữ nguyên)
 router.post("/zalopay/create", protect, async (req, res) => {
   try {
+    if (!validateZaloPayConfig()) {
+      return res.status(500).json({ message: "Thiếu cấu hình ZaloPay" });
+    }
+
     const { checkoutId } = req.body;
     if (!checkoutId)
       return res.status(400).json({ message: "Thiếu checkoutId" });
@@ -272,6 +280,13 @@ router.post("/zalopay/create", protect, async (req, res) => {
 // 2. Callback từ ZaloPay → TỰ ĐỘNG tạo Order (không cần frontend gọi finalize nữa)
 router.post("/zalopay/callback", async (req, res) => {
   try {
+    if (!validateZaloPayConfig()) {
+      return res.json({
+        return_code: 0,
+        return_message: "missing zalopay config",
+      });
+    }
+
     const { data, mac } = req.body;
     const calculatedMac = CryptoJS.HmacSHA256(
       data,

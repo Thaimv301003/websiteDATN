@@ -33,7 +33,7 @@ const Navbar = () => {
         {/* Left - Logo */}
         <div>
           <Link to="/" className="text-2xl font-medium -ml-1">
-            RabbitStore
+            TD Fashion
           </Link>
         </div>
         {/* center-navigation Links */}

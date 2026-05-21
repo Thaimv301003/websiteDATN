@@ -1,7 +1,7 @@
 import React from "react";
 import { IoLogoInstagram } from "react-icons/io";
-import { RiTwitchLine, RiTwitterXLine } from "react-icons/ri";
-import { TbBrandMeta } from "react-icons/tb";
+import { RiTwitchLine } from "react-icons/ri";
+import { TbBrandMeta, TbBrandThreads } from "react-icons/tb";
 import { FiPhoneCall } from "react-icons/fi";
 import { Link } from "react-router-dom";
 
@@ -101,7 +101,7 @@ const Footer = () => {
               <TbBrandMeta className="h-5 w-5" />
             </a>
             <a
-              href="https://www.facebook.com"
+              href="https://www.instagram.com"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-gray-600"
@@ -109,18 +109,18 @@ const Footer = () => {
               <IoLogoInstagram className="h-5 w-5" />
             </a>
             <a
-              href="https://www.facebook.com"
+              href="https://www.threads.net"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-gray-600"
             >
-              <RiTwitterXLine className="h-5 w-5" />
+              <TbBrandThreads className="h-5 w-5" />
             </a>
           </div>
           <p className="text-gray-500">Liên lạc với chúng tôi</p>
           <p>
             <FiPhoneCall className="inline-block mr-2" />
-            +84 (033) 412-7892
+            <a href="tel:0965639274" className="hover:underline">0965639274</a>
           </p>
         </div>
       </div>
