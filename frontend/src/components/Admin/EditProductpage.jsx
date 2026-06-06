@@ -14,7 +14,7 @@ const colors = [
 const colorMap = {
   Trắng: "#FFFFFF", Đen: "#000000", "Xanh Dương": "#0000FF", Xám: "#808080",
   "Xanh Đậm": "#003087", "Xanh Nhạt": "#ADD8E6", "Xanh Lá": "#008000",
-  "Xanh Ô" : "#808000", Đỏ: "#FF0000", "Xám Nhạt": "#D3D3D3",
+  "Xanh Ô": "#808000", Đỏ: "#FF0000", "Xám Nhạt": "#D3D3D3",
   "Xám Đậm": "#A9A9A9", "Xanh Lục": "#008000", "Hồng Phấn": "#FFB6C1",
   Be: "#F5F5DC", Nâu: "#A52A2A", "Nâu Nhạt": "#DEB887", Kaki: "#C3B091",
 };
@@ -48,8 +48,8 @@ const EditProductPage = () => {
       setProductData({
         ...selectedProduct,
         gender: selectedProduct.gender === "male" ? "Nam" :
-                selectedProduct.gender === "female" ? "Nữ" :
-                selectedProduct.gender || "",
+          selectedProduct.gender === "female" ? "Nữ" :
+            selectedProduct.gender || "",
         sizes: Array.isArray(selectedProduct.sizes)
           ? [...selectedProduct.sizes].sort((a, b) => sizeOrder.indexOf(a) - sizeOrder.indexOf(b))
           : [],

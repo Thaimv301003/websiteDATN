@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import PayPalButton from "./PayPalButton";
+import VietQRModal from "./VietQRModal";
 import { useDispatch, useSelector } from "react-redux";
 import { createCheckout } from "../../redux/slices/checkoutSlice";
 import axios from "axios";
@@ -13,6 +14,8 @@ const Checkout = () => {
 
   const [checkoutId, setCheckoutId] = useState(null);
   const [showPaymentOptions, setShowPaymentOptions] = useState(false);
+  const [showVietQR, setShowVietQR] = useState(false);
+  const [vietqrCheckoutId, setVietqrCheckoutId] = useState(null);
   const [shippingAddress, setShippingAddress] = useState({
     firstName: "",
     lastName: "",
@@ -144,12 +147,27 @@ const Checkout = () => {
     }
   };
 
+  const handleVietQRPayment = async () => {
+    try {
+      const newCheckoutId = await handleCreateCheckout(
+        { preventDefault: () => {} },
+        "VietQR",
+        "unpaid"
+      );
+      if (!newCheckoutId) throw new Error("Không thể tạo checkout cho VietQR");
+      setVietqrCheckoutId(newCheckoutId);
+      setShowVietQR(true);
+    } catch (err) {
+      alert("Lỗi VietQR: " + err.message);
+    }
+  };
+
   const handleZaloPayPayment = async () => {
     try {
       const checkoutId = await handleCreateCheckout(
         { preventDefault: () => {} },
         "ZaloPay",
-        "paid"
+        "unpaid"
       );
 
       const response = await fetch(
@@ -350,6 +368,14 @@ const Checkout = () => {
               >
                 Thanh toán bằng ZaloPay
               </button>
+
+              {/* THANH TOÁN QR NGÂN HÀNG (VietQR + Sepay) */}
+              <button
+                onClick={handleVietQRPayment}
+                className="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 text-white py-4 rounded-lg font-medium flex items-center justify-center gap-3 hover:opacity-90 transition shadow-lg"
+              >
+                Thanh toán QR ngân hàng (VietQR)
+              </button>
             </div>
             <p className="text-sm text-gray-600 mt-4">
               Thanh toán PayPal sẽ được quy đổi sang USD (ước tính:{" "}
@@ -411,6 +437,14 @@ const Checkout = () => {
           <p>{cart.totalPrice?.toLocaleString("vi-VN")} VND</p>
         </div>
       </div>
+
+      {/* Modal VietQR */}
+      {showVietQR && vietqrCheckoutId && (
+        <VietQRModal
+          checkoutId={vietqrCheckoutId}
+          onClose={() => setShowVietQR(false)}
+        />
+      )}
     </div>
   );
 };

@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import { fetchOrderDetails, cancelOrder } from "../redux/slices/orderSlice";
+import ReviewModal from "../components/Products/ReviewModal";
 
 const OrderDetailsPage = () => {
   const { id } = useParams();
@@ -12,6 +13,7 @@ const OrderDetailsPage = () => {
   const [showCancelModal, setShowCancelModal] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
   const [cancelError, setCancelError] = useState("");
+  const [reviewingItem, setReviewingItem] = useState(null);
 
   const reasons = [
     "Tôi muốn thay đổi sản phẩm",
@@ -134,6 +136,9 @@ const OrderDetailsPage = () => {
                     <th className="py-2 px-3 text-right">Giá</th>
                     <th className="py-2 px-3 text-center">SL</th>
                     <th className="py-2 px-3 text-right">Tổng</th>
+                    {orderDetails.status === "Delivered" && (
+                      <th className="py-2 px-3 text-center">Đánh giá</th>
+                    )}
                   </tr>
                 </thead>
                 <tbody>
@@ -167,6 +172,22 @@ const OrderDetailsPage = () => {
                         <td className="py-2 px-3 text-right">
                           {total.toLocaleString("vi-VN")} ₫
                         </td>
+                        {orderDetails.status === "Delivered" && (
+                          <td className="py-2 px-3 text-center">
+                            {item.isReviewed ? (
+                              <span className="text-green-600 text-xs font-semibold bg-green-50 px-2.5 py-1 rounded-full border border-green-100">
+                                Đã đánh giá
+                              </span>
+                            ) : (
+                              <button
+                                onClick={() => setReviewingItem(item)}
+                                className="bg-yellow-400 text-gray-900 text-xs px-3.5 py-1.5 rounded-lg font-bold hover:bg-yellow-500 transition shadow-sm"
+                              >
+                                Đánh giá
+                              </button>
+                            )}
+                          </td>
+                        )}
                       </tr>
                     );
                   })}
@@ -261,6 +282,21 @@ const OrderDetailsPage = () => {
           </div>
         </div>
       )}
+
+      {/* Modal đánh giá sản phẩm */}
+      {reviewingItem && (
+        <ReviewModal
+          isOpen={!!reviewingItem}
+          onClose={() => setReviewingItem(null)}
+          productId={reviewingItem.productId}
+          productName={reviewingItem.name}
+          orderId={orderDetails._id}
+          onSubmitSuccess={() => {
+            dispatch(fetchOrderDetails(id));
+          }}
+        />
+      )}
+
     </div>
   );
 };

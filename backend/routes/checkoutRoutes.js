@@ -210,20 +210,30 @@ const validateZaloPayConfig = () =>
 
 // 1. Tạo link thanh toán ZaloPay (giữ nguyên)
 router.post("/zalopay/create", protect, async (req, res) => {
+  console.log("POST /api/checkout/zalopay/create hit. checkoutId:", req.body.checkoutId);
   try {
     if (!validateZaloPayConfig()) {
+      console.log("Validation failed: ZaloPay config invalid");
       return res.status(500).json({ message: "Thiếu cấu hình ZaloPay" });
     }
 
     const { checkoutId } = req.body;
-    if (!checkoutId)
+    if (!checkoutId) {
+      console.log("Validation failed: Missing checkoutId");
       return res.status(400).json({ message: "Thiếu checkoutId" });
+    }
 
     const checkout = await Checkout.findById(checkoutId);
-    if (!checkout || checkout.user.toString() !== req.user._id.toString()) {
+    if (!checkout) {
+      console.log("Validation failed: Checkout not found in database for ID", checkoutId);
+      return res.status(404).json({ message: "Checkout không tồn tại" });
+    }
+    if (checkout.user.toString() !== req.user._id.toString()) {
+      console.log("Validation failed: User ID mismatch. Checkout user:", checkout.user, "Request user:", req.user._id);
       return res.status(404).json({ message: "Checkout không tồn tại" });
     }
 
+    console.log("Validation passed, constructing ZaloPay order...");
     const items = checkout.checkoutItems.map((item) => ({
       itemid: item.productId.toString(),
       itemname: item.name,
@@ -265,6 +275,7 @@ router.post("/zalopay/create", protect, async (req, res) => {
     });
 
     const result = await response.json();
+    console.log("ZaloPay response:", result);
 
     if (result.return_code === 1) {
       res.json({ success: true, order_url: result.order_url });
@@ -279,6 +290,7 @@ router.post("/zalopay/create", protect, async (req, res) => {
 
 // 2. Callback từ ZaloPay → TỰ ĐỘNG tạo Order (không cần frontend gọi finalize nữa)
 router.post("/zalopay/callback", async (req, res) => {
+  console.log("ZaloPay callback hit:", req.body);
   try {
     if (!validateZaloPayConfig()) {
       return res.json({
@@ -384,6 +396,243 @@ router.post("/zalopay/callback", async (req, res) => {
   } catch (err) {
     console.error("ZaloPay callback error:", err);
     return res.json({ return_code: 0, return_message: "error" });
+  }
+});
+
+/* =========================================================
+ *  SEPAY + VietQR – Thanh toán bằng QR ngân hàng cá nhân
+ *  Flow:
+ *   1. FE gọi /sepay/create  → BE trả về QR (img.vietqr.io)
+ *      + nội dung chuyển khoản (vd: RABBIT<shortId>)
+ *   2. Khách quét QR bằng app banking → chuyển tiền vào TK của bạn
+ *   3. Bank gửi notification → Sepay → POST /sepay/webhook
+ *      → BE match content + amount → tự động tạo Order
+ *   4. FE poll /sepay/status/:checkoutId mỗi vài giây
+ *      → khi isPaid = true thì redirect sang /my-orders
+ * ======================================================= */
+
+const SEPAY_CONFIG = {
+  bankId: process.env.SEPAY_BANK_ID, // mã BIN (vd: 970422 = MBBank)
+  accountNo: process.env.SEPAY_ACCOUNT_NO,
+  accountName: process.env.SEPAY_ACCOUNT_NAME,
+  apiKey: process.env.SEPAY_API_KEY, // dùng để verify webhook
+  prefix: process.env.SEPAY_PREFIX || "RABBIT",
+};
+
+const validateSepayConfig = () =>
+  SEPAY_CONFIG.bankId && SEPAY_CONFIG.accountNo && SEPAY_CONFIG.accountName;
+
+// Sinh nội dung chuyển khoản unique từ checkoutId
+// Lấy 12 ký tự cuối của ObjectId cho ngắn (vd: RABBITabc123def456)
+const buildTransferContent = (checkoutId) => {
+  return `${SEPAY_CONFIG.prefix}${checkoutId
+    .toString()
+    .slice(-12)
+    .toUpperCase()}`;
+};
+
+// 1. Tạo VietQR cho 1 checkout
+router.post("/sepay/create", protect, async (req, res) => {
+  console.log("POST /api/checkout/sepay/create hit. checkoutId:", req.body.checkoutId);
+  try {
+    if (!validateSepayConfig()) {
+      return res
+        .status(500)
+        .json({ message: "Thiếu cấu hình Sepay/Bank trong .env" });
+    }
+
+    const { checkoutId } = req.body;
+    if (!checkoutId)
+      return res.status(400).json({ message: "Thiếu checkoutId" });
+
+    const checkout = await Checkout.findById(checkoutId);
+    if (!checkout || checkout.user.toString() !== req.user._id.toString()) {
+      return res.status(404).json({ message: "Checkout không tồn tại" });
+    }
+    if (checkout.isFinalized) {
+      return res.status(400).json({ message: "Đơn đã thanh toán" });
+    }
+
+    const content = buildTransferContent(checkoutId);
+    const amount = Math.round(checkout.totalPrice);
+
+    // QR free từ vietqr.io – không cần API key
+    const qrUrl =
+      `https://img.vietqr.io/image/${SEPAY_CONFIG.bankId}-${SEPAY_CONFIG.accountNo}-compact2.png` +
+      `?amount=${amount}` +
+      `&addInfo=${encodeURIComponent(content)}` +
+      `&accountName=${encodeURIComponent(SEPAY_CONFIG.accountName)}`;
+
+    // Lưu lại content để webhook tra ngược
+    checkout.paymentDetails = {
+      ...(checkout.paymentDetails || {}),
+      gateway: "VietQR-Sepay",
+      transferContent: content,
+      bankId: SEPAY_CONFIG.bankId,
+      accountNo: SEPAY_CONFIG.accountNo,
+    };
+    await checkout.save();
+
+    return res.json({
+      success: true,
+      qrUrl,
+      content,
+      amount,
+      bankId: SEPAY_CONFIG.bankId,
+      accountNo: SEPAY_CONFIG.accountNo,
+      accountName: SEPAY_CONFIG.accountName,
+      checkoutId: checkoutId.toString(),
+    });
+  } catch (err) {
+    console.error("Sepay create error:", err);
+    return res.status(500).json({ message: "Server error" });
+  }
+});
+
+// 2. Webhook Sepay gọi vào khi bank báo có tiền
+//    Cấu hình URL này trong dashboard Sepay: https://<BACKEND_URL>/api/checkout/sepay/webhook
+router.post("/sepay/webhook", async (req, res) => {
+  console.log("Sepay webhook hit:", req.body);
+  try {
+    // Verify API key (Sepay gửi header: Authorization: Apikey <key>)
+    if (SEPAY_CONFIG.apiKey) {
+      const authHeader = req.headers.authorization || "";
+      const expected = `Apikey ${SEPAY_CONFIG.apiKey}`;
+      if (authHeader !== expected) {
+        console.log("Sepay webhook: invalid API key");
+        return res.status(401).json({ success: false, message: "Unauthorized" });
+      }
+    }
+
+    const { content, transferAmount, transferType, referenceCode, id } =
+      req.body;
+
+    // Chỉ xử lý tiền vào
+    if (transferType !== "in") {
+      return res.json({ success: true, message: "Ignored outgoing" });
+    }
+    if (!content) {
+      return res.json({ success: true, message: "Empty content" });
+    }
+
+    // Tách shortId từ content (bank có thể chèn thêm text trước/sau)
+    const prefix = SEPAY_CONFIG.prefix;
+    const match = content.match(new RegExp(`${prefix}([A-F0-9]+)`, "i"));
+    if (!match) {
+      console.log("Sepay webhook: không tìm thấy prefix trong content =", content);
+      return res.json({ success: true, message: "No matching content" });
+    }
+    const shortId = match[1].toUpperCase();
+    const fullContent = `${prefix}${shortId}`;
+
+    // Tìm checkout chưa finalize có transferContent khớp
+    const checkout = await Checkout.findOne({
+      "paymentDetails.transferContent": fullContent,
+      isFinalized: false,
+    }).populate("user");
+
+    if (!checkout) {
+      console.log("Sepay webhook: không tìm thấy checkout cho content", fullContent);
+      return res.json({ success: true, message: "Checkout not found" });
+    }
+
+    // Verify số tiền
+    if (Math.round(checkout.totalPrice) !== Math.round(transferAmount)) {
+      console.log(
+        `Sepay webhook: số tiền không khớp. Expected ${checkout.totalPrice}, got ${transferAmount}`
+      );
+      return res.json({ success: true, message: "Amount mismatch" });
+    }
+
+    // Cập nhật checkout
+    checkout.paymentStatus = "paid";
+    checkout.isPaid = true;
+    checkout.paidAt = Date.now();
+    checkout.paymentDetails = {
+      ...(checkout.paymentDetails || {}),
+      gateway: "VietQR-Sepay",
+      sepayTxId: id,
+      referenceCode,
+      paidAmount: transferAmount,
+    };
+    await checkout.save();
+
+    // Trừ tồn kho
+    for (const item of checkout.checkoutItems) {
+      const product = await Product.findById(item.productId);
+      if (!product) {
+        console.error(`Product not found: ${item.productId}`);
+        continue;
+      }
+      if (product.countInStock < item.quantity) {
+        console.error(`Not enough stock for ${product.name}`);
+        continue;
+      }
+      product.countInStock -= item.quantity;
+      await product.save();
+    }
+
+    // Tạo orderItems
+    const orderItems = await Promise.all(
+      checkout.checkoutItems.map(async (item) => {
+        const product = await Product.findById(item.productId);
+        return {
+          productId: item.productId,
+          name: item.name,
+          image: item.image,
+          price: item.price,
+          discountPrice: item.discountPrice || product?.discountPrice || 0,
+          size: item.size,
+          color: item.color,
+          quantity: item.quantity,
+        };
+      })
+    );
+
+    // Tạo Order
+    const newOrder = await Order.create({
+      user: checkout.user,
+      orderItems,
+      shippingAddress: checkout.shippingAddress,
+      paymentMethod: checkout.paymentMethod,
+      totalPrice: checkout.totalPrice,
+      isPaid: true,
+      paidAt: checkout.paidAt,
+      paymentStatus: "paid",
+      paymentDetails: checkout.paymentDetails,
+    });
+
+    checkout.isFinalized = true;
+    checkout.finalizedAt = Date.now();
+    await checkout.save();
+
+    await Cart.findOneAndDelete({ user: checkout.user });
+
+    console.log(
+      `Sepay webhook: created order ${newOrder._id} for checkout ${checkout._id}`
+    );
+    return res.json({ success: true, orderId: newOrder._id });
+  } catch (err) {
+    console.error("Sepay webhook error:", err);
+    return res.status(500).json({ success: false, message: "Server error" });
+  }
+});
+
+// 3. Frontend poll để biết đã thanh toán chưa
+router.get("/sepay/status/:checkoutId", protect, async (req, res) => {
+  try {
+    const checkout = await Checkout.findById(req.params.checkoutId);
+    if (!checkout || checkout.user.toString() !== req.user._id.toString()) {
+      return res.status(404).json({ message: "Checkout không tồn tại" });
+    }
+    return res.json({
+      isPaid: checkout.isPaid,
+      isFinalized: checkout.isFinalized,
+      paymentStatus: checkout.paymentStatus,
+    });
+  } catch (err) {
+    console.error("Sepay status error:", err);
+    return res.status(500).json({ message: "Server error" });
   }
 });
 

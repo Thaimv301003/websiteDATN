@@ -22,7 +22,7 @@ const OrderConfirmationPage = () => {
       localStorage.removeItem("cart");
       dispatch(fetchUserOrders());
 
-      navigate("/order-confirmation", { replace: true });
+      navigate("/my-orders", { replace: true });
       return;
     }
 

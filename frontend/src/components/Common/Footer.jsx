@@ -1,11 +1,41 @@
-import React from "react";
+import React, { useState } from "react";
 import { IoLogoInstagram } from "react-icons/io";
 import { RiTwitchLine } from "react-icons/ri";
 import { TbBrandMeta, TbBrandThreads } from "react-icons/tb";
 import { FiPhoneCall } from "react-icons/fi";
 import { Link } from "react-router-dom";
+import axios from "axios";
 
 const Footer = () => {
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+
+  const handleSubscribe = async (e) => {
+    e.preventDefault();
+    if (!email) return;
+
+    setLoading(true);
+    setMessage("");
+    setError("");
+
+    try {
+      const response = await axios.post(
+        `${import.meta.env.VITE_BACKEND_URL}/api/subscribe`,
+        { email }
+      );
+      setMessage("Đăng ký nhận tin thành công!");
+      setEmail("");
+    } catch (err) {
+      setError(
+        err.response?.data?.message || "Có lỗi xảy ra, vui lòng thử lại sau."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <footer className="border-t py-12  ">
       <div className="container mx-auto max-w-[1800px]  grid grid-cols-1 md:grid-cols-4 gap-8 px-6">
@@ -19,9 +49,11 @@ const Footer = () => {
             Đăng ký để nhận 10% khuyến mãi cho đơn hàng đầu tiên.
           </p>
           {/* newsletter form */}
-          <form className="flex">
+          <form className="flex" onSubmit={handleSubscribe}>
             <input
               type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               placeholder="Hãy nhập email của bạn"
               className="p-3 w-full text-sm border-t border-l border-b border-gray-300 rounded-l-md
               focus:outline-none focus:ring-2 focus:ring-gray-500 transition-all"
@@ -29,12 +61,20 @@ const Footer = () => {
             />
             <button
               type="submit"
-              className=" whitespace-nowrap bg-black text-white px-6 py-3 text-sm rounded-r-md hover:bg-gray-800 
-              transition-all"
+              disabled={loading}
+              className={`whitespace-nowrap bg-black text-white px-6 py-3 text-sm rounded-r-md hover:bg-gray-800 transition-all ${
+                loading ? "opacity-70 cursor-not-allowed" : ""
+              }`}
             >
-              Đăng ký
+              {loading ? "Đang xử lý..." : "Đăng ký"}
             </button>
           </form>
+          {message && (
+            <p className="text-green-600 text-sm mt-2">{message}</p>
+          )}
+          {error && (
+            <p className="text-red-600 text-sm mt-2">{error}</p>
+          )}
         </div>
         {/* Shop links */}
         <div>

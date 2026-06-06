@@ -1,6 +1,8 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const Product = require("../models/Product");
+const Order = require("../models/Order");
+const { protect } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 const isValidObjectId = (id) => mongoose.Types.ObjectId.isValid(id);
@@ -213,6 +215,99 @@ router.get("/similar/:id", async (req, res) => {
     res.json(similarProducts);
   } catch (error) {
     console.error("Lỗi khi lấy sản phẩm tương tự:", error);
+    res.status(500).json({ message: "Lỗi server", error: error.message });
+  }
+});
+
+// @route POST /api/products/:id/reviews
+// @desc Thêm đánh giá cho sản phẩm
+// @access Private
+router.post("/:id/reviews", protect, async (req, res) => {
+  try {
+    const { rating, comment, orderId } = req.body;
+    const { id: productId } = req.params;
+
+    if (!isValidObjectId(productId)) {
+      return res.status(400).json({ message: "ID sản phẩm không hợp lệ" });
+    }
+
+    if (!isValidObjectId(orderId)) {
+      return res.status(400).json({ message: "ID đơn hàng không hợp lệ" });
+    }
+
+    const ratingNum = Number(rating);
+    if (isNaN(ratingNum) || ratingNum < 1 || ratingNum > 5) {
+      return res.status(400).json({ message: "Số sao đánh giá phải từ 1 đến 5" });
+    }
+
+    if (!comment || comment.trim() === "") {
+      return res.status(400).json({ message: "Nội dung bình luận không được để trống" });
+    }
+
+    if (comment.length > 1000) {
+      return res.status(400).json({ message: "Bình luận tối đa 1000 ký tự" });
+    }
+
+    // 1. Tìm đơn hàng
+    const order = await Order.findById(orderId);
+    if (!order) {
+      return res.status(404).json({ message: "Không tìm thấy đơn hàng" });
+    }
+
+    // 2. Kiểm tra xem đơn hàng có thuộc về user hiện tại không
+    if (order.user.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: "Bạn không có quyền đánh giá đơn hàng này" });
+    }
+
+    // 3. Kiểm tra xem đơn hàng đã được giao chưa (Delivered)
+    if (order.status !== "Delivered") {
+      return res.status(400).json({ message: "Bạn chỉ có thể đánh giá sản phẩm sau khi đơn hàng đã được giao thành công" });
+    }
+
+    // 4. Kiểm tra sản phẩm có thuộc đơn hàng không
+    const hasProduct = order.orderItems.some(
+      (item) => item.productId.toString() === productId
+    );
+    if (!hasProduct) {
+      return res.status(400).json({ message: "Sản phẩm không tồn tại trong đơn hàng này" });
+    }
+
+    // 5. Kiểm tra sản phẩm
+    const product = await Product.findById(productId);
+    if (!product) {
+      return res.status(404).json({ message: "Không tìm thấy sản phẩm" });
+    }
+
+    // 6. Kiểm tra xem đã đánh giá sản phẩm này trong đơn hàng này chưa
+    const alreadyReviewed = product.reviews.some(
+      (r) =>
+        r.orderId.toString() === orderId.toString() &&
+        r.user.toString() === req.user._id.toString()
+    );
+
+    if (alreadyReviewed) {
+      return res.status(400).json({ message: "Bạn đã đánh giá sản phẩm này trong đơn hàng này rồi" });
+    }
+
+    // 7. Thêm đánh giá mới
+    const review = {
+      user: req.user._id,
+      name: req.user.name,
+      rating: ratingNum,
+      comment: comment.trim(),
+      orderId: orderId,
+    };
+
+    product.reviews.push(review);
+    product.numReviews = product.reviews.length;
+    product.rating =
+      product.reviews.reduce((acc, item) => item.rating + acc, 0) /
+      product.reviews.length;
+
+    await product.save();
+    res.status(201).json({ message: "Đánh giá đã được lưu thành công", product });
+  } catch (error) {
+    console.error("Lỗi khi thêm đánh giá:", error);
     res.status(500).json({ message: "Lỗi server", error: error.message });
   }
 });

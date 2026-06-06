@@ -105,6 +105,32 @@ export const fetchSimilarProducts = createAsyncThunk(
   }
 );
 
+export const createProductReview = createAsyncThunk(
+  "products/createProductReview",
+  async ({ productId, rating, comment, orderId }, { rejectWithValue }) => {
+    try {
+      const token = localStorage.getItem("userToken");
+      if (!token) {
+        throw new Error("Không tìm thấy token xác thực");
+      }
+      const response = await axios.post(
+        `${import.meta.env.VITE_BACKEND_URL}/api/products/${productId}/reviews`,
+        { rating, comment, orderId },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(
+        error.response?.data?.message || "Lỗi khi gửi đánh giá"
+      );
+    }
+  }
+);
+
 const productsSlice = createSlice({
   name: "products",
   initialState: {
@@ -233,6 +259,25 @@ const productsSlice = createSlice({
         state.similarProductsLoading = false;
         state.error = action.payload;
         state.similarProducts = [];
+      })
+      .addCase(createProductReview.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(createProductReview.fulfilled, (state, action) => {
+        state.loading = false;
+        const updatedProduct = action.payload.product;
+        state.selectedProduct = updatedProduct;
+        const index = state.products.findIndex(
+          (product) => product._id === updatedProduct._id
+        );
+        if (index !== -1) {
+          state.products[index] = updatedProduct;
+        }
+      })
+      .addCase(createProductReview.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
       });
   },
 });

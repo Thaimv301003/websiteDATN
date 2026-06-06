@@ -178,6 +178,37 @@ const ProductDetails = ({ productId }) => {
               <h1 className="text-2xl md:text-3xl font-semibold mb-2">
                 {selectedProduct.name}
               </h1>
+              {selectedProduct.rating > 0 ? (
+                <div className="flex items-center space-x-2 mb-4">
+                  <div className="flex text-yellow-400">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <svg
+                        key={star}
+                        className={`w-5 h-5 ${
+                          star <= Math.round(selectedProduct.rating)
+                            ? "fill-current"
+                            : "text-gray-300"
+                        }`}
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="1.5"
+                          d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                        />
+                      </svg>
+                    ))}
+                  </div>
+                  <span className="text-sm font-semibold text-gray-600">
+                    {selectedProduct.rating.toFixed(1)} / 5 ({selectedProduct.numReviews} đánh giá)
+                  </span>
+                </div>
+              ) : (
+                <p className="text-xs text-gray-500 mb-4 italic">Chưa có đánh giá nào cho sản phẩm này.</p>
+              )}
               <p className="text-lg text-gray-600 mb-1 line-through">
                 {selectedProduct.discountPrice &&
                   `${selectedProduct.price.toLocaleString("vi-VN")} VND`}
@@ -314,7 +345,73 @@ const ProductDetails = ({ productId }) => {
               </div>
             </div>
           </div>
-          
+
+          {/* Section Đánh giá từ khách hàng */}
+          <div className="mt-16 border-t pt-10">
+            <h3 className="text-xl sm:text-2xl font-bold mb-6 text-gray-800">
+              Đánh giá từ khách hàng ({selectedProduct.reviews?.length || 0})
+            </h3>
+            
+            {selectedProduct.reviews && selectedProduct.reviews.length > 0 ? (
+              <div className="space-y-6">
+                {selectedProduct.reviews.map((review) => (
+                  <div key={review._id} className="p-5 bg-gray-50 rounded-2xl border border-gray-100 flex flex-col sm:flex-row gap-4">
+                    {/* User Avatar Placeholder */}
+                    <div className="flex-shrink-0">
+                      <div className="w-12 h-12 rounded-full bg-yellow-100 text-yellow-800 font-bold flex items-center justify-center text-lg shadow-inner">
+                        {review.name?.charAt(0).toUpperCase() || "U"}
+                      </div>
+                    </div>
+                    {/* Review Content */}
+                    <div className="flex-1">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+                        <h4 className="font-semibold text-gray-800">{review.name}</h4>
+                        <span className="text-xs text-gray-400">
+                          {new Date(review.createdAt).toLocaleDateString("vi-VN", {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                          })}
+                        </span>
+                      </div>
+                      
+                      {/* Rating Stars */}
+                      <div className="flex text-yellow-400 mb-2.5">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <svg
+                            key={star}
+                            className={`w-4 h-4 ${
+                              star <= review.rating ? "fill-current" : "text-gray-300"
+                            }`}
+                            viewBox="0 0 20 20"
+                            fill="none"
+                            stroke="currentColor"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth="1.5"
+                              d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                            />
+                          </svg>
+                        ))}
+                      </div>
+                      
+                      <p className="text-gray-600 text-sm leading-relaxed whitespace-pre-line">{review.comment}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-12 bg-gray-50 rounded-2xl border border-dashed border-gray-200">
+                <svg className="mx-auto h-12 w-12 text-gray-300 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+                <p className="text-gray-500 text-sm italic">Sản phẩm này chưa có đánh giá nào. Hãy là người mua hàng đầu tiên đánh giá nhé!</p>
+              </div>
+            )}
+          </div>
+
           {/* SỬA: Sử dụng similarProducts thay vì selectedProduct.similarProducts */}
           <div className="mt-20">
             <h2 className="text-2xl text-center font-medium mb-4">

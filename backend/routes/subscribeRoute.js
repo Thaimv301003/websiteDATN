@@ -14,7 +14,7 @@ router.post("/subscribe", async (req, res) => {
     let subscriber = await Subscriber.findOne({ email });
 
     if (subscriber) {
-      return re.status(400).json({ message: "email is already subscribed" });
+      return res.status(400).json({ message: "Email is already subscribed" });
     }
 
     //create a new subscriber
@@ -23,7 +23,7 @@ router.post("/subscribe", async (req, res) => {
 
     res
       .status(201)
-      .json({ message: "Successfully subscriberd to the newsletter!" });
+      .json({ message: "Successfully subscribed to the newsletter!" });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "server error" });

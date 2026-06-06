@@ -1,0 +1,1245 @@
+TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GIAO THÔNG VẬN TẢI
+KHOA CÔNG NGHỆ THÔNG TIN
+Mai Văn Thái
+PHÂN TÍCH THIẾT KẾ VÀ XÂY DỰNG WEBSITE BÁN ĐỒ QUẦN ÁO
+ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌC HỆ CHÍNH QUY
+Ngành: Mạng máy tính và truyền thông dữ liệu
+HÀ NỘI - 2026
+TRƯỜNG ĐẠI HỌC CÔNG NGHỆ GIAO THÔNG VẬN TẢI
+KHOA CÔNG NGHỆ THÔNG TIN
+Mai Văn Thái
+PHÂN TÍCH THIẾT KẾ VÀ XÂY DỰNG WEBSITE BÁN ĐỒ QUẦN ÁO
+ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌC HỆ CHÍNH QUY
+Ngành: Mạng máy tính và truyền thông dữ liệu
+Giảng viên hướng dẫn: ThS. Phan Như Minh
+HÀ NỘI - 2026
+LỜI CẢM ƠN
+Lời đầu tiên, em xin gửi lời tri ân và biết ơn sâu sắc tới Thầy Phan Như Minh - giảng viên hướng dẫn đồ án tốt nghiệp, người đã tận tình chỉ bảo, định hướng và hỗ trợ em trong suốt quá trình nghiên cứu và thực hiện đề tài. Những góp ý quý báu, sự tận tâm và chuyên nghiệp trong chuyên môn cùng tinh thần trách nhiệm của thầy đã giúp em hoàn thiện đề tài một cách tốt nhất. 
+    Em xin chân thành cảm ơn các thầy, cô Khoa Công nghệ Thông tin – Trường Đại học Công nghệ Giao Thông Vận Tải, đặc biệt là Bộ môn Mạng máy tính và Truyền thông dữ liệu, đã nhiệt tình giảng dạy, truyền đạt cho em những kiến thức nền tảng và chuyên sâu, đồng thời tạo mọi điều kiện thuận lợi trong quá trình học tập và nghiên cứu. Đây chính là hành trang quý báu và tiền đề quan trọng để em có thể vận dụng vào việc thực hiện và hoàn thành đồ án tốt nghiệp này.
+    Mặc dù đã nỗ lực hết mình để hoàn thành, song do kiến thức và kinh nghiệm thực tế còn hạn chế, đồ án khó tránh khỏi những thiếu sót. Em rất mong nhận được sự thông cảm, sự chỉ bảo và những ý kiến đóng góp quý báu từ các thầy, cô để nội dung nghiên cứu được hoàn thiện hơn trong thời gian tới.
+    Em xin chân thành cảm ơn!
+LỜI CAM ĐOAN
+Em xin cam đoan rằng đồ án tốt nghiệp với đề tài: “ Phân tích thiết kế và Xây dựng website bán hàng thời trang cho cửa hàng” là công trình nghiên cứu do chính em thực hiện dưới sự hướng dẫn của thầy Phan Như Minh. Các nội dung, kết quả trình bày trong báo cáo là trung thực và chưa từng được công bố trong bất kỳ công trình nào khác.
+Các nội dung, kết quả nghiên cứu, hình ảnh, số liệu và tài liệu tham khảo được sử dụng trong đồ án đều được thu thập từ các nguồn tài liệu đáng tin cậy, có trích dẫn rõ ràng và tuân thủ đúng quy định về học thuật. Những nội dung không phải do em tự thực hiện đều đã được ghi rõ nguồn tham khảo.
+Em xin hoàn toàn chịu trách nhiệm trước nhà trường và pháp luật về tính trung thực, chính xác và khách quan của nội dung đồ án này.
+Hà Nội, ngày      tháng      năm
+SINH VIÊN THỰC HIỆN
+(Ký và ghi rõ họ tên)
+MAI VĂN THÁI
+NHẬN XÉT CỦA GIẢNG VIÊN HƯỚNG DẪN
+………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. …………………………………………………………………………………………..
+Điểm: …………………….………(bằng chữ: …..…………… ….)
+Hà Nội, ngày      tháng      năm
+CÁN BỘ HƯỚNG DẪN
+(Ký và ghi rõ họ tên)
+Phan Như Minh
+NHẬN XÉT CỦA CÁN BỘ PHẢN BIỆN
+………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. ………………………………………………………………………………………….. …………………………………………………………………………………………..
+Điểm: …………………….………(bằng chữ: …..…………… ….)
+
+                                                                            Hà Nội, ngày      tháng      năm
+CÁN BỘ PHẢN BIỆN
+(Ký và ghi rõ họ tên)
+TÓM TẮT
+Đề tài “Xây dựng website bán hàng thời trang TD FASHION” tập trung nghiên cứu và phát triển một hệ thống thương mại điện tử hoàn chỉnh, tối ưu hóa cho hoạt động kinh doanh sản phẩm thời trang trực tuyến. Hệ thống được xây dựng theo mô hình kiến trúc Client-Server hiện đại nhằm đảm bảo tính độc lập và khả năng mở rộng. Trong đó, phía Frontend sử dụng thư viện React (Vite) kết hợp với Redux Toolkit để quản lý trạng thái toàn cục và Tailwind CSS nhằm mang lại giao diện responsive mượt mà, trực quan. Phía Backend hoạt động trên nền tảng Node.js/Express cung cấp hệ thống RESTful API chuẩn hóa, được bảo mật chặt chẽ bằng cơ chế mã hóa mật khẩu bcryptjs, xác thực không trạng thái qua JSON Web Token (JWT) và phân quyền người dùng rõ ràng. Toàn bộ cơ sở dữ liệu được lưu trữ linh hoạt trên MongoDB thông qua Mongoose ODM.Về mặt nghiệp vụ, dự án giải quyết triệt để các bài toán thực tế của thương mại điện tử: từ bộ lọc sản phẩm thông minh đa tiêu chí (size, màu sắc, giá, chất liệu...), cơ chế giỏ hàng đồng bộ (dành cho cả khách vãng lai và thành viên), quy trình đặt hàng chặt chẽ kết hợp thanh toán trực tuyến qua cổng ZaloPay và PayPal, cho đến hệ thống quản trị viên (Admin Dashboard) toàn diện giúp quản lý sản phẩm (tích hợp upload ảnh qua Cloudinary), kiểm soát tồn kho thực tế và xử lý trạng thái đơn hàng trực quan. Đề tài không chỉ mang tính ứng dụng thực tiễn cao cho các cửa hàng thời trang vừa và nhỏ trong công cuộc chuyển đổi số, mà còn là minh chứng cho việc làm chủ và áp dụng hiệu quả bộ công nghệ Full-Stack JavaScript (MERN Stack) hiện đại.
+MỤC LỤC
+CHƯƠNG 1. TỔNG QUAN CỦA ĐỀ TÀI	1
+1.1. Lý do chọn đề tài	1
+1.2. Mục tiêu đề tài	1
+1.3. Giới hạn và phạm vi	2
+1.4. Kết quả dự kiến đạt được	3
+CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ NHỮNG VẤN ĐỀ CẦN NGHIÊN CỨU	4
+2.1. Tổng quan về thương mại điện tử	4
+2.1.1. Khái niệm thương mại điện tử	4
+2.1.2. Lợi ích và thách thức	4
+2.1.3. Thực trạng thị trường thời trang trực tuyến	4
+2.2. Tổng quan về website	5
+2.2.1. Khái niệm website	5
+2.2.2. Hoạt động của website	5
+2.2.3. Trình duyệt web	5
+2.2.4. Địa chỉ URL	6
+2.2.5. Giao thức HTTP	6
+2.3. Tổng quan về công nghệ sử dụng	6
+2.3.1 Kiến trúc hệ thống	6
+2.3.2. Ngôn ngữ lập trình JavaScript	7
+2.3.3. React, Vite và React Router DOM	8
+2.3.4.  Redux Toolkit, React Redux và Axios	9
+2.3.5. Redux Toolkit, React Redux và Axios	9
+2.3.6. Node.js và Express	10
+2.3.7. WT, bcryptjs, dotenv và CORS	11
+2.3.8. Tailwind CSS và các thư viện hỗ trợ giao diện	11
+2.3.9. Công nghệ thanh toán trực tuyến	11
+2.3.10. Công cụ phát triển, kiểm tra và triển khai	12
+2.4. Tổng quan về MongoDB	12
+2.5. Tổng quan về Frontend của website	13
+CHƯƠNG 3: PHÂN TÍCH THIẾT KẾ VÀ XÂY DỰNG CƠ SỞ DỮ LIỆU	15
+3.1. Khảo sát hệ thống và đặc tả nghiệp vụ	15
+3.1.1. Giới thiệu đơn vị khảo sát	15
+3.1.2. Hình thức khảo sát	16
+3.2. Phân tích thiết kế	17
+3.2.1. Danh sách Actor	17
+3.2.2. Danh sách chức năng	17
+3.3. Biểu đồ use case	19
+3.3.1. Sơ đồ tổng quát	19
+3.3.2. Use case cho admin	19
+3.3.3. Use case cho khách hàng	20
+3.4. Đặc tả use case	20
+3.4.1. Khách hàng	20
+3.4.2. Admin	25
+3.5. Thiết kế cơ sở dữ liệu	30
+3.5.1. Bảng người dùng	30
+3.5.2. Bảng sản phẩm	30
+3.5.3. Bảng giỏ hàng	32
+3.5.4. Bảng thanh toán	34
+3.5.5. Bảng đơn hàng	35
+3.5.6. Đăng ký nhận tin	37
+CHƯƠNG 4: XÂY DỰNG WEBSITE VÀ KIỂM THỬ	38
+4.1. Giao diện đăng nhập	38
+4.2. Giao diện đăng ký	38
+4.3. Giao diện Admin	39
+4.3.1. Giao diện quản lý người dùng	40
+4.3.3. Giao diện quản lý đơn hàng	41
+4.4.1. Chi tiết sản phẩm	43
+4.4.2. Giao diện giỏ hàng	44
+4.4.3. Giao diện checkout và thanh toán	45
+4.4.4. Giao diện đơn hàng	45
+4.4.5. Giao diện footer và đăng ký nhận tin	46
+4.5. Kiểm thử hệ thống	47
+4.6. Tổng quan về kết quả đạt được	48
+HƯỚNG KẾT LUẬN VÀ PHÁT TRIỂN	49
+1.	Kết luận	49
+2.	Hạn chế của hệ thống	49
+3.	Hướng phát triển đề tài	49
+TÀI LIỆU THAM KHẢO	51
+CHƯƠNG 1. TỔNG QUAN CỦA ĐỀ TÀI
+1.1. Lý do chọn đề tài
+Trong những năm gần đây, thương mại điện tử tại Việt Nam phát triển mạnh mẽ và trở thành một kênh mua bán quen thuộc đối với người tiêu dùng. Cùng với sự phổ biến của Internet, điện thoại thông minh, ví điện tử và các nền tảng mạng xã hội, thói quen mua sắm của khách hàng đã có nhiều thay đổi. Người mua không chỉ đến cửa hàng trực tiếp mà còn có xu hướng tìm kiếm sản phẩm, so sánh giá, xem hình ảnh, đọc thông tin mô tả và đặt hàng trực tuyến. 
+       Thời trang là một trong những nhóm sản phẩm có nhu cầu tiêu dùng lớn và thường xuyên. Các mặt hàng như quần áo, phụ kiện, giày dép luôn thay đổi theo xu hướng, mùa vụ, độ tuổi và phong cách cá nhân. Điều này tạo ra nhiều cơ hội cho các cửa hàng thời trang phát triển kênh bán hàng online. Tuy nhiên, lĩnh vực này cũng có mức độ cạnh tranh cao, đòi hỏi cửa hàng phải có hệ thống giới thiệu sản phẩm rõ ràng, hình ảnh trực quan, thao tác mua hàng thuận tiện và khả năng quản lý đơn hàng hiệu quả. 
+       Trong thực tế, nhiều cửa hàng nhỏ và vừa vẫn còn quản lý sản phẩm, đơn hàng hoặc khách hàng bằng phương pháp thủ công, qua tin nhắn mạng xã hội hoặc bảng tính đơn giản. Cách làm này dễ dẫn đến sai sót khi số lượng sản phẩm và đơn hàng tăng lên, ví dụ như nhầm lẫn tồn kho, thiếu thông tin khách hàng, khó theo dõi trạng thái đơn hàng hoặc mất nhiều thời gian khi cập nhật sản phẩm mới.
+         Từ thực trạng trên, việc xây dựng một website bán hàng thời trang là cần thiết. Website giúp cửa hàng số hóa quy trình bán hàng, quản lý dữ liệu tập trung, hỗ trợ khách hàng mua sắm thuận tiện hơn và giúp quản trị viên dễ dàng vận hành hệ thống. Vì vậy, em lựa chọn đề tài “Xây dựng website bán hàng thời trang” nhằm áp dụng kiến thức đã học vào việc xây dựng một hệ thống thương mại điện tử có tính thực tế, bao gồm các chức năng như xem sản phẩm, tìm kiếm, lọc sản phẩm, giỏ hàng, thanh toán, quản lý đơn hàng và quản trị hệ thống.
+1.2. Mục tiêu đề tài
+Mục tiêu tổng quát của đề tài là xây dựng một website bán hàng thời trang có thể đáp ứng các nghiệp vụ cơ bản của một cửa hàng trực tuyến. Hệ thống cần hỗ trợ khách hàng trong quá trình tìm kiếm, lựa chọn, đặt mua sản phẩm và hỗ trợ quản trị viên trong việc quản lý sản phẩm, người dùng và đơn hàng.
+Các mục tiêu cụ thể của đề tài bao gồm:
+Xây dựng giao diện website bán hàng thời trang thân thiện, dễ sử dụng và phù hợp với nhu cầu mua sắm trực tuyến.
+Cho phép khách hàng đăng ký, đăng nhập, xem thông tin sản phẩm, tìm kiếm, lọc sản phẩm theo nhiều tiêu chí và xem chi tiết từng sản phẩm
+Xây dựng chức năng giỏ hàng, cho phép khách hàng thêm sản phẩm, cập nhật số lượng, xóa sản phẩm và kiểm tra tổng tiền trước khi thanh toán.
+Xây dựng quy trình checkout và đặt hàng, lưu lại thông tin giao hàng, phương thức thanh toán, trạng thái thanh toán và trạng thái xử lý đơn hàng.
+Xây dựng chức năng quản lý tài khoản người dùng, phân quyền giữa khách hàng và quản trị viên
+Xây dựng khu vực quản trị cho admin, hỗ trợ quản lý người dùng, quản lý sản phẩm, upload hình ảnh sản phẩm và quản lý đơn hàng
+Thiết kế cơ sở dữ liệu phù hợp với nghiệp vụ bán hàng thời trang, bao gồm các thông tin về người dùng, sản phẩm, giỏ hàng, checkout và đơn hàng.
+Áp dụng mô hình client-server, sử dụng React cho frontend, Node.js/Express cho backend và MongoDB cho cơ sở dữ liệu
+Đảm bảo các API quan trọng được xác thực bằng JWT, mật khẩu người dùng được mã hóa và các chức năng quản trị được kiểm tra quyền truy cập
+1.3. Giới hạn và phạm vi
+Trong phạm vi đề tài, hệ thống tập trung xây dựng các chức năng cốt lõi của một website bán hàng thời trang. Đối tượng sử dụng chính của hệ thống gồm khách vãng lai, khách hàng đã đăng nhập và quản trị viên.
+Đối với khách vãng lai, hệ thống cho phép xem trang chủ, xem danh sách sản phẩm, tìm kiếm, lọc sản phẩm, xem chi tiết sản phẩm và thêm sản phẩm vào giỏ hàng. Đối với khách hàng đã đăng nhập, hệ thống hỗ trợ thêm các chức năng như quản lý giỏ hàng, checkout, đặt hàng, xem lịch sử đơn hàng, xem chi tiết đơn hàng và hủy đơn hàng khi đơn còn ở trạng thái đang xử lý. Đối với quản trị viên, hệ thống cung cấp các chức năng quản lý người dùng, quản lý sản phẩm và quản lý đơn hàng.
+Về mặt kỹ thuật, đề tài được triển khai dưới dạng ứng dụng web full-stack. Frontend được xây dựng bằng React, React Router, Redux Toolkit, Axios và Tailwind CSS. Backend được xây dựng bằng Node.js, Express, Mongoose và MongoDB. Hệ thống có sử dụng JWT để xác thực người dùng, bcryptjs để mã hóa mật khẩu, Cloudinary/Multer để hỗ trợ upload hình ảnh và tích hợp một số phương thức thanh toán trực tuyến.
+Do giới hạn về thời gian và phạm vi đồ án, hệ thống chưa tập trung vào các chức năng nâng cao như gợi ý sản phẩm cá nhân hóa, chatbot chăm sóc khách hàng, hệ thống mã giảm giá phức tạp, tích hợp đơn vị vận chuyển tự động, thống kê doanh thu chuyên sâu, đánh giá sản phẩm hoặc bình luận sản phẩm. Các chức năng này có thể được bổ sung trong các phiên bản phát triển tiếp theo.
+1.4. Kết quả dự kiến đạt được
+Sau khi hoàn thành đề tài, hệ thống dự kiến đạt được các kết quả sau:
+Xây dựng được một website bán hàng thời trang có giao diện rõ ràng, hỗ trợ người dùng xem sản phẩm, tìm kiếm, lọc sản phẩm và xem chi tiết sản phẩm.
+Xây dựng được chức năng đăng ký, đăng nhập, xác thực người dùng và phân quyền giữa khách hàng với quản trị viên
+Xây dựng được chức năng giỏ hàng, cho phép thêm sản phẩm theo size, màu sắc, số lượng, cập nhật số lượng và xóa sản phẩm khỏi giỏ hàng.
+Xây dựng được quy trình checkout và đặt hàng, lưu trữ thông tin giao hàng, phương thức thanh toán, tổng tiền và trạng thái đơn hàng.
+Xây dựng được khu vực quản trị để admin quản lý người dùng, sản phẩm và đơn hàng
+Thiết kế được cơ sở dữ liệu MongoDB gồm các collection chính như users, products, carts, checkouts, orders và subscribers.
+Xây dựng được backend API phục vụ các nghiệp vụ chính của hệ thống, có kiểm tra dữ liệu đầu vào và bảo vệ các route yêu cầu đăng nhập.
+Vận dụng được các công nghệ đã học và tìm hiểu như React, Redux Toolkit, Node.js, Express, MongoDB, Mongoose, JWT, bcryptjs, Cloudinary và các thư viện hỗ trợ thanh toán.
+Hoàn thiện được sản phẩm ở mức có thể chạy thử, kiểm thử các luồng nghiệp vụ chính và làm cơ sở để phát triển thêm các chức năng nâng cao trong tương lai.
+Nhìn chung, kết quả dự kiến của đề tài không chỉ là một website có thể sử dụng cho hoạt động bán hàng thời trang cơ bản, mà còn là sản phẩm thể hiện quá trình phân tích, thiết kế, xây dựng và kiểm thử một hệ thống web full-stack theo hướng thực tế.
+CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ NHỮNG VẤN ĐỀ CẦN NGHIÊN CỨU
+2.1. Tổng quan về thương mại điện tử
+2.1.1. Khái niệm thương mại điện tử
+Thương mại điện tử (E-Commerce) là hình thức mua bán hàng hóa, dịch vụ và traođổi thông tin thông qua các phương tiện điện tử, đặc biệt là Internet. Theo nghĩa rộng,thương mại điện tử không chỉ giới hạn ở hoạt động mua bán mà còn bao gồm các giaodịch kinh doanh, marketing, thanh toán trực tuyến, quản lý chuỗi cung ứng và trao đổi dữ liệu điện tử giữa các tổ chức, doanh nghiệp và khách hàng.
+Các mô hình thương mại điện tử phổ biến bao gồm: B2C (Business to Consumer)-
+doanh nghiệp bán hàng trực tiếp cho người tiêu dùng cuối; B2B (Business to Business)-giao dịch giữa các doanh nghiệp; C2C (Consumer to Consumer)- giao dịch giữa các cá nhân; và O2O (Online to Offline)- kết hợp giữa kênh trực tuyến và trực tiếp.
+2.1.2. Lợi ích và thách thức
+Thương mại điện tử mang lại nhiều lợi ích cho cả doanh nghiệp và người tiêu dùng.Đối với doanh nghiệp, thương mại điện tử giúp mở rộng thị trường không giới hạn địalý, giảm chi phí vận hành so với cửa hàng truyền thống, cho phép cá nhân hóa trảinghiệm khách hàng và thu thập dữ liệu phân tích hành vi mua sắm. Đối với người tiêudùng, thương mại điện tử cung cấp sự tiện lợi mua sắm 24/7, dễ dàng so sánh giá cả vàsản phẩm, đa dạng lựa chọn thanh toán và giao hàng.
+Tuy nhiên, thương mại điện tử cũng đặt ra những thách thức không nhỏ như: đảm
+bảo bảo mật thông tin và giao dịch trực tuyến, xây dựng lòng tin của khách hàng, quảnlý logistics và vận chuyển, cạnh tranh gay gắt trong môi trường số.
+2.1.3. Thực trạng thị trường thời trang trực tuyến
+Hiện nay, hoạt động kinh doanh thời trang trực tuyến tại Việt Nam đang phát triển mạnh mẽ nhờ sự phổ biến của thương mại điện tử và mạng xã hội. Người tiêu dùng có xu hướng mua sắm online nhiều hơn do sự tiện lợi, đa dạng mẫu mã và khả năng so sánh giá nhanh chóng. Các nền tảng như Shopee, TikTok Shop, Lazada hay Facebook đã trở thành kênh bán hàng chủ lực của nhiều thương hiệu thời trang trong nước. Bên cạnh đó, sự phát triển của livestream bán hàng, KOLs và Influencer Marketing cũng góp phần thúc đẩy doanh thu ngành thời trang trực tuyến tăng nhanh trong những năm gần đây. Theo nhiều báo cáo thị trường, doanh thu ngành thời trang trên các sàn thương mại điện tử tại Việt Nam liên tục tăng trưởng mạnh, cho thấy tiềm năng rất lớn của lĩnh vực này trong tương lai.
+Hình 2.1. Biểu đồ doanh thu và tốc độ tăng trưởng của thời  trang trực tuyến.
+2.2. Tổng quan về website
+2.2.1. Khái niệm website
+World Wide Web (www), gọi tắt là web là tập hợp các trang thông tin điện tử được
+liên kết với nhau, cho phép người dùng truy cập thông qua mạng Internet hoặc mạng nội bộ bằng trình duyệt web. Website hỗ trợ hiển thị thông tin dưới nhiều dạng khác nhau như văn bản, hình ảnh, video và dữ liệu tương tác nhằm đáp ứng nhu cầu tra cứu, trao đổi và sử dụng dịch vụ của người dùng. Các tài liệu trên web được lưu trữ trong một hệ thống siêu văn bản (hypertext) đặt tại các máy Webserver nối mạng Internet .
+2.2.2. Hoạt động của website
+Thông qua trình duyệt, người dùng cuối sẽ kết nối đến máy Webserver bằng địa
+chỉ URL. Tại đây, máy Webserver sẽ xử lý kết nối và gửi yêu cầu đến ứng dụng web
+Tùy theo yêu cầu, ứng dụng web sẽ truy vấn đến cơ sở dữ liệu và nhận kết quả trả
+về, sau đó sẽ gửi phản hồi về máy Webserver. Cuối cùng máy Webserver sẽ gửi dữ liệu về trình duyệt dưới dạng siêu văn bản và người dùng cuối sẽ nhận thông tin hiển thị trên trình duyệt.
+2.2.3. Trình duyệt web
+Trình duyệt web (web browser) là một phần mềm ứng dụng cho phép người sử
+dụng xem và tương tác với các văn bản, hình ảnh, đoạn phim, nhạc, trò chơi và các thông tin khác ở trên một trang web của một địa chỉ web trên mạng toàn cầu hoặc mạng nội bộ .
+Trình duyệt web cho phép người sử dụng truy cập các thông tin trên các trang web
+một cách nhanh chóng và dễ dàng, nó đọc định dạng HTML, CSS, XML, ... để hiển thị, do vậy một trang web có thể hiển thị khác nhau trên các trình duyệt khác nhau
+Một số trình duyệt web phổ biến hiện nay bao gồm Internet Explorer (Edge), Mozilla Firefox, Safari, Google Chrome, Opera, …
+2.2.4. Địa chỉ URL
+Địa chỉ URL (Uniform Resource Locator) được dùng để tham chiếu tới tài nguyên
+trên Internet. URL mang lại khả năng siêu liên kết cho các trang mạng, các tài nguyên khác nhau
+Vd: https://utt.edu.vn/
+2.2.5. Giao thức HTTP
+HTTP (Hypertext Transfer Protocol): là giao thức thuộc lớp ứng dụng trong mô
+hình OSI. Hoạt động thông thường ở cổng (port) 80 và là giao thức hướng kết nối .
+Các phương thức hoạt động của HTTP:
+GET: Phương thức lấy một đối tượng hoặc tài nguyên nào đó trên máy chủ (server).
+POST: Phương thức mà máy trạm (Client) sử dụng để gửi thông tin đến các Server.
+PUT: Phương thức dùng để máy trạm (Client) đẩy (upload) dữ liệu lên Server.
+HEAD: Phương thức xác minh rằng một đối tượng có tồn tại hay không.
+TRACE: Phương thức được sử dụng để gọi từ xa một lớp ứng dụng trở lại.
+2.3. Tổng quan về công nghệ sử dụng
+2.3.1 Kiến trúc hệ thống
+Kiến trúc của hệ thống TD Fashion là kiến trúc client-server, cụ thể hơn là web full-stack tách frontend và backend. Frontend và backend hoạt động độc lập, giao tiếp với nhau thông qua RESTful API.
+Trong hệ thống này:
+Frontend: xây dựng bằng React, Vite, Redux Toolkit, React Router, Tailwind CSS. Phần này chịu trách nhiệm hiển thị giao diện, xử lý thao tác người dùng, điều hướng trang và gọi API đến backend.
+Backend: xây dựng bằng Node.js và Express. Phần này chịu trách nhiệm xử lý nghiệp vụ, xác thực JWT, phân quyền admin, quản lý sản phẩm, giỏ hàng, checkout, đơn hàng, upload ảnh và thanh toán.
+Database: sử dụng MongoDB. Cơ sở dữ liệu lưu thông tin người dùng, sản phẩm, giỏ hàng, checkout, đơn hàng và subscriber.
+API giao tiếp: frontend gọi backend thông qua các RESTful API như /api/products, /api/cart, /api/checkout, /api/orders, /api/admin/products.
+Xác thực: dùng JWT. Sau khi đăng nhập, backend trả token cho frontend. Frontend gửi token trong header Authorization khi gọi các API cần đăng nhập.
+Hình 2.2. Hình ảnh miêu tả kiến trúc của website
+2.3.2. Ngôn ngữ lập trình JavaScript
+JavaScript là một ngôn ngữ lập trình phổ biến được sử dụng chủ yếu để phát triển các trang web và ứng dụng có tính tương tác cao. Ngôn ngữ này được tạo ra vào năm 1995 bởi Brendan Eich khi ông làm việc tại Netscape. Chỉ trong khoảng 10 ngày, Brendan Eich đã xây dựng phiên bản đầu tiên của JavaScript nhằm bổ sung khả năng xử lý động cho trình duyệt web. Ban đầu, JavaScript có tên là Mocha, sau đó đổi thành LiveScript và cuối cùng được đặt tên là JavaScript để tận dụng sự nổi tiếng của Java vào thời điểm đó, mặc dù hai ngôn ngữ này hoạt động và thiết kế khá khác nhau. JavaScript được phát triển dựa trên nhiều nền tảng và ý tưởng từ các ngôn ngữ lập trình khác như Java, Scheme và Self, trong đó nó kế thừa cú pháp tương tự Java nhưng áp dụng cơ chế prototype từ Self và tư duy lập trình hàm từ Scheme. Hiện nay, JavaScript không chỉ dùng cho phát triển web frontend mà còn được sử dụng trong backend, phát triển game, ứng dụng di động và nhiều lĩnh vực công nghệ khác nhờ hệ sinh thái mạnh mẽ và cộng đồng hỗ trợ rộng lớn.
+Hình 2.3. Ngôn ngữ lập trình JavaScript
+JavaScript có nhiều đặc trưng nổi bật giúp nó trở thành một trong những ngôn ngữ lập trình phổ biến nhất hiện nay. Trước hết, JavaScript là ngôn ngữ thông dịch, nghĩa là mã lệnh được thực thi trực tiếp trên trình duyệt mà không cần biên dịch trước, giúp quá trình phát triển và thử nghiệm trở nên nhanh chóng. Đây cũng là ngôn ngữ có tính linh hoạt cao, cho phép lập trình viên dễ dàng thao tác với giao diện web, tạo hiệu ứng động, xử lý sự kiện và cập nhật nội dung trang theo thời gian thực. JavaScript hỗ trợ nhiều mô hình lập trình như lập trình hướng đối tượng, lập trình hàm và lập trình bất đồng bộ thông qua Callback, Promise hay Async/Await, rất phù hợp cho các ứng dụng web hiện đại cần xử lý dữ liệu từ server mà không làm treo giao diện người dùng. Một đặc trưng quan trọng khác là cơ chế prototype thay vì class truyền thống như nhiều ngôn ngữ khác, mặc dù hiện nay JavaScript đã bổ sung cú pháp class để dễ sử dụng hơn. Ngoài ra, JavaScript có khả năng chạy đa nền tảng, hoạt động trên hầu hết các trình duyệt và cả phía máy chủ thông qua Node.js. Hệ sinh thái thư viện và framework rất lớn như React, Vue.js hay Angular cũng là điểm mạnh giúp JavaScript được ứng dụng rộng rãi trong phát triển web, game và ứng dụng di động.
+2.3.3. React, Vite và React Router DOM
+React là thư viện JavaScript dùng để xây dựng giao diện người dùng theo hướng component. Thay vì xây dựng toàn bộ giao diện trong một file lớn, React cho phép chia giao diện thành nhiều component nhỏ, độc lập và có thể tái sử dụng. Trong Rabbit Store, các thành phần như Navbar, Footer, ProductGrid, ProductDetails, CartDrawer, Checkout và AdminLayout đều được tổ chức theo hướng component.
+Vite được sử dụng làm công cụ phát triển và build frontend. Vite có tốc độ khởi động nhanh, hỗ trợ hot module replacement, giúp lập trình viên thấy thay đổi giao diện gần như ngay lập tức trong quá trình phát triển. Điều này phù hợp với các project React hiện đại, nơi giao diện thường xuyên được chỉnh sửa và kiểm thử.
+React Router DOM được sử dụng để quản lý điều hướng trong website. Hệ thống có nhiều đường dẫn như trang chủ, đăng nhập, đăng ký, danh sách sản phẩm, chi tiết sản phẩm, checkout, đơn hàng của người dùng và khu vực quản trị. Nhờ React Router DOM, website có thể hoạt động như một single page application, chuyển trang nhanh mà không cần tải lại toàn bộ ứng dụng.
+2.3.4.  Redux Toolkit, React Redux và Axios
+React là thư viện JavaScript dùng để xây dựng giao diện người dùng theo hướng component. Thay vì xây dựng toàn bộ giao diện trong một file lớn, React cho phép chia giao diện thành nhiều component nhỏ, độc lập và có thể tái sử dụng. Trong Rabbit Store, các thành phần như Navbar, Footer, ProductGrid, ProductDetails, CartDrawer, Checkout và AdminLayout đều được tổ chức theo hướng component.
+Vite được sử dụng làm công cụ phát triển và build frontend. Vite có tốc độ khởi động nhanh, hỗ trợ hot module replacement, giúp lập trình viên thấy thay đổi giao diện gần như ngay lập tức trong quá trình phát triển. Điều này phù hợp với các project React hiện đại, nơi giao diện thường xuyên được chỉnh sửa và kiểm thử.
+React Router DOM được sử dụng để quản lý điều hướng trong website. Hệ thống có nhiều đường dẫn như trang chủ, đăng nhập, đăng ký, danh sách sản phẩm, chi tiết sản phẩm, checkout, đơn hàng của người dùng và khu vực quản trị. Nhờ React Router DOM, website có thể hoạt động như một single page application, chuyển trang nhanh mà không cần tải lại toàn bộ ứng dụng.
+2.3.5. Redux Toolkit, React Redux và Axios
+Redux Toolkit được sử dụng để quản lý trạng thái toàn cục của frontend. Trong một website bán hàng, nhiều dữ liệu cần được chia sẻ giữa các component như thông tin đăng nhập, danh sách sản phẩm, giỏ hàng, checkout, đơn hàng và dữ liệu admin. Nếu chỉ dùng state cục bộ trong từng component, việc truyền dữ liệu sẽ phức tạp và khó kiểm soát. Redux Toolkit giúp tổ chức state theo từng slice, làm cho logic xử lý dữ liệu rõ ràng hơn.
+React Redux là thư viện kết nối Redux store với React component. Nhờ React Redux, các component có thể lấy dữ liệu từ store và gửi action để cập nhật trạng thái. Trong Rabbit Store, store được chia thành các phần như auth, products, cart, checkout, orders, admin, adminProducts và adminOrders.
+Axios là thư viện dùng để gửi HTTP request từ frontend đến backend. Frontend sử dụng Axios để gọi các API như đăng nhập, đăng ký, lấy danh sách sản phẩm, thêm sản phẩm vào giỏ hàng, tạo checkout, xem đơn hàng và thực hiện các chức năng quản trị. Axios giúp việc xử lý request, response và lỗi trở nên rõ ràng hơn.
+2.3.6. Node.js và Express
+Node.js là môi trường chạy JavaScript phía server. Nhờ Node.js, JavaScript không chỉ được sử dụng trên trình duyệt mà còn có thể dùng để xây dựng backend. Trong project Rabbit Store, Node.js là nền tảng để chạy server, xử lý request, kết nối cơ sở dữ liệu và tích hợp các thư viện phục vụ nghiệp vụ.
+Express là framework web cho Node.js, được sử dụng để xây dựng RESTful API. Express giúp khai báo route, middleware, đọc dữ liệu từ request body, cấu hình CORS và trả về response dạng JSON. Backend của Rabbit Store tổ chức API thành nhiều nhóm như /api/users, /api/products, /api/cart, /api/checkout, /api/orders, /api/upload và các route /api/admin/*.
+Việc sử dụng Node.js và Express giúp backend có cấu trúc gọn, dễ mở rộng và phù hợp với mô hình frontend-backend tách biệt. Các nghiệp vụ như xác thực người dùng, quản lý sản phẩm, xử lý giỏ hàng, tạo đơn hàng và phân quyền admin đều được triển khai thông qua các route và middleware của Express.
+Hình 2.4. Cấu trúc Backend của dự án
+2.3.7. WT, bcryptjs, dotenv và CORS
+JWT được sử dụng để xác thực người dùng. Sau khi đăng nhập thành công, backend tạo token chứa thông tin định danh người dùng. Frontend lưu token và gửi kèm trong header Authorization khi gọi các API cần đăng nhập. Backend kiểm tra token để xác định người dùng hiện tại và cho phép hoặc từ chối truy cập.
+Bcryptjs được sử dụng để mã hóa mật khẩu trước khi lưu vào cơ sở dữ liệu. Khi người dùng đăng ký, mật khẩu được hash bằng bcryptjs. Khi đăng nhập, hệ thống so sánh mật khẩu người dùng nhập với mật khẩu đã hash trong database. Cách làm này giúp hạn chế rủi ro lộ mật khẩu gốc.
+Dotenv được sử dụng để quản lý biến môi trường như chuỗi kết nối MongoDB, JWT secret, cấu hình Cloudinary và thông tin cổng thanh toán. Việc tách cấu hình ra khỏi mã nguồn giúp hệ thống dễ triển khai trên nhiều môi trường và hạn chế việc lộ thông tin nhạy cảm.
+CORS là cơ chế cho phép frontend và backend giao tiếp khi chạy ở domain hoặc port khác nhau. Trong quá trình phát triển, frontend Vite và backend Express thường chạy trên hai port riêng, vì vậy backend cần cấu hình CORS để frontend có thể gọi API hợp lệ.
+2.3.8. Tailwind CSS và các thư viện hỗ trợ giao diện
+Tailwind CSS là framework CSS theo hướng utility-first, cho phép xây dựng giao diện bằng các class tiện ích. Trong Rabbit Store, Tailwind CSS được dùng để thiết kế bố cục, màu sắc, khoảng cách, responsive và các thành phần giao diện như nút bấm, form, danh sách sản phẩm, layout admin và trang checkout.
+Sonner được sử dụng để hiển thị thông báo trên giao diện, ví dụ thông báo đăng nhập thành công, thêm sản phẩm vào giỏ hàng, đặt hàng thành công hoặc hiển thị lỗi. React Icons cung cấp các icon dùng trong giao diện để giúp thao tác trực quan hơn. flatpickr được sử dụng ở phần admin để hỗ trợ chọn ngày hoặc khoảng thời gian khi cần lọc dữ liệu.
+Nhóm công nghệ giao diện này giúp website có trải nghiệm sử dụng tốt hơn, đồng thời giảm thời gian tự xây dựng các thành phần UI phổ biến.
+2.3.9. Công nghệ thanh toán trực tuyến
+Website TD Fashion có tích hợp các công nghệ phục vụ thanh toán trực tuyến. Ở frontend, @paypal/react-paypal-js được sử dụng để hiển thị nút thanh toán PayPal, tạo order và capture thanh toán. Sau khi thanh toán thành công, kết quả được gửi về hệ thống để cập nhật checkout và tạo đơn hàng.
+Ở backend, hệ thống có tích hợp ZaloPay. Khi người dùng chọn thanh toán ZaloPay, backend tạo yêu cầu thanh toán, tạo chữ ký bảo mật bằng HMAC SHA256 thông qua CryptoJS và gửi request đến endpoint của ZaloPay. Backend cũng xử lý callback để cập nhật trạng thái thanh toán.
+Ngoài ra, project có khai báo package VNPay, đây là nền tảng thanh toán phổ biến tại Việt Nam và có thể được mở rộng thêm trong các phiên bản sau. Việc tích hợp các cổng thanh toán giúp website phù hợp hơn với thực tế vận hành thương mại điện tử.
+2.3.10. Công cụ phát triển, kiểm tra và triển khai
+Project sử dụng npm để quản lý package cho cả frontend và backend. Ở backend, Nodemon được sử dụng trong quá trình phát triển để tự động restart server khi mã nguồn thay đổi. Ở frontend, ESLint được sử dụng để kiểm tra lỗi và chuẩn hóa mã nguồn React.
+Serverless-http được sử dụng để hỗ trợ đóng gói ứng dụng Express khi triển khai trên môi trường serverless như Vercel hoặc các nền tảng tương tự. Ngoài ra, các thư viện như qs và moment hỗ trợ xử lý query string và thời gian trong một số nghiệp vụ, đặc biệt là các luồng liên quan đến thanh toán hoặc callback.
+Nhìn chung, các công nghệ được sử dụng trong Rabbit Store tạo thành một hệ sinh thái tương đối đầy đủ cho một website thương mại điện tử. React, Vite và Tailwind CSS hỗ trợ xây dựng giao diện; Redux Toolkit và Axios hỗ trợ quản lý dữ liệu frontend; Node.js và Express đảm nhận API; MongoDB và Mongoose lưu trữ dữ liệu; JWT và bcryptjs hỗ trợ bảo mật; Cloudinary hỗ trợ hình ảnh; còn PayPal và ZaloPay hỗ trợ thanh toán trực tuyến.
+2.4. Tổng quan về MongoDB
+Dự án này em sử dụng MongoDB thay vì MySQL như các dự án khác. MongoDB là hệ quản trị cơ sở dữ liệu NoSQL, lưu trữ dữ liệu dưới dạng document. Mỗi document có cấu trúc gần giống JSON, cho phép biểu diễn dữ liệu linh hoạt hơn so với mô hình bảng truyền thống. Dữ liệu trong MongoDB được tổ chức thành database, collection và document. Có thể hiểu collection tương tự như bảng, còn document tương tự như một bản ghi, nhưng document có thể chứa object lồng nhau hoặc mảng dữ liệu
+Đối với website bán hàng thời trang, MongoDB phù hợp vì sản phẩm có nhiều thuộc tính linh hoạt như size, màu sắc, hình ảnh, tags, chất liệu, kích thước, khối lượng, giá giảm và trạng thái hiển thị. Ngoài ra, các dữ liệu như giỏ hàng, checkout và đơn hàng thường chứa danh sách sản phẩm bên trong, rất phù hợp với cách lưu document có mảng lồng nhau.
+Trong project, MongoDB được sử dụng thông qua Mongoose. Các schema chính gồm:
+User: lưu tên, email, mật khẩu đã hash và vai trò người dùng
+Product: lưu thông tin sản phẩm, giá, giá giảm, tồn kho, SKU, danh mục, thương hiệu, size, màu sắc, hình ảnh và số lượng đã bán.
+Cart: lưu giỏ hàng của khách vãng lai hoặc người dùng đã đăng nhập.
+Checkout: lưu phiên thanh toán trước khi tạo đơn hàng chính thức
+Order: lưu đơn hàng, địa chỉ giao hàng, phương thức thanh toán, trạng thái thanh toán và trạng thái xử lý.
+Subscriber: lưu email người dùng đăng ký nhận tin.
+Ưu điểm của MongoDB trong đề tài là cấu trúc dữ liệu linh hoạt, dễ mở rộng thuộc tính sản phẩm, phù hợp với mô hình JavaScript full-stack và thao tác thuận tiện thông qua Mongoose. Tuy nhiên, khi phát triển hệ thống lớn hơn, cần thiết kế schema cẩn thận để tránh trùng lặp dữ liệu không cần thiết, đồng thời cần quan tâm đến index, hiệu năng truy vấn và tính nhất quán dữ liệu trong các nghiệp vụ như thanh toán, tồn kho và đơn hàng.
+Hình 2.5. Hệ quản trị MongoDB
+2.5. Tổng quan về Frontend của website
+Frontend của TD Fashion là phần giao diện người dùng, được xây dựng bằng React và chạy trên trình duyệt. Frontend chịu trách nhiệm hiển thị dữ liệu, xử lý tương tác người dùng, điều hướng giữa các trang và gửi request đến backend API.
+Về cấu trúc, frontend được tổ chức thành các nhóm chính:
+pages: chứa các trang lớn như Home, Login, Register, Profile, CollectionPage, Checkout, MyOrderPage, OrderDetailsPage và AdminHomePage.
+components: chứa các thành phần giao diện dùng lại như Navbar, Footer, Header, SearchBar, ProductGrid, ProductDetails, CartDrawer, Checkout, AdminLayout và các component quản trị.
+redux/slices: chứa logic quản lý state cho auth, products, cart, checkout, orders và các chức năng admin.
+redux/store.js: cấu hình Redux store và kết hợp các reducer.
+Frontend của website có hai nhóm giao diện chính. Nhóm giao diện khách hàng hỗ trợ xem sản phẩm, tìm kiếm, lọc, xem chi tiết, thêm vào giỏ hàng, checkout và theo dõi đơn hàng. Nhóm giao diện quản trị hỗ trợ admin quản lý người dùng, sản phẩm và đơn hàng.
+Khi người dùng thao tác trên giao diện, frontend sử dụng Axios để gọi API backend. Ví dụ, khi người dùng xem danh sách sản phẩm, frontend gọi API /api/products; khi thêm sản phẩm vào giỏ hàng, frontend gọi API /api/cart; khi đặt hàng, frontend gọi các API liên quan đến checkout và order. Dữ liệu trả về từ backend được lưu vào Redux store hoặc state component, sau đó React render lại giao diện.
+Frontend cũng sử dụng React Router DOM để định nghĩa hệ thống route. Các route thông thường dành cho khách hàng gồm trang chủ, đăng nhập, đăng ký, danh sách sản phẩm, chi tiết sản phẩm, checkout và đơn hàng. Các route /admin được bảo vệ bằng ProtectedRoute, chỉ cho phép người dùng có quyền admin truy cập.
+Nhìn chung, frontend của Rabbit Store đóng vai trò kết nối người dùng với toàn bộ hệ thống. Một frontend tốt giúp khách hàng thao tác dễ dàng, giảm lỗi khi mua hàng và giúp admin vận hành cửa hàng thuận tiện hơn.
+Hình 2.6. Cấu trúc Frontend của dự án
+CHƯƠNG 3: PHÂN TÍCH THIẾT KẾ VÀ XÂY DỰNG CƠ SỞ DỮ LIỆU
+3.1. Khảo sát hệ thống và đặc tả nghiệp vụ
+3.1.1. Giới thiệu đơn vị khảo sát
+Đơn vị khảo sát: thời trang Krik
+Địa chỉ: 280 đường Nguyễn Trãi, phường Thanh Xuân, thành phố Hà Nội
+KRIK là một thương hiệu thời trang nam tại Việt Nam, hướng đến phong cách trẻ trung, lịch lãm và dễ ứng dụng hằng ngày. Thương hiệu này được thành lập khoảng năm 2013, ban đầu hoạt động dưới tên “Tony4men”, sau đó đổi tên thành KRIK vào khoảng năm 2022 để xây dựng hình ảnh hiện đại và chuyên nghiệp hơn.
+Hiện nay, KRIK tập trung chủ yếu vào phân khúc thời trang nam “smart casual”  tức là kết hợp giữa sự lịch sự và năng động. Các sản phẩm nổi bật gồm áo polo, sơ mi, áo thun, quần âu, quần kaki, áo khoác và phụ kiện nam. Thiết kế của hãng thường theo hướng tối giản, dễ phối đồ, phù hợp với sinh viên, dân văn phòng trẻ và nam giới thích phong cách Hàn Quốc hoặc basic hiện đại.
+Trang chủ của thời trang Krik: https://krik.vn/
+Hình 3.1. Hình ảnh shop thời trang Krik 280 Nguyễn Trãi
+Hiện nay thời trang Krik có 14 cửa hàng phân bố chủ yếu ở Hà Nội và 1 số tỉnh thành phía Bắc
+3.1.2. Hình thức khảo sát
+Hình thức khảo sát: phỏng vấn trực tiếp tại cửa hàng
+Đối tượng khảo sát: nhân viên chị Mai Hữu Đan - nhân viên của cửa hàng
+STT
+Câu hỏi
+Câu trả lời
+1
+Quy mô hoạt động của cửa hàng hiện tại như thế nào?
+Thành lập từ năm 2013, quy mô hoạt động của KRIK hiện nay được đánh giá là ở mức khá lớn trong phân khúc thời trang nam tầm trung tại Việt Nam, đặc biệt ở khu vực miền Bắc.
+2
+Đối tượng khách hàng chính của cửa hàng là ai?
+Krik tập trung chủ yếu cho những người trẻ từ 18 đến 35 tuổi
+3
+Sản phẩm được phân loại thế nào?
+Sản phẩm được phân loại theo các set như đồ mùa hè, đồ mùa đông, đồ thu đông
+4
+Khó khăn gặp phải khi quản lý bán hàng
+Khó khăn trong việc cập nhật tồn kho, quản lý nhiều đơn hàng và tư vấn khách hàng khi lượng khách tăng cao.
+5
+Mong muốn ở một hệ thống website bán hàng?
+Website cần hiển thị sản phẩm rõ ràng, hỗ trợ tìm kiếm, lọc sản phẩm, giỏ hàng, đặt hàng và quản lý đơn hàng hiệu quả
+Bảng 3.1. Các câu hỏi phỏng vấn với nhân viên cửa hàng
+Đối tượng khảo sát: anh Nguyễn Văn Anh - khách mua hàng
+STT
+Câu hỏi
+Câu trả lời
+1
+Anh biết đến thời trang Krik qua đâu?
+Ở Hà Nội thì Krik khá nổi tiếng, tôi được bạn bè giới thiệu
+2
+Điều gì khiến anh lựa chọn Krik thay vì thương hiệu khác?
+Tôi thấy đồ Krik rất vừa form người của mình, và Krik đẹp nên tôi tin dùng
+3
+Anh đánh giá thế nào về chất lượng sản phẩm ở đây?
+Đồ ở Krik thì miễn bàn, chất lượng vải cũng như độ hoàn thiện làm tôi hài lòng
+4
+Anh đánh giá thế nào về giá cả và chất lượng phục vụ ở đây?
+Giá cả ở đây rất hợp lý, chất lượng phục vụ thì tuyệt vời
+Bảng 3.2. Các câu hỏi với khách mua hàng
+3.2. Phân tích thiết kế
+3.2.1. Danh sách Actor
+STT
+Tên Actor
+Ý nghĩa
+1
+Admin
+Người quản lý là người có toàn quyền tương tác với hệ thống, quyền sử dụng tất cả các chức năng mà website xây dựng, điều khiển và kiểm soát mọi hoạt động của website.
+2
+Người dùng
+Người dùng ở đây là những người truy cập vào
+website. Người dùng chỉ có một số quyền nhất
+định đối với website.
+3
+Khách vãng
+lai
+Là người dùng chưa đăng nhập vào hệ thống. Nhóm người dùng này có thể xem sản phẩm, tìm kiếm, lọc sản phẩm và thao tác với giỏ hàng tạm thời.
+Bảng 3.3. Danh sách Actor
+3.2.2. Danh sách chức năng
+STT
+Chức năng
+Actor có thể truy
+cập
+1
+Xem trang chủ
+Khách vãng lai, khách hàng, admin
+2
+Đăng ký tài khoản
+Khách hàng
+3
+Đăng nhập
+Khách vãng lai
+4
+Xem danh sách sản phẩm
+Khách vãng lai, khách hàng, admin
+5
+Tìm kiếm, lọc, sắp xếp sản phẩm
+Khách hàng, khách vãng lai, admin
+6
+Xem chi tiết sản phẩm
+Khách hàng, khách vãng lai, admin
+7
+Xem sản phẩm mới, bán chạy
+Khách hàng, khách vãng lai, admin
+8
+Đăng ký nhận tin
+Khách hàng, khách vãng lai
+9
+Quản lý giỏ hàng
+Khach vãng lai, khách hàng
+10
+Hợp nhất giỏ hàng khi đăng nhập
+Khách hàng
+11
+Xem thông tin cá nhân
+Khách hàng, admin
+12
+Cập nhật thông tin cá nhân, đổi password
+Khách hàng, admin
+13
+Tạo checkout
+Khách hàng
+14
+Thanh toán
+Khách hàng
+15
+Hoàn tất checkout và tạo đơn hàng
+Khách hàng
+16
+Xem lịch sử đơn cá nhân
+Khách hàng
+17
+Xem chi tiết đơn cá nhân
+Khách hàng
+18
+Huỷ đơn cá nhân
+Khách hàng
+19
+Quản lý người dùng
+Admin
+20
+Quản lý sản phẩm
+Admin
+21
+Quản lý đơn hàng
+Admin
+Bảng 3.4. Danh sách chức năng
+3.3. Biểu đồ use case
+3.3.1. Sơ đồ tổng quát
+Hình 3.2. Biểu đồ tổng quát
+3.3.2. Use case cho admin
+Hình 3.3. Sơ đồ use case Admin
+3.3.3. Use case cho khách hàng
+Hình 3.4. Sơ đồ use case khách hàng
+3.4. Đặc tả use case
+3.4.1. Khách hàng
+Use case đăng ký
+Hình 3.5. Sơ đồ use case khách hàng đăng ký
+Tên
+Đăng ký
+Định nghĩa
+Khách hàng muốn đăng ký thành viên của hệ thống
+Actor
+Khách hàng
+Điều kiện kiên quyết
+Khách hàng ghé thăm và chưa làm thành viên của hệ thống
+Dòng sự kiện chính
+Từ giao diện chính khách hàng bấm vào ô đăng đăng ký
+Bấm vào giao diện đăng ký
+Nhập thông tin cá nhân sau đó nhấn nút đăng ký
+Hệ thống kiểm tra xem đã hợp lệ chưa, nếu chưa thì báo chưa hợp lệ, nếu thành công thì hệ thống sẽ cập nhật thông tin khách hàng
+Điều kiện sau
+Khách hàng trở thành thành viên của hệ thống
+Bảng 3.5. Use case đăng ký
+Use case đăng nhập
+Hình 3.6. Sơ đồ use case khách hàng đăng nhập
+Tên
+Đăng nhập
+Định nghĩa
+Khách hàng đăng nhập vào website
+Actor
+Khách hàng
+Điều kiện kiên quyết
+Thành viên chưa đăng nhập vào hệ thống
+Dòng sự kiện chính
+Từ giao diện khách hàng chọn đăng nhập
+Hệ thống hiển thị giao diện đăng nhập
+Khách hàng nhập tên đăng nhập và mật khẩu
+Hệ thống kiểm tra, nếu sai thông tin đăng nhập thì quay lại màn hình đăng nhập
+Điều kiện sau
+Nếu đúng thì khách hàng thành công đăng nhập vào hệ thống
+Bảng 3.6. Use case đăng nhập
+Use case tìm kiếm
+Hình 3.7. Sơ đồ use case tìm kiếm
+Tên
+Tìm kiếm
+Định nghĩa
+Cho phép tìm kiếm sản phẩm
+Actor
+Khách hàng
+Dòng sự kiện chính
+Khách hàng click vào ô tìm kiếm
+Khách hàng nhập tên sản phẩm cần tìm kiếm và bấm enter
+Hệ thống sẽ kiếm tra, nếu sản phẩm không tồn tại thì sẽ hiển thị không tồn tại
+Điều kiện sau
+Nếu tồn tại sản phẩm thì sản phẩm sẽ xuất hiện
+Bảng 3.7. Use tìm kiếm
+Use case thêm sản phẩm vào giỏ hàng
+Hình 3.8. Use case thêm sản phẩm vào giỏ hàng
+Tên
+Thêm sản phẩm vào giỏ hàng
+Định nghĩa
+Cho phép khách hàng thêm sản phẩm vào giỏ hàng
+Actor
+Khách hàng
+Điều kiện kiên quyết
+Sản phẩm đã được chọn
+Dòng sự kiện chính
+Chọn nút thêm vào giỏ hàng để thêm
+Điều kiện sau
+Hiển thị các sản phẩm được thêm
+Bảng 3.8. Use case thêm sản phẩm
+Use case xem giỏ hàng
+Hình 3.9. Use case xem giỏ hàng
+Tên
+Xem giỏ hàng
+Định nghĩa
+Cho phép khách hàng xem tất cả sản phẩm đã thêm vào giỏ hàng
+Actor
+Khách hàng
+Dòng sự kiện chính
+Khách hàng click vào nút giỏ hàng trong website
+Điều kiện sau
+Hiển thị giỏ hàng và các sản phẩm đã được thêm vào giỏ hàng
+Bảng 3.9. Use case xem giỏ hàng
+Use case thanh toán
+Hình 3.10. Use case thanh toán
+Tên
+Thanh toán
+Định nghĩa
+Cho phép thanh toán các sản phẩm trong giỏ hàng
+Actor
+Khách hàng
+Dòng sự kiện chính
+Thành viên nhấn nút thanh toán để thanh toán đơn hàng
+Giao diện thanh toán xuất hiện, hệ thống sẽ hiển thị thông tin đơn hàng và khách hàng sẽ điền thông tin cá nhân vào đơn hàng
+Nếu điền không đầy đủ thông tin thì không thanh toán được
+Nếu chuyển khoản thì hệ thống sẽ hiện giao diện chuyển khoản và làm theo hướng dẫn
+Thanh toán thành công và đơn hàng được lưu lại
+Điều kiện sau
+Hiển thị giỏ hàng và các sản phẩm được thêm vào giỏ hàng
+Bảng 3.10. Use case thanh toán
+3.4.2. Admin
+Use case đăng nhập
+Hình 3.11. Use đăng nhập admin
+Tên
+Đăng nhập
+Định nghĩa
+Người quản trị hệ thống muốn vào hệ thống
+Actor
+Admin
+Dòng sự kiện chính
+Hệ thống hiển thị giao diện đăng nhập, yêu cầu người quản trị đăng nhập tài khoản và mật khẩu
+Người quản trị nhập tên tài khoản và mật khẩu, sau đó nhấn đăng nhập
+Hệ thống kiểm tra thông tin tài khoản và mật khẩu, nếu sai thì đăng nhập thất bại
+Điều kiện sau
+Quản trị viên đăng nhập thành công và sử dụng các chức năng của hệ thống
+Bảng 3.11. Use case đăng nhập của admin
+Use case quản lý tài khoản
+Hình 3.12. Use case quản lý tài khoản
+Tên
+Quản lý tài khoản
+Định nghĩa
+Quản trị viên muốn quản lý tài khoản khách hàng
+Actor
+Admin
+Dòng sự kiện chính
+Quản trị viên vào giao diện quản trị viên, click vào mục người dùng
+Muốn xoá tài khoản nào thì bấm vào nút xoá ở vị trí tương đương
+Hệ thống hiển thị thông báo có chắc chắn muốn xoá
+Xoá thành công và trả về giao diện admin
+Điều kiện sau
+Hệ thống hiển thị danh sách tài khoản
+Bảng 3.12. Use case quản lý tài khoản
+Use case quản lý sản phẩm
+Hình 3.13. Use case quản lý sản phẩm
+Tên
+Quản lý sản phẩm
+Định nghĩa
+Quản trị viên muốn chỉnh sửa ở mục sản phẩm
+Actor
+Admin
+Dòng sự kiện chính
+- Người quản trị chọn giao diện quản lý sản phẩm
+-  Người quản trị chọn một nút thêm sản phẩm
+-  Hiển thị Form nhập thông tin sản phẩm
+-  Nhập thông tin sản phẩm chọn nút Thêm sản phẩm
+- Hệ thống sẽ thêm sản phẩm vào cơ sở dữ liệu
+Điều kiện sau
+Hệ thống hiển thị danh sách sản phẩm
+Bảng 3.13. Use case quản lý sản phẩm
+Use case sửa sản phẩm
+Tên
+Sửa sản phẩm
+Định nghĩa
+Khi người quản trị viên muốn sửa thông tin sản phẩm
+Actor
+Admin
+Dòng sự kiện chính
+- Người quản trị chọn giao diện quản lý sản phẩm
+- Người quản trị chọn một nút sửa sản phẩm
+- Form hiển thị thông tin sản phẩm cần sửa
+- Nhập thông tin sản phẩm muốn sửa chọn nút cập nhật sản phẩm
+- Hệ thống sẽ cập nhật sản phẩm và trả về giao diện liệt kê sản phẩm
+Điều kiện sau
+Hệ thống hiển thị danh sách sản phẩm
+Bảng 3.14. Use case sửa sản phẩm
+Use case xoá sản phẩm
+Tên
+Xoá sản phẩm
+Định nghĩa
+Khi quản trị viên muốn xoá sản phẩm
+Actor
+Admin
+Dòng sự kiện chính
+Người quản trị chọn quản lý sản phẩm
+Chọn nút xoá sản phẩm
+Hệ thống gửi yêu cầu có chắc chắn muốn xoá, bấm OK
+Điều kiện sau
+Sản phẩm được xoá khỏi danh mục sản phẩm
+Bảng 3.15. Use case xoá sản phẩm
+Use case quản lý danh mục sản phẩm
+Hình 3.14. Use case quản lý danh mục sản phẩm
+Use case quản lý đơn hàng
+Hình 3.15. Use case quản lý đơn hàng
+Use case xem thông tin đơn hàng
+Tên
+Xem thông tin đơn hàng
+Định nghĩa
+Khi quản trị viên muốn xem đơn hàng
+Actor
+Admin
+Dòng sự kiện chính
+Quản trị viên ấn vào danh mục đơn hàng trong nền cho quản trị viên
+Tất cả đơn hàng hiện ra chi tiết như loại, thời gian và giá cả
+Điều kiện sau
+Bấm tiếp xem chi tiết nếu muốn xem chi tiết đơn hàng
+Bảng 3.16. Use case xem chi tiết đơn hàng
+3.5. Thiết kế cơ sở dữ liệu
+3.5.1. Bảng người dùng
+Tên trường
+Kiểu dữ liệu
+Ràng buộc
+Mô tả
+_id
+ObjectId
+Khóa chính, tự sinh
+Mã định danh duy nhất của người dùng
+name
+String
+Bắt buộc, trim
+Họ tên người dùng
+email
+String
+Bắt buộc, duy nhất, trim, đúng định dạng email
+Email đăng nhập của người dùng
+password
+String
+Bắt buộc, tối thiểu 6 ký tự, chỉ gồm chữ và số, được hash trước khi lưu
+Mật khẩu đã mã hóa của người dùng
+role
+String
+Enum: customer, admin; mặc định customer
+Vai trò của người dùng trong hệ thống
+createdAt
+Date
+Tự sinh bởi timestamps
+Thời điểm tạo tài khoản
+updatedAt
+Date
+Tự sinh bởi timestamps
+Thời điểm cập nhật tài khoản gần nhất
+Bảng 3.17. Thông tin người dùng
+3.5.2. Bảng sản phẩm
+Tên trường
+Kiểu dữ liệu
+Ràng buộc
+Mô tả
+_id
+ObjectId
+Khóa chính, tự sinh
+Mã định danh duy nhất của sản phẩm
+name
+String
+Bắt buộc, trim
+Tên sản phẩm
+description
+String
+Bắt buộc
+Mô tả chi tiết sản phẩm
+price
+Number
+Bắt buộc
+Giá bán gốc của sản phẩm
+discountPrice
+Number
+Không bắt buộc
+Giá sau giảm nếu có
+countInStock
+Number
+Bắt buộc, mặc định 0
+Số lượng sản phẩm còn trong kho
+sku
+String
+Bắt buộc, duy nhất
+Mã SKU của sản phẩm
+category
+String
+Bắt buộc
+Danh mục sản phẩm
+brand
+String
+Không bắt buộc
+Thương hiệu sản phẩm
+sizes
+Array<String>
+Bắt buộc
+Danh sách kích thước sản phẩm
+colors
+Array<String>
+Bắt buộc
+Danh sách màu sắc sản phẩm
+collections
+String
+Bắt buộc
+Bộ sưu tập hoặc nhóm sản phẩm
+material
+String
+Không bắt buộc
+Chất liệu sản phẩm
+gender
+String
+Enum: Nam, Nữ
+Giới tính phù hợp của sản phẩm
+images
+Array<Object>
+Không bắt buộc
+Danh sách hình ảnh sản phẩm
+images.url
+String
+Bắt buộc nếu có phần tử image
+Đường dẫn hình ảnh sản phẩm
+images.altText
+String
+Không bắt buộc
+Văn bản thay thế cho hình ảnh
+isFeatured
+Boolean
+Mặc định false
+Đánh dấu sản phẩm nổi bật
+isPublished
+Boolean
+Mặc định false
+Trạng thái hiển thị/công khai sản phẩm
+rating
+Number
+Mặc định 0
+Điểm đánh giá trung bình
+numReviews
+Number
+Mặc định 0
+Số lượng đánh giá
+tags
+Array<String>
+Không bắt buộc
+Danh sách từ khóa/tags của sản phẩm
+user
+ObjectId
+Bắt buộc, ref User
+Người tạo hoặc quản lý sản phẩm
+metaTitle
+String
+Không bắt buộc
+Tiêu đề SEO
+metaDescription
+String
+Không bắt buộc
+Mô tả SEO
+metaKeywords
+String
+Không bắt buộc
+Từ khóa SEO
+dimensions.length
+Number
+Không bắt buộc
+Chiều dài sản phẩm
+dimensions.width
+Number
+Không bắt buộc
+Chiều rộng sản phẩm
+dimensions.height
+Number
+Không bắt buộc
+Chiều cao sản phẩm
+weight
+Number
+Không bắt buộc
+Khối lượng sản phẩm
+totalSold
+Number
+Mặc định 0
+Tổng số lượng đã bán
+createdAt
+Date
+Tự sinh bởi timestamps
+Thời điểm tạo sản phẩm
+updatedAt
+Date
+Tự sinh bởi timestamps
+Thời điểm cập nhật sản phẩm gần nhất
+Bảng 3.18. Thông tin sản phẩm
+3.5.3. Bảng giỏ hàng
+Tên trường
+Kiểu dữ liệu
+Ràng buộc
+Mô tả
+_id
+ObjectId
+Khóa chính, tự sinh
+Mã định danh duy nhất của giỏ hàng
+user
+ObjectId
+Không bắt buộc, ref User
+Người dùng sở hữu giỏ hàng nếu đã đăng nhập
+guestId
+String
+Không bắt buộc
+Mã định danh giỏ hàng cho khách vãng lai
+products
+Array<Object>
+Không bắt buộc
+Danh sách sản phẩm trong giỏ hàng
+products.productId
+ObjectId
+Bắt buộc, ref Product
+Mã sản phẩm trong giỏ hàng
+products.name
+String
+Bắt buộc
+Tên sản phẩm tại thời điểm thêm vào giỏ
+products.image
+String
+Bắt buộc
+Ảnh đại diện sản phẩm
+products.price
+Number
+Bắt buộc
+Giá sản phẩm
+products.discountPrice
+Number
+Không bắt buộc
+Giá giảm của sản phẩm nếu có
+products.size
+String
+Bắt buộc
+Kích thước được chọn
+products.color
+String
+Bắt buộc
+Màu sắc được chọn
+products.quantity
+Number
+Bắt buộc, mặc định 1
+Số lượng sản phẩm trong giỏ
+products.countInStock
+Number
+Bắt buộc
+Số lượng tồn kho tại thời điểm cập nhật giỏ
+totalPrice
+Number
+Bắt buộc, mặc định 0
+Tổng giá trị giỏ hàng
+createdAt
+Date
+Tự sinh bởi timestamps
+Thời điểm tạo giỏ hàng
+updatedAt
+Date
+Tự sinh bởi timestamps
+Thời điểm cập nhật giỏ hàng gần nhất
+Bảng 3.19. Thông tin giỏ hàng
+3.5.4. Bảng thanh toán
+Tên trường
+Kiểu dữ liệu
+Ràng buộc
+Mô tả
+_id
+ObjectId
+Khóa chính, tự sinh
+Mã định danh phiên checkout
+user
+ObjectId
+Bắt buộc, ref User
+Người dùng thực hiện checkout
+checkoutItems
+Array<Object>
+Không bắt buộc
+Danh sách sản phẩm trong phiên checkout
+checkoutItems.productId
+ObjectId
+Bắt buộc, ref Product
+Mã sản phẩm checkout
+checkoutItems.name
+String
+Bắt buộc
+Tên sản phẩm
+checkoutItems.image
+String
+Bắt buộc
+Ảnh sản phẩm
+checkoutItems.price
+Number
+Bắt buộc
+Giá sản phẩm
+checkoutItems.discountPrice
+Number
+Mặc định 0
+Giá giảm của sản phẩm
+checkoutItems.quantity
+Number
+Bắt buộc
+Số lượng sản phẩm
+checkoutItems.size
+String
+Không bắt buộc
+Kích thước được chọn
+checkoutItems.color
+String
+Không bắt buộc
+Màu sắc được chọn
+shippingAddress.address
+String
+Bắt buộc
+Địa chỉ giao hàng
+shippingAddress.city
+String
+Bắt buộc
+Thành phố/tỉnh giao hàng
+shippingAddress.phone
+String
+Bắt buộc
+Số điện thoại nhận hàng
+paymentMethod
+String
+Bắt buộc
+Phương thức thanh toán
+totalPrice
+Number
+Bắt buộc
+Tổng tiền checkout
+isPaid
+Boolean
+Mặc định false
+Trạng thái đã thanh toán hay chưa
+paidAt
+Date
+Không bắt buộc
+Thời điểm thanh toán
+paymentStatus
+String
+Bắt buộc, enum: paid, unpaid
+Trạng thái thanh toán
+paymentDetails
+Mixed
+Không bắt buộc
+Thông tin phản hồi từ cổng thanh toán
+isFinalized
+Boolean
+Mặc định false
+Trạng thái đã chuyển checkout thành đơn hàng hay chưa
+finalizedAt
+Date
+Không bắt buộc
+Thời điểm hoàn tất checkout
+createdAt
+Date
+Tự sinh bởi timestamps
+Thời điểm tạo checkout
+updatedAt
+Date
+Tự sinh bởi timestamps
+Thời điểm cập nhật checkout gần nhất
+Bảng 3.20. Thông tin thanh toán
+3.5.5. Bảng đơn hàng
+Tên trường
+Kiểu dữ liệu
+Ràng buộc
+Mô tả
+_id
+ObjectId
+Khóa chính, tự sinh
+Mã định danh đơn hàng
+user
+ObjectId
+Bắt buộc, ref User
+Người dùng đặt hàng
+orderItems
+Array<Object>
+Không bắt buộc
+Danh sách sản phẩm trong đơn hàng
+orderItems.productId
+ObjectId
+Bắt buộc, ref Product
+Mã sản phẩm trong đơn hàng
+orderItems.name
+String
+Bắt buộc
+Tên sản phẩm tại thời điểm đặt hàng
+orderItems.image
+String
+Bắt buộc
+Ảnh sản phẩm
+orderItems.price
+Number
+Bắt buộc
+Giá sản phẩm
+orderItems.discountPrice
+Number
+Mặc định 0
+Giá giảm của sản phẩm
+orderItems.size
+String
+Không bắt buộc
+Kích thước được chọn
+orderItems.color
+String
+Không bắt buộc
+Màu sắc được chọn
+orderItems.quantity
+Number
+Bắt buộc
+Số lượng đặt mua
+shippingAddress.address
+String
+Bắt buộc
+Địa chỉ giao hàng
+shippingAddress.city
+String
+Bắt buộc
+Thành phố/tỉnh giao hàng
+shippingAddress.phone
+String
+Bắt buộc
+Số điện thoại nhận hàng
+paymentMethod
+String
+Bắt buộc
+Phương thức thanh toán
+totalPrice
+Number
+Bắt buộc
+Tổng tiền đơn hàng
+isPaid
+Boolean
+Mặc định false
+Trạng thái đã thanh toán hay chưa
+paidAt
+Date
+Không bắt buộc
+Thời điểm thanh toán
+isDelivered
+Boolean
+Mặc định false
+Trạng thái đã giao hàng hay chưa
+deliveredAt
+Date
+Không bắt buộc
+Thời điểm giao hàng
+paymentStatus
+String
+Mặc định pending
+Trạng thái thanh toán của đơn hàng
+status
+String
+Enum: Processing, Shipped, Delivered, Cancelled; mặc định Processing
+Trạng thái xử lý đơn hàng
+cancelReason
+String
+Không bắt buộc
+Lý do hủy đơn hàng
+cancelledAt
+Date
+Không bắt buộc
+Thời điểm hủy đơn hàng
+createdAt
+Date
+Tự sinh bởi timestamps
+Thời điểm tạo đơn hàng
+updatedAt
+Date
+Tự sinh bởi timestamps
+Thời điểm cập nhật đơn hàng gần nhất
+Bảng 3.21. Thông tin đơn hàng
+3.5.6. Đăng ký nhận tin
+Tên trường
+Kiểu dữ liệu
+Ràng buộc
+Mô tả
+_id
+ObjectId
+Khóa chính, tự sinh
+Mã định danh người đăng ký nhận tin
+email
+String
+Bắt buộc, duy nhất, trim, lowercase
+Email đăng ký nhận tin
+subscribedAt
+Date
+Mặc định Date.now
+Thời điểm đăng ký nhận tin
+Bảng 3.22. Thông tin đăng ký nhận tin
+CHƯƠNG 4: XÂY DỰNG WEBSITE VÀ KIỂM THỬ
+4.1. Giao diện đăng nhập
+Hình 4.1. Giao diện đăng nhập
+Mô tả: Màn hình đăng nhập được thiết kế nhằm hỗ trợ người dùng truy cập vào
+hệ thống FurniShop bằng tài khoản đã đăng ký trước đó. Giao diện được bố trí đơn giản, trực quan với các trường thông tin cần thiết giúp người dùng dễ dàng thao tác. Người dùng cần nhập địa chỉ email và mật khẩu để thực hiện xác thực tài khoản. Hệ thống hỗ trợ chức năng hiển thị/ẩn mật khẩu nhằm tăng tính thuận tiện trong quá trình nhập liệu. Ngoài ra, chức năng “Quên mật khẩu” được cung cấp để hỗ trợ người dùng khôi phục tài khoản trong trường hợp không nhớ thông tin đăng nhập.
+Ở giao diện đăng nhập, người dùng nhập email và mật khẩu đã đăng ký. Backend kiểm tra email, so sánh mật khẩu người dùng nhập với mật khẩu đã được hash trong cơ sở dữ liệu. Nếu thông tin hợp lệ, hệ thống trả về thông tin người dùng và JWT token. Token này được frontend sử dụng trong các request cần xác thực như xem thông tin cá nhân, checkout, xem đơn hàng hoặc truy cập trang quản trị.
+4.2. Giao diện đăng ký
+Hình 4.2. Giao diện đăng ký
+Mô tả: Màn hình đăng ký được xây dựng nhằm hỗ trợ khách hàng tạo tài khoản
+mới để sử dụng các chức năng mua sắm trên hệ thống FurniShop như đặt hàng, quản lý đơn hàng, lưu sản phẩm yêu thích và đánh giá sản phẩm. Người dùng cần nhập các thông tin cơ bản bao gồm: họ và tên, email, mật khẩu
+Ở giao diện đăng ký, người dùng nhập các thông tin cơ bản gồm họ tên, email và mật khẩu. Hệ thống kiểm tra dữ liệu đầu vào trước khi tạo tài khoản. Họ tên chỉ được chứa chữ cái và khoảng trắng, email phải đúng định dạng và không được trùng với tài khoản đã tồn tại, mật khẩu phải có tối thiểu 6 ký tự và chỉ chứa chữ cái hoặc số. Sau khi đăng ký thành công, backend tạo tài khoản mới trong collection `users`, mật khẩu được mã hóa bằng `bcryptjs` trước khi lưu vào cơ sở dữ liệu.
+4.3. Giao diện Admin
+Hình 4.3. Giao diện tổng quan của Admin
+Trang tổng quan admin là màn hình đầu tiên khi quản trị viên truy cập khu vực quản trị. Màn hình này đóng vai trò điều hướng và cung cấp cái nhìn chung về hoạt động của hệ thống. Từ trang tổng quan, admin có thể chuyển sang các chức năng quản lý người dùng, sản phẩm và đơn hàng thông qua sidebar hoặc các liên kết trong layout quản trị.
+Giao diện admin sử dụng bố cục riêng, tách biệt với giao diện mua hàng của khách hàng. Điều này giúp quản trị viên tập trung vào tác vụ vận hành, giảm nhầm lẫn giữa chức năng quản trị và chức năng mua hàng.
+4.3.1. Giao diện quản lý người dùng
+Hình 4.4. Giao diện quản lý người dùng
+Ở chức năng quản lý người dùng, admin có thể xem danh sách tài khoản, tạo người dùng mới, cập nhật thông tin người dùng và xóa người dùng. Khi tạo hoặc cập nhật tài khoản, hệ thống kiểm tra dữ liệu như tên, email, mật khẩu và vai trò. Vai trò người dùng được giới hạn trong hai giá trị chính là `customer` và `admin`.
+Giao diện quản lý người dùng thường gồm bảng danh sách người dùng và form nhập liệu. Bảng danh sách hiển thị các thông tin như tên, email, vai trò và các nút thao tác sửa hoặc xóa. Khi admin thêm hoặc sửa người dùng, frontend gửi dữ liệu đến các API quản trị như `GET /api/admin/users`, `POST /api/admin/users`, `PUT /api/admin/users/:id` và `DELETE /api/admin/users/:id`.
+Chức năng này giúp admin kiểm soát tài khoản trong hệ thống, tạo tài khoản quản trị khi cần và xử lý các tài khoản không còn sử dụng.
+4.3.2. Giao diện quản lý sản phẩm
+Hình 4.5. Giao diện quản lý sản phẩm
+Ở chức năng quản lý sản phẩm, admin có thể xem toàn bộ sản phẩm, thêm sản phẩm mới, chỉnh sửa thông tin sản phẩm và xóa sản phẩm không còn kinh doanh. Thông tin sản phẩm gồm tên, mô tả, giá, giá giảm, tồn kho, SKU, danh mục, thương hiệu, kích thước, màu sắc, chất liệu, giới tính và hình ảnh. Chức năng upload hình ảnh sử dụng Multer để nhận file, Streamifier để chuyển dữ liệu ảnh thành stream và Cloudinary để lưu trữ ảnh trên cloud.
+Giao diện danh sách sản phẩm hiển thị các sản phẩm hiện có trong hệ thống, giúp admin theo dõi thông tin cơ bản như tên sản phẩm, giá, tồn kho và hình ảnh. Các nút thao tác cho phép admin chuyển sang trang chỉnh sửa hoặc xóa sản phẩm. Khi thêm sản phẩm mới, admin nhập đầy đủ thông tin bắt buộc như tên, mô tả, giá, số lượng tồn kho và SKU. SKU được kiểm tra trùng để tránh nhầm lẫn trong quản lý sản phẩm.
+Giao diện tạo và chỉnh sửa sản phẩm là một phần quan trọng vì sản phẩm thời trang có nhiều thuộc tính như size, màu sắc, chất liệu, giới tính và bộ sưu tập. Những thông tin này được frontend gửi đến backend thông qua API `/api/admin/products`. Sau khi lưu thành công, sản phẩm có thể được hiển thị ở trang danh sách sản phẩm dành cho khách hàng.
+4.3.3. Giao diện quản lý đơn hàng
+Hình 4.6. Giao diện quản lý đơn hàng
+Ở chức năng quản lý đơn hàng, admin có thể xem danh sách đơn hàng, xem chi tiết từng đơn, cập nhật trạng thái xử lý, hủy đơn hàng hoặc xóa đơn hàng. Khi đơn hàng được cập nhật sang trạng thái `Delivered`, hệ thống ghi nhận đơn đã giao, cập nhật trạng thái thanh toán và tăng số lượng đã bán của sản phẩm. Điều này giúp hệ thống theo dõi được sản phẩm bán chạy và tình trạng xử lý đơn hàng.
+Giao diện danh sách đơn hàng giúp admin theo dõi tất cả đơn hàng trong hệ thống. Mỗi đơn hàng có các thông tin như mã đơn, người đặt, ngày tạo, tổng tiền, trạng thái thanh toán và trạng thái xử lý. Khi chọn một đơn hàng, admin có thể xem chi tiết danh sách sản phẩm, địa chỉ giao hàng, số điện thoại, phương thức thanh toán và trạng thái hiện tại.
+Admin có thể cập nhật trạng thái đơn hàng theo các giá trị như `Processing`, `Shipped`, `Delivered` hoặc `Cancelled`. Việc cập nhật trạng thái giúp khách hàng theo dõi tiến trình xử lý đơn. Nếu đơn hàng bị hủy, hệ thống lưu lại lý do hủy và thời điểm hủy để phục vụ việc đối soát sau này.
+4.4. Giao diện người dùng
+Hình 4.7. Giao diện tổng quan người dùng
+Giao diện người dùng là phần trực tiếp phục vụ khách hàng khi truy cập website. Giao diện này được xây dựng theo hướng đơn giản, rõ ràng và phù hợp với website bán hàng thời trang. Người dùng có thể xem sản phẩm, tìm kiếm, lọc sản phẩm, xem chi tiết, thêm vào giỏ hàng, checkout và theo dõi đơn hàng.
+4.4.1. Chi tiết sản phẩm
+Hình 4.8. Giuao diện chi tiết sản phẩm
+Trang chi tiết sản phẩm hiển thị thông tin cụ thể của một sản phẩm, bao gồm hình ảnh, tên sản phẩm, mô tả, giá, giá giảm, size, màu sắc và tình trạng tồn kho. Người dùng cần chọn size, màu sắc và số lượng trước khi thêm sản phẩm vào giỏ hàng. Hệ thống kiểm tra sản phẩm có tồn tại, size và màu sắc hợp lệ, đồng thời số lượng không được vượt quá tồn kho.
+Trang chi tiết sản phẩm còn hỗ trợ hiển thị các sản phẩm tương tự dựa trên giới tính và danh mục. Điều này giúp người dùng có thêm lựa chọn nếu sản phẩm hiện tại chưa phù hợp. Khi người dùng bấm thêm vào giỏ hàng, frontend gửi thông tin sản phẩm gồm `productId`, `quantity`, `size`, `color`, `guestId` hoặc `userId` đến API `/api/cart`.
+Việc bắt buộc chọn size và màu sắc trước khi thêm vào giỏ hàng giúp hạn chế lỗi đặt hàng sai biến thể sản phẩm. Đây là yêu cầu quan trọng đối với website bán hàng thời trang.
+4.4.2. Giao diện giỏ hàng
+Hình 4.9. Giao diện giỏ hàng
+Giỏ hàng cho phép người dùng xem danh sách sản phẩm đã chọn, cập nhật số lượng hoặc xóa sản phẩm. Project hỗ trợ cả giỏ hàng cho khách vãng lai thông qua `guestId` và giỏ hàng cho người dùng đã đăng nhập thông qua `userId`. Khi người dùng đăng nhập, hệ thống có thể hợp nhất giỏ hàng tạm thời với giỏ hàng của tài khoản.
+Mỗi sản phẩm trong giỏ hàng hiển thị tên, hình ảnh, giá, size, màu sắc, số lượng, tồn kho và thành tiền. Người dùng có thể tăng hoặc giảm số lượng sản phẩm. Khi số lượng thay đổi, backend kiểm tra lại tồn kho và tính lại tổng tiền giỏ hàng. Nếu người dùng xóa sản phẩm, sản phẩm được loại khỏi mảng `products` trong collection `carts`
+Giỏ hàng là bước trung gian giữa việc chọn sản phẩm và checkout. Vì vậy, hệ thống cần đảm bảo dữ liệu giỏ hàng chính xác để tránh sai lệch khi tạo đơn hàng.
+4.4.3. Giao diện checkout và thanh toán
+Hình 4.10. Giao diện thanh toán
+Trang checkout cho phép người dùng nhập địa chỉ giao hàng, thành phố, số điện thoại và chọn phương thức thanh toán. Hệ thống hỗ trợ thanh toán khi nhận hàng, PayPal và ZaloPay. Sau khi checkout được hoàn tất, hệ thống tạo đơn hàng chính thức, trừ tồn kho sản phẩm và xóa giỏ hàng của người dùng.
+Khi người dùng tạo checkout, backend lưu dữ liệu vào collection `checkouts`. Nếu thanh toán trực tuyến thành công, trạng thái thanh toán được cập nhật. Sau đó hệ thống finalize checkout để tạo bản ghi trong collection `orders`. Quá trình finalize cũng trừ số lượng tồn kho của từng sản phẩm và xóa giỏ hàng hiện tại của người dùng.
+Việc tách checkout và order giúp hệ thống xử lý tốt hơn các trường hợp thanh toán trực tuyến, vì quá trình thanh toán có thể thành công, thất bại hoặc bị gián đoạn.
+4.4.4. Giao diện đơn hàng
+Hình 4.11. Giao diện đơn hàng
+Người dùng đã đăng nhập có thể xem lịch sử đơn hàng và chi tiết từng đơn hàng. Nếu đơn hàng còn ở trạng thái `Processing`, người dùng có thể gửi yêu cầu hủy đơn và nhập lý do hủy. Chức năng này giúp khách hàng chủ động hơn trong quá trình mua hàng.
+Trang lịch sử đơn hàng hiển thị danh sách các đơn hàng của chính người dùng đang đăng nhập. Mỗi đơn hàng có thể hiển thị mã đơn, ngày đặt hàng, tổng tiền, trạng thái thanh toán và trạng thái xử lý. Người dùng có thể bấm vào từng đơn để xem chi tiết.
+Trang chi tiết đơn hàng hiển thị đầy đủ thông tin như danh sách sản phẩm, số lượng, giá, địa chỉ giao hàng, phương thức thanh toán và trạng thái đơn hàng. Nếu đơn hàng đang ở trạng thái `Processing`, hệ thống cho phép người dùng hủy đơn. Khi hủy, người dùng cần nhập lý do để hệ thống lưu vào trường `cancelReason`.
+4.4.5. Giao diện footer và đăng ký nhận tin
+Hình 4.12. Giao diện đăng ký nhận tin
+4.5. Kiểm thử hệ thống
+Kiểm thử hệ thống được thực hiện nhằm đảm bảo các chức năng chính hoạt động đúng với yêu cầu đặt ra. Các trường hợp kiểm thử tập trung vào nhóm chức năng đăng ký, đăng nhập, sản phẩm, giỏ hàng, checkout, đơn hàng và quản trị.
+STT
+Chức năng kiểm thử
+Dữ liệu/Thao tác kiểm thử
+Kết quả mong đợi
+1
+Đăng ký tài khoản
+Nhập tên, email và mật khẩu hợp lệ
+Tạo tài khoản thành công, mật khẩu được hash, hệ thống trả về token
+2
+Đăng ký tài khoản
+Nhập email đã tồn tại
+Hệ thống thông báo người dùng đã tồn tại
+3
+Đăng ký tài khoản
+Nhập mật khẩu dưới 6 ký tự hoặc chứa ký tự đặc biệt
+Hệ thống từ chối và hiển thị thông báo lỗi
+4
+Đăng nhập
+Nhập đúng email và mật khẩu
+Đăng nhập thành công, lưu thông tin người dùng và token
+5
+Đăng nhập
+Nhập sai email hoặc mật khẩu
+Hệ thống thông báo thông tin đăng nhập không đúng
+6
+Xem danh sách sản phẩm
+Truy cập trang collection
+Hiển thị danh sách sản phẩm và thông tin phân trang
+7
+Lọc sản phẩm
+Chọn size, màu sắc, giới tính, thương hiệu hoặc khoảng giá
+Danh sách sản phẩm thay đổi theo điều kiện lọc
+8
+Xem chi tiết sản phẩm
+Chọn một sản phẩm cụ thể
+Hiển thị đầy đủ thông tin chi tiết sản phẩm
+9
+Thêm vào giỏ hàng
+Chọn size, màu sắc, số lượng hợp lệ
+Sản phẩm được thêm vào giỏ hàng
+10
+Thêm vào giỏ hàng
+Chọn số lượng vượt quá tồn kho
+Hệ thống từ chối và thông báo lỗi
+11
+Cập nhật giỏ hàng
+Tăng, giảm số lượng sản phẩm
+Tổng tiền giỏ hàng được cập nhật chính xác
+12
+Xóa sản phẩm khỏi giỏ
+Xóa một sản phẩm khỏi giỏ hàng
+Sản phẩm bị xóa và tổng tiền được tính lại
+13
+Checkout
+Người dùng chưa đăng nhập thực hiện checkout
+Hệ thống yêu cầu đăng nhập
+14
+Checkout
+Nhập đầy đủ địa chỉ, số điện thoại và phương thức thanh toán
+Tạo checkout thành công
+15
+Thanh toán PayPal/ZaloPay
+Thanh toán thành công
+Cập nhật trạng thái thanh toán và cho phép tạo đơn hàng
+16
+Hoàn tất checkout
+Checkout hợp lệ
+Tạo order, trừ tồn kho và xóa giỏ hàng
+17
+Xem lịch sử đơn hàng
+Người dùng đã đăng nhập truy cập trang đơn hàng
+Hiển thị danh sách đơn hàng của chính người dùng
+18
+Hủy đơn hàng
+Hủy đơn đang ở trạng thái Processing
+Đơn hàng chuyển sang trạng thái Cancelled và lưu lý do hủy
+19
+Truy cập admin
+Người dùng customer truy cập `/admin`
+Hệ thống từ chối truy cập
+20
+Quản lý sản phẩm
+Admin thêm, sửa, xóa sản phẩm
+Dữ liệu sản phẩm được cập nhật chính xác
+21
+Quản lý người dùng
+Admin thêm, sửa, xóa người dùng
+Dữ liệu người dùng được cập nhật chính xác
+22
+Quản lý đơn hàng
+Admin cập nhật trạng thái đơn hàng
+Trạng thái đơn hàng được cập nhật chính xác
+Bảng 4.1. Tổng quan quá trình kiểm thử
+4.6. Tổng quan về kết quả đạt được
+Sau quá trình xây dựng và kiểm thử, hệ thống Rabbit Store đã hoàn thành các chức năng chính của một website bán hàng thời trang. Hệ thống cho phép khách hàng xem sản phẩm, tìm kiếm, lọc, xem chi tiết sản phẩm, quản lý giỏ hàng, checkout, thanh toán và theo dõi đơn hàng. Đối với quản trị viên, hệ thống hỗ trợ quản lý người dùng, quản lý sản phẩm, upload hình ảnh sản phẩm và quản lý đơn hàng.
+Về frontend, website đã xây dựng được giao diện người dùng và giao diện quản trị bằng React. Các màn hình được tổ chức theo component, sử dụng React Router để điều hướng và Redux Toolkit để quản lý trạng thái. Giao diện có khả năng phản hồi theo thao tác của người dùng và gọi dữ liệu từ backend thông qua Axios.
+Về backend, hệ thống đã xây dựng được các nhóm API chính gồm users, products, cart, checkout, orders, upload và admin. Backend sử dụng Express để tổ chức route, JWT để xác thực, bcryptjs để mã hóa mật khẩu, Mongoose để thao tác với MongoDB và Cloudinary để lưu trữ hình ảnh sản phẩm.
+Về cơ sở dữ liệu, hệ thống đã thiết kế và sử dụng các collection phù hợp với nghiệp vụ bán hàng như users, products, carts, checkouts, orders và subscribers. Các dữ liệu quan trọng như sản phẩm, giỏ hàng, đơn hàng và thông tin người dùng được lưu trữ rõ ràng, hỗ trợ tốt cho quá trình vận hành website.
+Nhìn chung, hệ thống đã đáp ứng được mục tiêu ban đầu là xây dựng một website bán hàng thời trang có đầy đủ các chức năng cơ bản cho khách hàng và quản trị viên. Sản phẩm có thể tiếp tục phát triển thêm các chức năng nâng cao như đánh giá sản phẩm, mã giảm giá, phí vận chuyển tự động, email thông báo, báo cáo doanh thu và tối ưu bảo mật trong các phiên bản sau.
+HƯỚNG KẾT LUẬN VÀ PHÁT TRIỂN
+Kết luận
+Trong suốt quá trình thực hiện đồ án tốt nghiệp, dưới sự hướng dẫn tận tình của ThS.Phan Như Minh, em đã hoàn thành đề tài theo đúng yêu cầu và tiến độ đề ra. Thông qua quá trình nghiên cứu và triển khai, em đã thực hiện được các nội dung chính sau:
+Xác định vấn đề, nghiên cứu tài liệu và lựa chọn hướng tiếp cận phù hợp cho đề tài
+Phân tích và thiết kế hệ thống theo các yêu cầu đã đặt ra
+Xây dựng ứng dụng hỗ trợ học tập cho sinh viên, bám sát các đặc tả và thiết kế ban đầu của ứng dụng
+Mặc dù đã có nhiều cố gắng trong việc hoàn thiện và phát triển ứng dụng, song do kiến thức và kinh nghiệm thực tiễn còn hạn chế nên sản phẩm vẫn không tránh khỏi một số thiếu sót. Vì vậy, em rất mong nhận được những ý kiến đóng góp và nhận xét từ thầy cô để có thể tiếp tục hoàn thiện đồ án một cách tốt hơn.
+Hạn chế của hệ thống
+Mặc dù hệ thống đã hoàn thiện và đáp ứng được các yêu cầu nghiệp vụ cơ bản, dự án vẫn còn một số hạn chế nhất định do giới hạn về mặt thời gian và nguồn lực. Cụ thể, hệ thống hiện chủ yếu được triển khai và kiểm thử trên môi trường mô phỏng với quy mô nhỏ, chưa được đánh giá khả năng chịu tải cũng như tối ưu hóa hiệu suất (caching, load balancing) để đáp ứng lượng truy cập lớn trong thực tế. Bên cạnh đó, website chưa được tích hợp các tính năng nâng cao nhằm tối ưu trải nghiệm người dùng như hệ thống gợi ý sản phẩm thông minh (AI Recommendation) hay hỗ trợ đa dạng các cổng thanh toán quốc tế. Cuối cùng, phân hệ quản trị mới chỉ dừng ở mức quản lý dữ liệu nền tảng, chưa giải quyết được các nghiệp vụ vận hành phức tạp của doanh nghiệp như quản lý kho bãi đa chi nhánh hay đồng bộ lộ trình vận chuyển theo thời gian thực. Việc khắc phục những điểm yếu này sẽ là hướng phát triển tiềm năng để dự án mang tính ứng dụng cao hơn trong tương lai.
+Hướng phát triển đề tài
+Dựa trên những kết quả đã đạt được và các hạn chế còn tồn tại, định hướng phát triển của đề tài trong tương lai sẽ tập trung vào việc nâng cao hiệu suất và tính ứng dụng thực tiễn. Trước tiên, hệ thống cần được tối ưu hóa kiến trúc phần mềm, ứng dụng cơ chế bộ nhớ đệm (caching) và cân bằng tải (load balancing), tiến tới triển khai trên nền tảng điện toán đám mây để đảm bảo tính ổn định khi lượng người dùng tăng đột biến. Thứ hai, dự án hướng tới việc tích hợp các thuật toán trí tuệ nhân tạo (AI) và học máy (Machine Learning) để xây dựng hệ thống gợi ý sản phẩm thông minh, cá nhân hóa trải nghiệm mua sắm, đồng thời mở rộng kết nối với các ví điện tử và cổng thanh toán quốc tế. Cuối cùng, phân hệ quản trị sẽ được nâng cấp thành một hệ thống quản lý tổng thể, bổ sung các nghiệp vụ quản lý chuỗi cung ứng, kho bãi đa chi nhánh và tự động đồng bộ hóa với API của các đơn vị vận chuyển để theo dõi lộ trình đơn hàng theo thời gian thực
+TÀI LIỆU THAM KHẢO
+https://developer.mozilla.org/en-US/docs/Web/JavaScript
+https://nodejs.org/en/docs/
+https://expressjs.com/
+https://www.mongodb.com/docs/manual
+https://developer.mozilla.org/
+https://tailwindcss.com/doc

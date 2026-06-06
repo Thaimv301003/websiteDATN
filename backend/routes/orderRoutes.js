@@ -1,6 +1,7 @@
 // backend/routes/orderRoutes.js
 const express = require("express");
 const Order = require("../models/Order");
+const Product = require("../models/Product");
 const { protect } = require("../middleware/authMiddleware");
 
 const router = express.Router();
@@ -52,7 +53,35 @@ router.get("/:id", protect, async (req, res) => {
       return res.status(403).json({ message: "Không có quyền" });
     }
 
-    res.json(order);
+    // Kiểm tra xem từng item đã được review trong đơn hàng này chưa
+    const orderItemsWithReviewStatus = await Promise.all(
+      order.orderItems.map(async (item) => {
+        const product = await Product.findById(item.productId).select("reviews");
+        const isReviewed = product
+          ? product.reviews.some(
+              (r) =>
+                r.orderId.toString() === order._id.toString() &&
+                r.user.toString() === req.user._id.toString()
+            )
+          : false;
+        return {
+          productId: item.productId,
+          name: item.name,
+          image: item.image,
+          price: item.price,
+          discountPrice: item.discountPrice,
+          size: item.size,
+          color: item.color,
+          quantity: item.quantity,
+          isReviewed,
+        };
+      })
+    );
+
+    const orderObj = order.toObject();
+    orderObj.orderItems = orderItemsWithReviewStatus;
+
+    res.json(orderObj);
   } catch (error) {
     console.error("Lỗi ở GET /:id:", error);
     res.status(500).json({ message: "Lỗi server" });
