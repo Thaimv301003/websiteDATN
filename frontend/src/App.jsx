@@ -21,6 +21,7 @@ import EditProductpage from "./components/Admin/EditProductpage";
 import OrderManagement from "./components/Admin/OrderManagement";
 import Orderdetailpage from "./components/Admin/Orderdetailpage";
 import CreateProductpage from "./components/Admin/CreateProductpage";
+import AdminChatPage from "./pages/AdminChatPage";
 
 
 import { Provider } from "react-redux";
@@ -72,6 +73,7 @@ const App = () => {
             <Route path="orders" element={<OrderManagement />} />
             <Route path="orders/:id" element={<Orderdetailpage />} />
             <Route path="products/create" element={<CreateProductpage />} />
+            <Route path="chat" element={<AdminChatPage />} />
           </Route>
         </Routes>
       </BrowserRouter>

@@ -1,6 +1,7 @@
 import React from "react";
 import Header from "../Common/Header";
 import Footer from "../Common/Footer";
+import Chatbox from "../Common/Chatbox";
 import { Outlet } from "react-router-dom";
 
 const UserLayout = () => {
@@ -10,8 +11,10 @@ const UserLayout = () => {
       <Header />
       {/* Main content */}
       <main>
-        <Outlet/>
+        <Outlet />
       </main>
+      {/* Nút chat hỗ trợ khách hàng */}
+      <Chatbox />
       {/* Footer */}
       <Footer />
     </>

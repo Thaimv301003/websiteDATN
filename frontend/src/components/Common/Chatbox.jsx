@@ -38,7 +38,10 @@ const Chatbox = () => {
 
       // 2. Kết nối Socket
       const socketUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
-      const socket = io(socketUrl);
+      const socket = io(socketUrl, {
+        transports: ["polling", "websocket"],
+        withCredentials: true,
+      });
       socketRef.current = socket;
 
       // Join room riêng của user
@@ -90,9 +93,8 @@ const Chatbox = () => {
       {/* Nút bong bóng chat */}
       <button
         onClick={handleToggle}
-        className={`w-14 h-14 rounded-full flex items-center justify-center text-white shadow-2xl transition transform hover:scale-110 active:scale-95 ${
-          isOpen ? "bg-red-500 hover:bg-red-600 rotate-90" : "bg-yellow-400 hover:bg-yellow-500 text-gray-900"
-        } duration-300`}
+        className={`w-14 h-14 rounded-full flex items-center justify-center text-white shadow-2xl transition transform hover:scale-110 active:scale-95 ${isOpen ? "bg-red-500 hover:bg-red-600 rotate-90" : "bg-yellow-400 hover:bg-yellow-500 text-gray-900"
+          } duration-300`}
       >
         {isOpen ? (
           <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -147,11 +149,10 @@ const Chatbox = () => {
                     className={`flex ${isMe ? "justify-end" : "justify-start"}`}
                   >
                     <div
-                      className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm shadow-sm leading-relaxed ${
-                        isMe
+                      className={`max-w-[75%] rounded-2xl px-4 py-2.5 text-sm shadow-sm leading-relaxed ${isMe
                           ? "bg-yellow-400 text-gray-900 rounded-tr-none font-medium"
                           : "bg-white text-gray-800 border border-gray-100 rounded-tl-none"
-                      }`}
+                        }`}
                     >
                       <p>{msg.text}</p>
                       <span className="block text-[9px] text-gray-400 text-right mt-1 font-semibold">

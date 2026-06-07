@@ -31,14 +31,17 @@ const AdminChatPage = () => {
   // 1. Kết nối socket và lắng nghe tin nhắn toàn cục
   useEffect(() => {
     const socketUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:3000";
-    const socket = io(socketUrl);
+    const socket = io(socketUrl, {
+      transports: ["polling", "websocket"],
+      withCredentials: true,
+    });
     socketRef.current = socket;
 
     socket.emit("join_admin");
 
     socket.on("messageReceived", (data) => {
       dispatch(addIncomingMessage(data));
-      
+
       // Nếu admin đang xem chính phòng chat của user gửi tin này, tự động đánh dấu đã đọc
       if (activeUserId && data.userId === activeUserId) {
         dispatch(markChatAsRead(activeUserId));
@@ -96,9 +99,8 @@ const AdminChatPage = () => {
                 <button
                   key={room._id}
                   onClick={() => handleSelectRoom(room.user._id)}
-                  className={`w-full text-left p-4 flex items-center justify-between transition hover:bg-gray-50 ${
-                    isActive ? "bg-yellow-50 hover:bg-yellow-50" : ""
-                  }`}
+                  className={`w-full text-left p-4 flex items-center justify-between transition hover:bg-gray-50 ${isActive ? "bg-yellow-50 hover:bg-yellow-50" : ""
+                    }`}
                 >
                   <div className="flex items-center space-x-3 truncate">
                     <div className="w-10 h-10 rounded-full bg-yellow-100 text-yellow-800 font-bold flex items-center justify-center text-sm shadow-inner">
@@ -117,9 +119,9 @@ const AdminChatPage = () => {
                     <span className="text-[10px] text-gray-400 font-semibold">
                       {lastMsg
                         ? new Date(lastMsg.createdAt).toLocaleTimeString("vi-VN", {
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          })
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })
                         : ""}
                     </span>
                     {room.unreadByAdmin && (
@@ -162,11 +164,10 @@ const AdminChatPage = () => {
                     className={`flex ${isMe ? "justify-end" : "justify-start"}`}
                   >
                     <div
-                      className={`max-w-[70%] rounded-2xl px-4 py-2.5 text-sm shadow-sm leading-relaxed ${
-                        isMe
+                      className={`max-w-[70%] rounded-2xl px-4 py-2.5 text-sm shadow-sm leading-relaxed ${isMe
                           ? "bg-yellow-400 text-gray-900 rounded-tr-none font-medium"
                           : "bg-white text-gray-800 border border-gray-100 rounded-tl-none"
-                      }`}
+                        }`}
                     >
                       <p>{msg.text}</p>
                       <span className="block text-[9px] text-gray-400 text-right mt-1 font-semibold">

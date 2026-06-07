@@ -5,6 +5,7 @@ import {
   FaSignOutAlt,
   FaStore,
   FaUser,
+  FaComments,
 } from "react-icons/fa";
 import { useDispatch } from "react-redux";
 import { Link, NavLink, useNavigate } from "react-router-dom";
@@ -62,6 +63,17 @@ const AdminSideBar = () => {
         >
           <FaClipboardList /> {/* Thêm biểu tượng */}
           <span>Đơn hàng</span> {/* Thêm text mô tả */}
+        </NavLink>
+        <NavLink
+          to="/admin/chat"
+          className={({ isActive }) =>
+            isActive
+              ? "bg-gray-700 text-white py-3 px-4 rounded flex items-center space-x-2"
+              : "text-gray-300 hover:bg-gray-700 hover:text-white py-3 px-4 rounded flex items-center space-x-2"
+          }
+        >
+          <FaComments />
+          <span>Hỗ trợ Chat</span>
         </NavLink>
         <NavLink
           to="/"
