@@ -152,9 +152,9 @@ const OrderDetailsPage = () => {
                       <tr key={`${item.productId}-${idx}`} className="border-b">
                         <td className="py-2 px-3 text-center">
                           <img
-                            src={item.image || "/images/products/tivi.svg"}
+                            src={item.image || "/images/products/tv-qled-55.jpg"}
                             alt={item.name}
-                            className="w-10 h-10 object-contain bg-slate-900 rounded mx-auto"
+                            className="w-10 h-10 object-contain bg-gray-50 border rounded mx-auto"
                           />
                         </td>
                         <td className="py-2 px-3">

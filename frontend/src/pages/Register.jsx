@@ -175,14 +175,14 @@ const Register = () => {
           </div>
           <div className="grid grid-cols-2 gap-4 my-6">
             <img
-              src="/images/products/maygiat.svg"
+              src="/images/products/washer-front-gray.jpg"
               alt="Máy giặt Inverter"
-              className="w-full h-36 object-contain bg-white/10 rounded-xl p-3"
+              className="w-full h-36 object-contain bg-white rounded-xl p-2"
             />
             <img
-              src="/images/products/dieuhoa.svg"
+              src="/images/products/ac-inverter-hq.jpg"
               alt="Điều hòa Gas R32"
-              className="w-full h-36 object-contain bg-white/10 rounded-xl p-3"
+              className="w-full h-36 object-contain bg-white rounded-xl p-2"
             />
           </div>
           <p className="text-sm text-blue-100">

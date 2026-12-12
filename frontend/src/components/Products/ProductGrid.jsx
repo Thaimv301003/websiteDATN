@@ -17,9 +17,9 @@ const ProductGrid = ({ products = [], loading, error }) => {
           <Link key={product._id} to={`/product/${product._id}`} className="block group">
             <div className="bg-white border border-gray-200 p-4 rounded-xl shadow-sm hover:shadow-lg transition h-full flex flex-col justify-between">
               <div>
-                <div className="w-full h-60 mb-4 bg-slate-900 rounded-lg overflow-hidden flex items-center justify-center p-3">
+                <div className="w-full h-60 mb-4 bg-gray-50 border border-gray-100 rounded-lg overflow-hidden flex items-center justify-center p-2">
                   <img
-                    src={product.images?.[0]?.url || "/images/products/tivi.svg"}
+                    src={product.images?.[0]?.url || "/images/products/tv-qled-55.jpg"}
                     alt={
                       product.images?.[0]?.altText || product.name || "Sản phẩm điện máy"
                     }

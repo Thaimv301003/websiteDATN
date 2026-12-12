@@ -85,9 +85,9 @@ const OrderConfirmationPage = () => {
                   className="flex items-center border-b pb-3"
                 >
                   <img
-                    src={item.image || "/images/products/tivi.svg"}
+                    src={item.image || "/images/products/tv-qled-55.jpg"}
                     alt={item.name}
-                    className="w-16 h-16 object-contain bg-slate-900 p-1 rounded-md mr-4"
+                    className="w-16 h-16 object-contain bg-gray-50 border p-1 rounded-md mr-4"
                   />
                   <div>
                     <h4 className="text-md font-semibold">{item.name}</h4>

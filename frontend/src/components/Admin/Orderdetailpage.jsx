@@ -313,8 +313,8 @@ const OrderDetailPage = () => {
                     <td className="py-3 px-4 font-medium">{item.name}</td>
                     <td className="py-3 px-4">
                       <img
-                        src={item.image || "/images/products/tivi.svg"}
-                        className="w-14 h-14 object-contain bg-slate-900 rounded-md shadow p-1"
+                        src={item.image || "/images/products/tv-qled-55.jpg"}
+                        className="w-14 h-14 object-contain bg-gray-50 border rounded-md shadow p-1"
                       />
                     </td>
                     <td className="py-3 px-4">{item.variant || "Tiêu chuẩn"}</td>

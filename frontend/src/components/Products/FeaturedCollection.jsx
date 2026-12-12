@@ -33,26 +33,34 @@ const FeaturedCollection = () => {
         </div>
 
         <div className="lg:w-1/2 w-full bg-slate-900 p-8 grid grid-cols-2 gap-4">
-          <img
-            src="/images/products/giadung.svg"
-            alt="Gia dụng thông minh"
-            className="w-full h-44 object-contain rounded-xl bg-white/5 p-2"
-          />
-          <img
-            src="/images/products/amthanh.svg"
-            alt="Âm thanh giải trí"
-            className="w-full h-44 object-contain rounded-xl bg-white/5 p-2"
-          />
-          <img
-            src="/images/products/tivi.svg"
-            alt="Smart Tivi"
-            className="w-full h-44 object-contain rounded-xl bg-white/5 p-2"
-          />
-          <img
-            src="/images/products/dieuhoa.svg"
-            alt="Điều hòa Inverter"
-            className="w-full h-44 object-contain rounded-xl bg-white/5 p-2"
-          />
+          <div className="bg-white rounded-xl p-2 h-44 flex items-center justify-center overflow-hidden">
+            <img
+              src="/images/products/ap-airfryer.jpg"
+              alt="Gia dụng thông minh"
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <div className="bg-white rounded-xl p-2 h-44 flex items-center justify-center overflow-hidden">
+            <img
+              src="/images/products/audio-soundbar.jpg"
+              alt="Âm thanh giải trí"
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <div className="bg-white rounded-xl p-2 h-44 flex items-center justify-center overflow-hidden">
+            <img
+              src="/images/products/tv-oled-lg.jpg"
+              alt="Smart Tivi"
+              className="w-full h-full object-contain"
+            />
+          </div>
+          <div className="bg-white rounded-xl p-2 h-44 flex items-center justify-center overflow-hidden">
+            <img
+              src="/images/products/ac-daikin.jpg"
+              alt="Điều hòa Inverter"
+              className="w-full h-full object-contain"
+            />
+          </div>
         </div>
       </div>
     </section>

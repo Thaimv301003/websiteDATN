@@ -37,45 +37,53 @@ const Hero = () => {
         </div>
 
         <div className="grid grid-cols-2 gap-4">
-          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col justify-between">
-            <img
-              src="/images/products/tivi.svg"
-              alt="Smart Tivi 4K"
-              className="w-full h-36 object-contain mb-3"
-            />
+          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex flex-col justify-between">
+            <div className="bg-white rounded-xl p-2 h-36 flex items-center justify-center mb-3 overflow-hidden">
+              <img
+                src="/images/products/tv-qled-55.jpg"
+                alt="Smart Tivi 4K"
+                className="w-full h-full object-contain"
+              />
+            </div>
             <div>
               <p className="text-xs text-sky-300 font-semibold uppercase">Giải trí 4K</p>
               <p className="font-bold text-base">Smart Tivi QLED & OLED</p>
             </div>
           </div>
-          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col justify-between">
-            <img
-              src="/images/products/tulanh.svg"
-              alt="Tủ lạnh Inverter"
-              className="w-full h-36 object-contain mb-3"
-            />
+          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex flex-col justify-between">
+            <div className="bg-white rounded-xl p-2 h-36 flex items-center justify-center mb-3 overflow-hidden">
+              <img
+                src="/images/products/fridge-sbs-black.jpg"
+                alt="Tủ lạnh Inverter"
+                className="w-full h-full object-contain"
+              />
+            </div>
             <div>
               <p className="text-xs text-sky-300 font-semibold uppercase">Tiết kiệm điện</p>
               <p className="font-bold text-base">Tủ lạnh Side by Side</p>
             </div>
           </div>
-          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col justify-between">
-            <img
-              src="/images/products/maygiat.svg"
-              alt="Máy giặt lồng ngang"
-              className="w-full h-36 object-contain mb-3"
-            />
+          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex flex-col justify-between">
+            <div className="bg-white rounded-xl p-2 h-36 flex items-center justify-center mb-3 overflow-hidden">
+              <img
+                src="/images/products/washer-front-gray.jpg"
+                alt="Máy giặt lồng ngang"
+                className="w-full h-full object-contain"
+              />
+            </div>
             <div>
               <p className="text-xs text-sky-300 font-semibold uppercase">Giặt hơi nước</p>
               <p className="font-bold text-base">Máy giặt AI Inverter</p>
             </div>
           </div>
-          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col justify-between">
-            <img
-              src="/images/products/dieuhoa.svg"
-              alt="Điều hòa Inverter"
-              className="w-full h-36 object-contain mb-3"
-            />
+          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-4 flex flex-col justify-between">
+            <div className="bg-white rounded-xl p-2 h-36 flex items-center justify-center mb-3 overflow-hidden">
+              <img
+                src="/images/products/ac-inverter-hq.jpg"
+                alt="Điều hòa Inverter"
+                className="w-full h-full object-contain"
+              />
+            </div>
             <div>
               <p className="text-xs text-sky-300 font-semibold uppercase">Làm lạnh nhanh</p>
               <p className="font-bold text-base">Điều hòa Gas R32</p>

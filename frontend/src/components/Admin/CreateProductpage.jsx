@@ -485,7 +485,7 @@ const CreateProductPage = () => {
                 <img
                   src={image.url}
                   alt="Product"
-                  className="w-24 h-24 object-contain bg-slate-900 rounded-md shadow p-1"
+                  className="w-24 h-24 object-contain bg-gray-50 border rounded-md shadow p-1"
                 />
                 <button
                   type="button"

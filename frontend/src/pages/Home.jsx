@@ -68,10 +68,10 @@ const Home = () => {
                 >
                   <div className="bg-white border border-gray-200 p-5 rounded-2xl shadow-sm hover:shadow-lg transition h-full flex flex-col justify-between">
                     <div>
-                      <div className="w-full h-64 mb-4 bg-slate-900 rounded-xl flex items-center justify-center p-4">
+                      <div className="w-full h-64 mb-4 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-center p-3">
                         <img
                           src={
-                            product.images?.[0]?.url || "/images/products/tivi.svg"
+                            product.images?.[0]?.url || "/images/products/tv-qled-55.jpg"
                           }
                           alt={
                             product.images?.[0]?.altText ||

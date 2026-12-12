@@ -59,9 +59,9 @@ const CartContents = ({ cart = { products: [] }, userId, guestId }) => {
           >
             <div className="flex items-start">
               <img
-                src={product.image || "/images/products/tivi.svg"}
+                src={product.image || "/images/products/tv-qled-55.jpg"}
                 alt={product.name || "Sản phẩm"}
-                className="w-20 h-20 object-contain bg-slate-900 p-1 mr-4 rounded"
+                className="w-20 h-20 object-contain bg-gray-50 border p-1 mr-4 rounded"
               />
               <div>
                 <h3 className="text-sm font-semibold text-gray-900">

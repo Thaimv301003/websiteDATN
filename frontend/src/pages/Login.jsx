@@ -126,14 +126,14 @@ const Login = () => {
           </div>
           <div className="grid grid-cols-2 gap-4 my-6">
             <img
-              src="/images/products/tivi.svg"
+              src="/images/products/tv-qled-55.jpg"
               alt="Smart Tivi"
-              className="w-full h-36 object-contain bg-white/10 rounded-xl p-3"
+              className="w-full h-36 object-contain bg-white rounded-xl p-2"
             />
             <img
-              src="/images/products/tulanh.svg"
+              src="/images/products/fridge-sbs-black.jpg"
               alt="Tủ lạnh Inverter"
-              className="w-full h-36 object-contain bg-white/10 rounded-xl p-3"
+              className="w-full h-36 object-contain bg-white rounded-xl p-2"
             />
           </div>
           <p className="text-sm text-blue-100">

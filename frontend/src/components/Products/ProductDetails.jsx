@@ -143,7 +143,7 @@ const ProductDetails = ({ productId }) => {
                   key={index}
                   src={image.url}
                   alt={image.altText || `Ảnh ${index + 1}`}
-                  className={`w-20 h-20 object-contain bg-slate-900 rounded-lg cursor-pointer border p-1 ${
+                  className={`w-20 h-20 object-contain bg-gray-50 rounded-lg cursor-pointer border p-1 ${
                     mainImage === image.url ? "border-[#0B3D91] ring-2 ring-[#0B3D91]" : "border-gray-300"
                   }`}
                   onClick={() => setMainImage(image.url)}
@@ -153,9 +153,9 @@ const ProductDetails = ({ productId }) => {
 
             {/* Main image */}
             <div className="md:w-1/2">
-              <div className="bg-slate-900 rounded-2xl p-6 flex items-center justify-center mb-4 h-[360px] md:h-[440px]">
+              <div className="bg-gray-50 border border-gray-200 rounded-2xl p-6 flex items-center justify-center mb-4 h-[360px] md:h-[440px]">
                 <img
-                  src={mainImage || "/images/products/tivi.svg"}
+                  src={mainImage || "/images/products/tv-qled-55.jpg"}
                   alt={selectedProduct.name}
                   className="max-h-full w-auto object-contain"
                 />

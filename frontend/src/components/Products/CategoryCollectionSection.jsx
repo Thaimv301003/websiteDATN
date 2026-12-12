@@ -6,25 +6,25 @@ const categories = [
     name: "Tivi 4K & OLED",
     category: "Tivi",
     subtitle: "Hình ảnh sắc nét, âm thanh vòm rạp chiếu phim",
-    image: "/images/products/tivi.svg",
+    image: "/images/products/tv-qled-55.jpg",
   },
   {
     name: "Tủ lạnh Inverter",
     category: "Tủ lạnh",
     subtitle: "Tiết kiệm điện, bảo quản thực phẩm tươi lâu",
-    image: "/images/products/tulanh.svg",
+    image: "/images/products/fridge-sbs-black.jpg",
   },
   {
     name: "Máy giặt & Sấy",
     category: "Máy giặt",
     subtitle: "Giặt hơi nước diệt khuẩn 99.9%, bảo vệ sợi vải",
-    image: "/images/products/maygiat.svg",
+    image: "/images/products/washer-front-gray.jpg",
   },
   {
     name: "Điều hòa Tiết kiệm điện",
     category: "Điều hòa",
     subtitle: "Làm lạnh tức thì, lọc bụi mịn PM2.5",
-    image: "/images/products/dieuhoa.svg",
+    image: "/images/products/ac-inverter-hq.jpg",
   },
 ];
 
@@ -55,11 +55,11 @@ const CategoryCollectionSection = () => {
               onClick={() => handleClick(cat.category)}
               className="group cursor-pointer bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition"
             >
-              <div className="bg-slate-900 p-4 flex items-center justify-center h-56 overflow-hidden">
+              <div className="bg-gray-50 p-4 flex items-center justify-center h-56 overflow-hidden border-b border-gray-100">
                 <img
                   src={cat.image}
                   alt={cat.name}
-                  className="h-44 object-contain group-hover:scale-105 transition duration-300"
+                  className="h-48 w-full object-contain group-hover:scale-105 transition duration-300"
                 />
               </div>
               <div className="p-5">

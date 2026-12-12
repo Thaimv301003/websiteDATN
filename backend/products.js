@@ -25,7 +25,7 @@ const products = [
       { label: "Kết nối", value: "4x HDMI 2.1, 2x USB, Wi-Fi 6, Bluetooth 5.2" },
     ],
     images: [
-      { url: "/images/products/tivi.svg", altText: "Smart Tivi QLED HuaQuei 55 inch" },
+      { url: "/images/products/tv-qled-55.jpg", altText: "Smart Tivi QLED HuaQuei 55 inch" },
     ],
     isFeatured: true,
     isPublished: true,
@@ -58,7 +58,7 @@ const products = [
       { label: "Công suất tiêu thụ", value: "155W" },
     ],
     images: [
-      { url: "/images/products/tivi.svg", altText: "Smart Tivi OLED LG 55C4PSA" },
+      { url: "/images/products/tv-oled-lg.jpg", altText: "Smart Tivi OLED LG 55C4PSA" },
     ],
     isFeatured: true,
     isPublished: true,
@@ -91,7 +91,7 @@ const products = [
       { label: "Trọng lượng (có chân)", value: "24.5 kg" },
     ],
     images: [
-      { url: "/images/products/tivi.svg", altText: "Google Tivi Sony Bravia 65X85L" },
+      { url: "/images/products/tv-sony-65.jpg", altText: "Google Tivi Sony Bravia 65X85L" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -123,7 +123,7 @@ const products = [
       { label: "Công suất loa", value: "20W Q-Symphony" },
     ],
     images: [
-      { url: "/images/products/tivi.svg", altText: "Smart Tivi Samsung UA43DU7700" },
+      { url: "/images/products/tv-samsung-43.jpg", altText: "Smart Tivi Samsung UA43DU7700" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -157,7 +157,7 @@ const products = [
       { label: "Kích thước (R x S x C)", value: "910 x 670 x 1786 mm" },
     ],
     images: [
-      { url: "/images/products/tulanh.svg", altText: "Tủ lạnh HuaQuei Side by Side 540 Lít" },
+      { url: "/images/products/fridge-sbs-black.jpg", altText: "Tủ lạnh HuaQuei Side by Side 540 Lít" },
     ],
     isFeatured: true,
     isPublished: true,
@@ -189,7 +189,7 @@ const products = [
       { label: "Công suất tiêu thụ", value: "~1.05 kW/ngày" },
     ],
     images: [
-      { url: "/images/products/tulanh.svg", altText: "Tủ lạnh Samsung Inverter 382 Lít" },
+      { url: "/images/products/fridge-top-freezer.jpg", altText: "Tủ lạnh Samsung Inverter 382 Lít" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -221,7 +221,7 @@ const products = [
       { label: "Chất liệu khay", value: "Kính chịu lực 150 kg" },
     ],
     images: [
-      { url: "/images/products/tulanh.svg", altText: "Tủ lạnh Panasonic 417 Lít" },
+      { url: "/images/products/fridge-bottom-freezer.jpg", altText: "Tủ lạnh Panasonic 417 Lít" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -253,7 +253,7 @@ const products = [
       { label: "Độ ồn", value: "38 dB siêu êm" },
     ],
     images: [
-      { url: "/images/products/tulanh.svg", altText: "Tủ lạnh Toshiba Multi Door 511 Lít" },
+      { url: "/images/products/fridge-multidoor-4.jpg", altText: "Tủ lạnh Toshiba Multi Door 511 Lít" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -287,7 +287,7 @@ const products = [
       { label: "Tính năng nổi bật", value: "Giặt hơi nước SteamCare, thêm đồ khi giặt" },
     ],
     images: [
-      { url: "/images/products/maygiat.svg", altText: "Máy giặt HuaQuei Inverter 10.5 kg" },
+      { url: "/images/products/washer-front-gray.jpg", altText: "Máy giặt HuaQuei Inverter 10.5 kg" },
     ],
     isFeatured: true,
     isPublished: true,
@@ -319,7 +319,7 @@ const products = [
       { label: "Hiệu suất điện", value: "18.8 Wh/kg" },
     ],
     images: [
-      { url: "/images/products/maygiat.svg", altText: "Máy giặt LG AI DD 10 kg" },
+      { url: "/images/products/washer-front-black.jpg", altText: "Máy giặt LG AI DD 10 kg" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -351,7 +351,7 @@ const products = [
       { label: "Kích thước", value: "850 x 600 x 659 mm" },
     ],
     images: [
-      { url: "/images/products/maygiat.svg", altText: "Máy giặt Electrolux UltimateCare 10 kg" },
+      { url: "/images/products/washer-front-white.jpg", altText: "Máy giặt Electrolux UltimateCare 10 kg" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -383,7 +383,7 @@ const products = [
       { label: "Tốc độ quay vắt", value: "700 vòng/phút" },
     ],
     images: [
-      { url: "/images/products/maygiat.svg", altText: "Máy giặt Toshiba lồng đứng 9 kg" },
+      { url: "/images/products/washer-top-load.jpg", altText: "Máy giặt Toshiba lồng đứng 9 kg" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -417,7 +417,7 @@ const products = [
       { label: "Tiện ích", value: "Tự làm sạch dàn lạnh iClean, chế độ ngủ êm" },
     ],
     images: [
-      { url: "/images/products/dieuhoa.svg", altText: "Điều hòa HuaQuei 9.000 BTU" },
+      { url: "/images/products/ac-inverter-hq.jpg", altText: "Điều hòa HuaQuei 9.000 BTU" },
     ],
     isFeatured: true,
     isPublished: true,
@@ -449,7 +449,7 @@ const products = [
       { label: "Độ ồn dàn lạnh", value: "23 / 39 dB" },
     ],
     images: [
-      { url: "/images/products/dieuhoa.svg", altText: "Điều hòa Daikin Inverter 1.5 HP" },
+      { url: "/images/products/ac-daikin.jpg", altText: "Điều hòa Daikin Inverter 1.5 HP" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -481,7 +481,7 @@ const products = [
       { label: "Môi chất lạnh", value: "Gas R32" },
     ],
     images: [
-      { url: "/images/products/dieuhoa.svg", altText: "Điều hòa Panasonic 2 chiều 9.000 BTU" },
+      { url: "/images/products/ac-panasonic.jpg", altText: "Điều hòa Panasonic 2 chiều 9.000 BTU" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -512,7 +512,7 @@ const products = [
       { label: "Tiện ích", value: "Chế độ Gold-Fin chống ăn mòn, Jet Cool" },
     ],
     images: [
-      { url: "/images/products/dieuhoa.svg", altText: "Điều hòa LG Dual Cool 12.000 BTU" },
+      { url: "/images/products/ac-lg-dual.jpg", altText: "Điều hòa LG Dual Cool 12.000 BTU" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -546,7 +546,7 @@ const products = [
       { label: "Tiện ích", value: "Cửa kính quan sát, tự ngắt khi quá nhiệt" },
     ],
     images: [
-      { url: "/images/products/giadung.svg", altText: "Nồi chiên không dầu HuaQuei 8 Lít" },
+      { url: "/images/products/ap-airfryer.jpg", altText: "Nồi chiên không dầu HuaQuei 8 Lít" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -578,7 +578,7 @@ const products = [
       { label: "Kết nối", value: "LG ThinQ qua Wi-Fi" },
     ],
     images: [
-      { url: "/images/products/giadung.svg", altText: "Máy lọc không khí LG PuriCare 360" },
+      { url: "/images/products/ap-purifier.jpg", altText: "Máy lọc không khí LG PuriCare 360" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -610,7 +610,7 @@ const products = [
       { label: "Kích thước cắt đá", value: "680 x 380 mm" },
     ],
     images: [
-      { url: "/images/products/giadung.svg", altText: "Bếp từ đôi Electrolux EHI7280BB" },
+      { url: "/images/products/ap-induction.jpg", altText: "Bếp từ đôi Electrolux EHI7280BB" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -641,7 +641,7 @@ const products = [
       { label: "Chế độ nấu", value: "11 chế độ tự động, hẹn giờ 24h" },
     ],
     images: [
-      { url: "/images/products/giadung.svg", altText: "Nồi cơm điện cao tần Toshiba 1.8 Lít" },
+      { url: "/images/products/ap-ricecooker.jpg", altText: "Nồi cơm điện cao tần Toshiba 1.8 Lít" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -675,7 +675,7 @@ const products = [
       { label: "Loa trầm (Subwoofer)", value: "Không dây 6.5 inch" },
     ],
     images: [
-      { url: "/images/products/amthanh.svg", altText: "Loa Soundbar Samsung HW-Q600C" },
+      { url: "/images/products/audio-soundbar.jpg", altText: "Loa Soundbar Samsung HW-Q600C" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -707,7 +707,7 @@ const products = [
       { label: "Trọng lượng", value: "29 kg (có bánh xe di chuyển)" },
     ],
     images: [
-      { url: "/images/products/amthanh.svg", altText: "Loa tháp Sony ULT Tower 10" },
+      { url: "/images/products/audio-tower.jpg", altText: "Loa tháp Sony ULT Tower 10" },
     ],
     isFeatured: true,
     isPublished: true,
@@ -739,7 +739,7 @@ const products = [
       { label: "Cổng kết nối", value: "Bluetooth 5.3, HDMI ARC, Optical, Guitar, USB" },
     ],
     images: [
-      { url: "/images/products/amthanh.svg", altText: "Dàn Karaoke HuaQuei BassPro 400W" },
+      { url: "/images/products/audio-karaoke-box.jpg", altText: "Dàn Karaoke HuaQuei BassPro 400W" },
     ],
     isFeatured: false,
     isPublished: true,
@@ -770,7 +770,7 @@ const products = [
       { label: "Tính năng", value: "Sound Boost, đèn LED 16 triệu màu, sạc ngược điện thoại" },
     ],
     images: [
-      { url: "/images/products/amthanh.svg", altText: "Loa Bluetooth LG XBOOM XG7QBK" },
+      { url: "/images/products/audio-bluetooth.jpg", altText: "Loa Bluetooth LG XBOOM XG7QBK" },
     ],
     isFeatured: false,
     isPublished: true,

@@ -118,9 +118,9 @@ const NewArrivals = () => {
             className="min-w-[85%] sm:min-w-[45%] lg:min-w-[28%] bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col"
           >
             <Link to={`/product/${product._id}`} className="block">
-              <div className="bg-slate-900 h-64 flex items-center justify-center p-4">
+              <div className="bg-gray-50 border-b border-gray-100 h-64 flex items-center justify-center p-3">
                 <img
-                  src={product.images?.[0]?.url || "/images/products/tivi.svg"}
+                  src={product.images?.[0]?.url || "/images/products/tv-qled-55.jpg"}
                   alt={product.images?.[0]?.altText || product.name}
                   className="w-full h-full object-contain"
                   draggable="false"
