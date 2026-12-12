@@ -3,6 +3,10 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 dotenv.config();
 
+if (!process.env.JWT_SECRET) {
+  process.env.JWT_SECRET = "huaquei_local_dev_jwt_secret_2026";
+}
+
 const http = require("http");
 const jwt = require("jsonwebtoken");
 const { Server } = require("socket.io");
@@ -29,9 +33,6 @@ app.use(express.json());
 app.use(cors());
 
 const PORT = process.env.PORT || 3000;
-
-// Kết nối MongoDB
-connectDB();
 
 app.get("/", (req, res) => {
   res.send("WELCOME TO DIEN MAY HUAQUEI API");
@@ -169,6 +170,11 @@ io.on("connection", (socket) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log(`Server Điện máy HuaQuei đang chạy tại http://localhost:${PORT}`);
-});
+const startServer = async () => {
+  await connectDB();
+  server.listen(PORT, () => {
+    console.log(`Server Điện máy HuaQuei đang chạy tại http://localhost:${PORT}`);
+  });
+};
+
+startServer();

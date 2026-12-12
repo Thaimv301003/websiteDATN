@@ -8,7 +8,13 @@
     "dev": "nodemon server.js",
     "seed": "node seeder.js"
   },
-  "keywords": ["dien-may", "huaquei", "ecommerce", "express", "mongodb"],
+  "keywords": [
+    "dien-may",
+    "huaquei",
+    "ecommerce",
+    "express",
+    "mongodb"
+  ],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
@@ -21,6 +27,7 @@
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "jsonwebtoken": "^9.0.2",
+    "mongodb-memory-server": "^12.0.0",
     "mongoose": "^8.18.0",
     "multer": "^2.0.2",
     "nodemon": "^3.1.10",
