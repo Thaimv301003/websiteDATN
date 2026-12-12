@@ -120,7 +120,7 @@ const ReviewModal = ({ isOpen, onClose, productId, productName, orderId, onSubmi
               rows="4"
               value={comment}
               onChange={(e) => setComment(e.target.value.slice(0, 1000))}
-              placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm này (chất lượng, kích cỡ, màu sắc...)..."
+              placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm (hiệu năng, tiết kiệm điện, dịch vụ lắp đặt...)..."
               className="w-full p-4 border border-gray-200 rounded-xl focus:ring-2 focus:ring-yellow-400 focus:border-transparent transition text-sm resize-none"
             ></textarea>
           </div>

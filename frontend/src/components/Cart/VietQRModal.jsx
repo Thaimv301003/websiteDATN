@@ -5,7 +5,7 @@ import { useDispatch } from "react-redux";
 import { clearCart } from "../../redux/slices/cartSlice";
 import { fetchUserOrders } from "../../redux/slices/orderSlice";
 
-const COUNTDOWN_SECONDS = 15 * 60; // 15 phút
+const COUNTDOWN_SECONDS = 15 * 60;
 const POLL_INTERVAL_MS = 3000;
 
 const VietQRModal = ({ checkoutId, onClose }) => {
@@ -18,7 +18,9 @@ const VietQRModal = ({ checkoutId, onClose }) => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  // 1. Gọi backend tạo QR khi mở modal
+  const isExpired = timeLeft <= 0;
+
+  // 1. Tạo mã QR khi mở modal
   useEffect(() => {
     let cancelled = false;
     const generate = async () => {
@@ -36,7 +38,7 @@ const VietQRModal = ({ checkoutId, onClose }) => {
       } catch (err) {
         if (!cancelled) {
           setError(
-            err.response?.data?.message || err.message || "Lỗi tạo QR"
+            err.response?.data?.message || err.message || "Lỗi tạo mã QR"
           );
         }
       } finally {
@@ -49,18 +51,18 @@ const VietQRModal = ({ checkoutId, onClose }) => {
     };
   }, [checkoutId]);
 
-  // 2. Đếm ngược
+  // 2. Đếm ngược thời gian
   useEffect(() => {
-    if (paid || timeLeft <= 0) return;
+    if (paid || isExpired) return;
     const t = setTimeout(() => setTimeLeft((s) => s - 1), 1000);
     return () => clearTimeout(t);
-  }, [timeLeft, paid]);
+  }, [timeLeft, paid, isExpired]);
 
-  // 3. Poll trạng thái thanh toán
+  // 3. Poll trạng thái thanh toán mỗi 3 giây (tách khỏi timeLeft để không bị reset interval)
   useEffect(() => {
-    if (!checkoutId || paid || timeLeft <= 0) return;
+    if (!checkoutId || paid || isExpired) return;
 
-    intervalRef.current = setInterval(async () => {
+    const checkPaymentStatus = async () => {
       try {
         const res = await axios.get(
           `${import.meta.env.VITE_BACKEND_URL}/api/checkout/sepay/status/${checkoutId}`,
@@ -81,17 +83,21 @@ const VietQRModal = ({ checkoutId, onClose }) => {
       } catch (err) {
         console.error("Status poll error:", err);
       }
-    }, POLL_INTERVAL_MS);
+    };
 
-    return () => clearInterval(intervalRef.current);
-  }, [checkoutId, paid, timeLeft, dispatch, navigate]);
+    intervalRef.current = setInterval(checkPaymentStatus, POLL_INTERVAL_MS);
+
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [checkoutId, paid, isExpired, dispatch, navigate]);
 
   const mm = String(Math.floor(timeLeft / 60)).padStart(2, "0");
   const ss = String(timeLeft % 60).padStart(2, "0");
 
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-lg max-w-md w-full p-6 max-h-[90vh] overflow-y-auto relative">
+      <div className="bg-white rounded-2xl max-w-md w-full p-6 max-h-[90vh] overflow-y-auto relative shadow-2xl">
         <button
           onClick={onClose}
           className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-gray-700"
@@ -100,9 +106,11 @@ const VietQRModal = ({ checkoutId, onClose }) => {
           ✕
         </button>
 
-        <h2 className="text-xl font-bold mb-1">Thanh toán bằng QR ngân hàng</h2>
+        <h2 className="text-xl font-bold mb-1 text-slate-900">
+          Thanh toán VietQR — Điện máy HuaQuei
+        </h2>
         <p className="text-sm text-gray-500 mb-4">
-          Mở app banking, quét mã bên dưới (hoặc chuyển khoản thủ công).
+          Mở ứng dụng ngân hàng và quét mã bên dưới để thanh toán tự động.
         </p>
 
         {loading && (
@@ -121,10 +129,10 @@ const VietQRModal = ({ checkoutId, onClose }) => {
               <div className="py-10 text-center">
                 <div className="text-5xl mb-3">✅</div>
                 <p className="text-emerald-700 text-lg font-semibold">
-                  Đã nhận thanh toán!
+                  Đã nhận thanh toán thành công!
                 </p>
                 <p className="text-sm text-gray-500 mt-1">
-                  Đang chuyển sang trang đơn hàng...
+                  Đang chuyển sang trang đơn hàng của bạn...
                 </p>
               </div>
             ) : (
@@ -133,11 +141,11 @@ const VietQRModal = ({ checkoutId, onClose }) => {
                   <img
                     src={qrData.qrUrl}
                     alt="VietQR"
-                    className="mx-auto w-64 h-64 object-contain border rounded"
+                    className="mx-auto w-64 h-64 object-contain border rounded-lg"
                   />
                 </div>
 
-                <div className="bg-gray-50 rounded p-4 mb-3 space-y-2 text-sm">
+                <div className="bg-gray-50 rounded-xl p-4 mb-3 space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Ngân hàng (BIN):</span>
                     <span className="font-semibold">{qrData.bankId}</span>
@@ -166,22 +174,21 @@ const VietQRModal = ({ checkoutId, onClose }) => {
                   </div>
                 </div>
 
-                <div className="bg-yellow-50 border border-yellow-200 text-yellow-900 p-3 rounded text-xs mb-3">
-                  ⚠️ Vui lòng chuyển khoản <b>đúng số tiền</b> và{" "}
-                  <b>đúng nội dung</b>. Đơn sẽ được xác nhận tự động sau vài giây.
+                <div className="bg-yellow-50 border border-yellow-200 text-yellow-900 p-3 rounded-lg text-xs mb-3">
+                  Vui lòng giữ nguyên <b>số tiền</b> và <b>nội dung chuyển khoản</b>. Hệ thống sẽ tự động xác nhận sau vài giây.
                 </div>
 
                 <div className="text-center text-sm">
-                  {timeLeft > 0 ? (
+                  {!isExpired ? (
                     <p className="text-gray-700">
-                      ⏳ Đang chờ thanh toán...{" "}
-                      <span className="font-mono font-semibold">
+                      Đang chờ thanh toán...{" "}
+                      <span className="font-mono font-semibold text-[#0B3D91]">
                         {mm}:{ss}
                       </span>
                     </p>
                   ) : (
                     <p className="text-red-500">
-                      ⏰ Hết thời gian. Vui lòng đóng và tạo lại đơn.
+                      Hết thời gian chờ. Vui lòng đóng và tạo lại giao dịch.
                     </p>
                   )}
                 </div>

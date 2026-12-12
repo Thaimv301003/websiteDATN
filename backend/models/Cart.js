@@ -23,13 +23,19 @@ const cartItemSchema = new mongoose.Schema(
       type: Number,
       required: false,
     },
-    size: {
+    variant: {
       type: String,
       required: true,
+      default: "Tiêu chuẩn",
     },
     color: {
       type: String,
       required: true,
+      default: "Đen",
+    },
+    warrantyMonths: {
+      type: Number,
+      default: 24,
     },
     quantity: {
       type: Number,

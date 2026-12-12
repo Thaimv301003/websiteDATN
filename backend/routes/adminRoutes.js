@@ -1,7 +1,6 @@
 const express = require("express");
 const User = require("../models/User");
 const { protect, admin } = require("../middleware/authMiddleware");
-const bcrypt = require("bcryptjs");
 
 const router = express.Router();
 
@@ -10,7 +9,7 @@ const router = express.Router();
 // @access  Private/Admin
 router.get("/", protect, admin, async (req, res) => {
   try {
-    const users = await User.find({}).select("-password"); // Không trả password
+    const users = await User.find({}).select("-password");
     res.json(users);
   } catch (error) {
     console.error("Get users error:", error);
@@ -25,16 +24,14 @@ router.post("/", protect, admin, async (req, res) => {
   const { name, email, password, role } = req.body;
 
   try {
-    // === 1. VALIDATION TÊN ===
     if (!name || name.trim().length < 2) {
       return res.status(400).json({ message: "Họ và tên phải có ít nhất 2 ký tự" });
     }
-    const nameRegex = /^[\p{L}\s]+$/u; // Chỉ chữ cái + khoảng trắng (hỗ trợ tiếng Việt, Unicode)
+    const nameRegex = /^[\p{L}\s]+$/u;
     if (!nameRegex.test(name.trim())) {
       return res.status(400).json({ message: "Tên chỉ được chứa chữ cái và khoảng trắng" });
     }
 
-    // === 2. VALIDATION EMAIL ===
     if (!email || !email.trim()) {
       return res.status(400).json({ message: "Email không được để trống" });
     }
@@ -43,36 +40,28 @@ router.post("/", protect, admin, async (req, res) => {
       return res.status(400).json({ message: "Email không hợp lệ" });
     }
 
-    // Kiểm tra email đã tồn tại chưa (không phân biệt hoa thường)
-    const existingUser = await User.findOne({ 
-      email: { $regex: `^${emailLower}$`, $options: "i" } 
+    const existingUser = await User.findOne({
+      email: { $regex: `^${emailLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, $options: "i" },
     });
     if (existingUser) {
       return res.status(400).json({ message: "Email này đã được sử dụng" });
     }
 
-    // === 3. VALIDATION MẬT KHẨU ===
-    if (!password) {
-      return res.status(400).json({ message: "Mật khẩu không được để trống" });
-    }
-    if (password.length < 6) {
-      return res.status(400).json({ message: "Mật khẩu phải có ít nhất 6 ký tự" });
-    }
-    if (!/^[a-zA-Z0-9]+$/.test(password)) {
-      return res.status(400).json({ message: "Mật khẩu chỉ được chứa chữ cái và số" });
+    if (!password || password.length < 6 || /\s/.test(password)) {
+      return res.status(400).json({
+        message: "Mật khẩu phải có ít nhất 6 ký tự và không chứa khoảng trắng",
+      });
     }
 
-    // === 4. TẠO NGƯỜI DÙNG ===
     const user = new User({
       name: name.trim(),
       email: emailLower,
-      password, // Mongoose pre-save sẽ tự hash
-      role: role === "admin" ? "admin" : "customer", // Chỉ nhận 2 giá trị
+      password,
+      role: role === "admin" ? "admin" : "customer",
     });
 
     await user.save();
 
-    // Trả về thông tin (không có password)
     res.status(201).json({
       message: "Tạo người dùng thành công",
       user: {
@@ -101,7 +90,6 @@ router.put("/:id", protect, admin, async (req, res) => {
 
     const { name, email, password, role } = req.body;
 
-    // Nếu sửa tên → validate
     if (name !== undefined) {
       if (name.trim().length < 2) {
         return res.status(400).json({ message: "Tên phải có ít nhất 2 ký tự" });
@@ -112,14 +100,13 @@ router.put("/:id", protect, admin, async (req, res) => {
       user.name = name.trim();
     }
 
-    // Nếu sửa email → kiểm tra trùng (trừ chính nó)
     if (email !== undefined) {
       const emailLower = email.toLowerCase().trim();
       if (!/^\S+@\S+\.\S+$/.test(emailLower)) {
         return res.status(400).json({ message: "Email không hợp lệ" });
       }
       const existing = await User.findOne({
-        email: { $regex: `^${emailLower}$`, $options: "i" },
+        email: { $regex: `^${emailLower.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, $options: "i" },
         _id: { $ne: user._id },
       });
       if (existing) {
@@ -128,18 +115,15 @@ router.put("/:id", protect, admin, async (req, res) => {
       user.email = emailLower;
     }
 
-    // Nếu có password mới → validate + hash
     if (password) {
-      if (password.length < 6) {
-        return res.status(400).json({ message: "Mật khẩu phải có ít nhất 6 ký tự" });
+      if (password.length < 6 || /\s/.test(password)) {
+        return res.status(400).json({
+          message: "Mật khẩu phải có ít nhất 6 ký tự và không chứa khoảng trắng",
+        });
       }
-      if (!/^[a-zA-Z0-9]+$/.test(password)) {
-        return res.status(400).json({ message: "Mật khẩu chỉ được chứa chữ cái và số" });
-      }
-      user.password = password; // pre-save sẽ hash
+      user.password = password;
     }
 
-    // Cập nhật role
     if (role) {
       user.role = role === "admin" ? "admin" : "customer";
     }
@@ -171,7 +155,6 @@ router.delete("/:id", protect, admin, async (req, res) => {
       return res.status(404).json({ message: "Không tìm thấy người dùng" });
     }
 
-    // Không cho xóa chính mình (tùy chọn, nên có)
     if (user._id.toString() === req.user._id.toString()) {
       return res.status(400).json({ message: "Không thể tự xóa tài khoản của chính mình" });
     }

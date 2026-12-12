@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import { IoLogoInstagram } from "react-icons/io";
-import { RiTwitchLine } from "react-icons/ri";
 import { TbBrandMeta, TbBrandThreads } from "react-icons/tb";
 import { FiPhoneCall } from "react-icons/fi";
 import { Link } from "react-router-dom";
@@ -21,11 +20,10 @@ const Footer = () => {
     setError("");
 
     try {
-      const response = await axios.post(
-        `${import.meta.env.VITE_BACKEND_URL}/api/subscribe`,
-        { email }
-      );
-      setMessage("Đăng ký nhận tin thành công!");
+      await axios.post(`${import.meta.env.VITE_BACKEND_URL}/api/subscribe`, {
+        email,
+      });
+      setMessage("Đăng ký nhận tin khuyến mãi thành công!");
       setEmail("");
     } catch (err) {
       setError(
@@ -37,106 +35,136 @@ const Footer = () => {
   };
 
   return (
-    <footer className="border-t py-12  ">
-      <div className="container mx-auto max-w-[1800px]  grid grid-cols-1 md:grid-cols-4 gap-8 px-6">
+    <footer className="border-t py-12 bg-slate-50">
+      <div className="container mx-auto max-w-[1800px] grid grid-cols-1 md:grid-cols-4 gap-8 px-6">
         <div>
-          <h3 className="text-lg text-gray-800 mb-4">Tin tức</h3>
-          <p className="text-gray-500 mb-4">
-            Hãy là người đầu tiên nghe về sản phẩm mới, các sự kiện đặc biệt và
-            các ưu đãi trực tuyến.
+          <h3 className="text-lg font-bold text-gray-800 mb-4">
+            Bản tin Điện máy HuaQuei
+          </h3>
+          <p className="text-gray-500 mb-4 text-sm">
+            Nhận thông báo sớm nhất về các chương trình giảm giá Tivi, Tủ lạnh,
+            Điều hòa và ưu đãi lắp đặt miễn phí.
           </p>
-          <p className="font-bold text-sm text-gray-600 mb-6">
-            Đăng ký để nhận 10% khuyến mãi cho đơn hàng đầu tiên.
+          <p className="font-bold text-sm text-gray-700 mb-4">
+            Đăng ký nhận voucher ưu đãi cho đơn hàng đầu tiên.
           </p>
-          {/* newsletter form */}
           <form className="flex" onSubmit={handleSubscribe}>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Hãy nhập email của bạn"
-              className="p-3 w-full text-sm border-t border-l border-b border-gray-300 rounded-l-md
-              focus:outline-none focus:ring-2 focus:ring-gray-500 transition-all"
+              placeholder="Nhập email của bạn"
+              className="p-3 w-full text-sm border-t border-l border-b border-gray-300 rounded-l-md bg-white focus:outline-none focus:ring-2 focus:ring-[#0B3D91] transition-all"
               required
             />
             <button
               type="submit"
               disabled={loading}
-              className={`whitespace-nowrap bg-black text-white px-6 py-3 text-sm rounded-r-md hover:bg-gray-800 transition-all ${
+              className={`whitespace-nowrap bg-[#0B3D91] text-white px-5 py-3 text-sm font-semibold rounded-r-md hover:bg-blue-900 transition-all ${
                 loading ? "opacity-70 cursor-not-allowed" : ""
               }`}
             >
-              {loading ? "Đang xử lý..." : "Đăng ký"}
+              {loading ? "Đang gửi..." : "Đăng ký"}
             </button>
           </form>
           {message && (
             <p className="text-green-600 text-sm mt-2">{message}</p>
           )}
-          {error && (
-            <p className="text-red-600 text-sm mt-2">{error}</p>
-          )}
+          {error && <p className="text-red-600 text-sm mt-2">{error}</p>}
         </div>
+
         {/* Shop links */}
         <div>
-          <h3 className="text-lg text-gray-800 mb-4">Cửa hàng</h3>
-          <ul className="space-y-2 text-gray-600">
+          <h3 className="text-lg font-bold text-gray-800 mb-4">Danh mục</h3>
+          <ul className="space-y-2 text-gray-600 text-sm">
             <li>
-              <Link to="#" className="hover:text-gray-600 transition-colors">
-                Phần trên cho nam giới
+              <Link
+                to="/collections/all?category=Tivi"
+                className="hover:text-[#0B3D91] transition-colors"
+              >
+                Tivi 4K & OLED
               </Link>
             </li>
             <li>
-              <Link to="#" className="hover:text-gray-600 transition-colors">
-                Phần trên cho nữ giới
+              <Link
+                to={`/collections/all?category=${encodeURIComponent("Tủ lạnh")}`}
+                className="hover:text-[#0B3D91] transition-colors"
+              >
+                Tủ lạnh Inverter
               </Link>
             </li>
             <li>
-              <Link to="#" className="hover:text-gray-600 transition-colors">
-                Phần dưới cho nam giới
+              <Link
+                to={`/collections/all?category=${encodeURIComponent("Máy giặt")}`}
+                className="hover:text-[#0B3D91] transition-colors"
+              >
+                Máy giặt cửa trước / lồng đứng
               </Link>
             </li>
             <li>
-              <Link to="#" className="hover:text-gray-600 transition-colors">
-                Phần dưới cho nữ giới
-              </Link>
-            </li>
-          </ul>
-        </div>
-        {/* support links */}
-        <div>
-          <h3 className="text-lg text-gray-800 mb-4">Hỗ trợ</h3>
-          <ul className="space-y-2 text-gray-600">
-            <li>
-              <Link to="#" className="hover:text-gray-600 transition-colors">
-                Liên lạc với chúng tôi
+              <Link
+                to={`/collections/all?category=${encodeURIComponent("Điều hòa")}`}
+                className="hover:text-[#0B3D91] transition-colors"
+              >
+                Điều hòa tiết kiệm điện
               </Link>
             </li>
             <li>
-              <Link to="#" className="hover:text-gray-600 transition-colors">
-                Về chúng tôi
-              </Link>
-            </li>
-            <li>
-              <Link to="#" className="hover:text-gray-600 transition-colors">
-                FAQs
-              </Link>
-            </li>
-            <li>
-              <Link to="#" className="hover:text-gray-600 transition-colors">
-                Đặc điểm
+              <Link
+                to={`/collections/all?category=${encodeURIComponent("Gia dụng")}`}
+                className="hover:text-[#0B3D91] transition-colors"
+              >
+                Thiết bị gia dụng
               </Link>
             </li>
           </ul>
         </div>
-        {/* follow us */}
+
+        {/* Support links */}
         <div>
-          <h3 className="text-lg text-gray-800 mb-4">Theo dõi chúng tôi</h3>
-          <div className="flex-items-center space-x-4 mb-6">
+          <h3 className="text-lg font-bold text-gray-800 mb-4">Hỗ trợ khách hàng</h3>
+          <ul className="space-y-2 text-gray-600 text-sm">
+            <li>
+              <Link
+                to="/my-orders"
+                className="hover:text-[#0B3D91] transition-colors"
+              >
+                Tra cứu đơn hàng & Bảo hành
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/collections/all"
+                className="hover:text-[#0B3D91] transition-colors"
+              >
+                Chính sách giao hàng & lắp đặt
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/profile"
+                className="hover:text-[#0B3D91] transition-colors"
+              >
+                Tài khoản thành viên
+              </Link>
+            </li>
+            <li>
+              <span className="text-gray-500">Email: hotro@huaquei.vn</span>
+            </li>
+          </ul>
+        </div>
+
+        {/* Follow us */}
+        <div>
+          <h3 className="text-lg font-bold text-gray-800 mb-4">
+            Kết nối với HuaQuei
+          </h3>
+          <div className="flex items-center space-x-4 mb-6 text-gray-700">
             <a
               href="https://www.facebook.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-gray-600"
+              className="hover:text-[#0B3D91]"
             >
               <TbBrandMeta className="h-5 w-5" />
             </a>
@@ -144,7 +172,7 @@ const Footer = () => {
               href="https://www.instagram.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-gray-600"
+              className="hover:text-[#0B3D91]"
             >
               <IoLogoInstagram className="h-5 w-5" />
             </a>
@@ -152,22 +180,26 @@ const Footer = () => {
               href="https://www.threads.net"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-gray-600"
+              className="hover:text-[#0B3D91]"
             >
               <TbBrandThreads className="h-5 w-5" />
             </a>
           </div>
-          <p className="text-gray-500">Liên lạc với chúng tôi</p>
-          <p>
-            <FiPhoneCall className="inline-block mr-2" />
-            <a href="tel:0965639274" className="hover:underline">0965639274</a>
+          <p className="text-gray-500 text-sm mb-1">
+            Tổng đài tư vấn & bảo hành miễn phí:
+          </p>
+          <p className="font-semibold text-gray-800">
+            <FiPhoneCall className="inline-block mr-2 text-[#0B3D91]" />
+            <a href="tel:0965639274" className="hover:underline">
+              0965639274
+            </a>
           </p>
         </div>
       </div>
-      {/* footer bottom */}
-      <div className="container mx-auto mt-12 px-4 lg:px-0 border-t border-gray-200 pt-6">
-        <p className="text-gray-500 text-sm tracking-tighter text-center">
-          © 2025, Tất cả bản quyền được lưu trữ
+
+      <div className="container mx-auto mt-10 px-4 lg:px-0 border-t border-gray-200 pt-6">
+        <p className="text-gray-500 text-sm tracking-tight text-center">
+          © 2026 Điện máy HuaQuei. Tất cả quyền được bảo lưu.
         </p>
       </div>
     </footer>

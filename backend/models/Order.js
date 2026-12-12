@@ -1,4 +1,3 @@
-// backend/models/Order.js
 const mongoose = require("mongoose");
 
 const orderItemSchema = new mongoose.Schema(
@@ -12,8 +11,9 @@ const orderItemSchema = new mongoose.Schema(
     image: { type: String, required: true },
     price: { type: Number, required: true },
     discountPrice: { type: Number, default: 0 },
-    size: String,
+    variant: String,
     color: String,
+    warrantyMonths: { type: Number, default: 24 },
     quantity: { type: Number, required: true },
   },
   { _id: false }
@@ -32,6 +32,10 @@ const orderSchema = new mongoose.Schema(
       city: { type: String, required: true },
       phone: { type: String, required: true },
     },
+    needInstallation: {
+      type: Boolean,
+      default: false,
+    },
     paymentMethod: { type: String, required: true },
     totalPrice: { type: Number, required: true },
     isPaid: { type: Boolean, default: false },
@@ -39,12 +43,12 @@ const orderSchema = new mongoose.Schema(
     isDelivered: { type: Boolean, default: false },
     deliveredAt: { type: Date },
     paymentStatus: { type: String, default: "pending" },
+    paymentDetails: { type: mongoose.Schema.Types.Mixed },
     status: {
       type: String,
       enum: ["Processing", "Shipped", "Delivered", "Cancelled"],
       default: "Processing",
     },
-    // --- THÊM LÝ DO HỦY ---
     cancelReason: { type: String },
     cancelledAt: { type: Date },
   },

@@ -7,56 +7,41 @@ const bcrypt = require("bcryptjs");
 const router = express.Router();
 
 // @route POST /api/users/register
-// @desc Register a new user
+// @desc Đăng ký người dùng mới
 // @access Public
 router.post("/register", async (req, res) => {
   const { name, email, password } = req.body;
 
   try {
-    // Validate name
     const nameRegex = /^[\p{L}\s]+$/u;
-    if (!nameRegex.test(name)) {
+    if (!name || !nameRegex.test(name.trim())) {
       return res
         .status(400)
         .json({ message: "Tên chỉ được chứa chữ cái và khoảng trắng" });
     }
 
-    // Validate password
-    if (password.length < 6) {
-      return res
-        .status(400)
-        .json({ message: "Mật khẩu phải có ít nhất 6 ký tự" });
-    }
-    const passwordRegex = /^[a-zA-Z0-9]+$/;
-    if (!passwordRegex.test(password)) {
-      return res
-        .status(400)
-        .json({ message: "Mật khẩu chỉ được chứa chữ cái và số" });
+    if (!password || password.length < 6 || /\s/.test(password)) {
+      return res.status(400).json({
+        message: "Mật khẩu phải có ít nhất 6 ký tự và không chứa khoảng trắng",
+      });
     }
 
-    // Check if user exists
-    let user = await User.findOne({ email });
+    const emailNormalized = (email || "").toLowerCase().trim();
+    let user = await User.findOne({ email: emailNormalized });
     if (user) {
       return res.status(400).json({ message: "Người dùng đã tồn tại" });
     }
 
-    // Create new user
-    user = new User({ name, email, password });
+    user = new User({ name: name.trim(), email: emailNormalized, password });
     await user.save();
 
-    // Create JWT payload
     const payload = { user: { id: user._id, role: user.role } };
-
-    // Sign and return the token along with user data
     jwt.sign(
       payload,
       process.env.JWT_SECRET,
       { expiresIn: "40h" },
       (err, token) => {
-        if (err) {
-          console.error("JWT sign error:", err);
-          throw err;
-        }
+        if (err) throw err;
         res.status(201).json({
           user: {
             _id: user._id,
@@ -75,21 +60,20 @@ router.post("/register", async (req, res) => {
 });
 
 // @route POST /api/users/login
-// @desc Authenticate user
+// @desc Đăng nhập người dùng
 // @access Public
 router.post("/login", async (req, res) => {
   const { email, password } = req.body;
 
   try {
-    // Find the user
-    let user = await User.findOne({ email });
+    const emailNormalized = (email || "").toLowerCase().trim();
+    const user = await User.findOne({ email: emailNormalized });
     if (!user) {
       return res
         .status(400)
         .json({ message: "Thông tin đăng nhập không đúng!" });
     }
 
-    // Check password
     const isMatch = await user.matchPassword(password);
     if (!isMatch) {
       return res
@@ -97,19 +81,13 @@ router.post("/login", async (req, res) => {
         .json({ message: "Thông tin đăng nhập không đúng!" });
     }
 
-    // Create JWT payload
     const payload = { user: { id: user._id, role: user.role } };
-
-    // Sign and return the token along with user data
     jwt.sign(
       payload,
       process.env.JWT_SECRET,
       { expiresIn: "40h" },
       (err, token) => {
-        if (err) {
-          console.error("JWT sign error:", err);
-          throw err;
-        }
+        if (err) throw err;
         res.json({
           user: {
             _id: user._id,
@@ -128,7 +106,7 @@ router.post("/login", async (req, res) => {
 });
 
 // @route GET /api/users/profile
-// @desc Get logged-in user's profile
+// @desc Lấy thông tin tài khoản hiện tại
 // @access Private
 router.get("/profile", protect, async (req, res) => {
   try {
@@ -140,17 +118,15 @@ router.get("/profile", protect, async (req, res) => {
 });
 
 // @route POST /api/users/verify-password
-// @desc Verify old password
+// @desc Xác thực mật khẩu cũ của chính user đang đăng nhập
 // @access Private
 router.post("/verify-password", protect, async (req, res) => {
   try {
-    const { email, password } = req.body;
-    if (!email || !password) {
-      return res
-        .status(400)
-        .json({ message: "Vui lòng cung cấp email và mật khẩu" });
+    const { password } = req.body;
+    if (!password) {
+      return res.status(400).json({ message: "Vui lòng cung cấp mật khẩu" });
     }
-    const user = await User.findOne({ email });
+    const user = await User.findById(req.user._id);
     if (!user) {
       return res.status(404).json({ message: "Không tìm thấy người dùng" });
     }
@@ -168,7 +144,7 @@ router.post("/verify-password", protect, async (req, res) => {
 });
 
 // @route PUT /api/users/profile
-// @desc Update current user's profile
+// @desc Cập nhật thông tin tài khoản hiện tại (không trả về password)
 // @access Private
 router.put("/profile", protect, async (req, res) => {
   try {
@@ -177,44 +153,43 @@ router.put("/profile", protect, async (req, res) => {
       return res.status(404).json({ message: "Không tìm thấy người dùng" });
     }
 
-    // Validate name if provided
     if (req.body.name) {
       const nameRegex = /^[\p{L}\s]+$/u;
-      if (!nameRegex.test(req.body.name)) {
+      if (!nameRegex.test(req.body.name.trim())) {
         return res
           .status(400)
           .json({ message: "Tên chỉ được chứa chữ cái và khoảng trắng" });
       }
-      user.name = req.body.name;
+      user.name = req.body.name.trim();
     }
 
-    // Validate and hash password if provided
     if (req.body.password) {
-      if (req.body.password.length < 6) {
-        return res
-          .status(400)
-          .json({ message: "Mật khẩu phải có ít nhất 6 ký tự" });
+      if (req.body.password.length < 6 || /\s/.test(req.body.password)) {
+        return res.status(400).json({
+          message: "Mật khẩu phải có ít nhất 6 ký tự và không chứa khoảng trắng",
+        });
       }
-      const passwordRegex = /^[a-zA-Z0-9]+$/;
-      if (!passwordRegex.test(req.body.password)) {
-        return res
-          .status(400)
-          .json({ message: "Mật khẩu chỉ được chứa chữ cái và số" });
-      }
-      user.password = req.body.password; // Mongoose middleware sẽ tự động băm
+      user.password = req.body.password;
     }
 
-    // Update email if provided
     if (req.body.email) {
-      user.email = req.body.email;
+      user.email = req.body.email.toLowerCase().trim();
     }
 
-    // Save updated user
     const updatedUser = await user.save();
-    res.json({ message: "Cập nhật thông tin thành công", user: updatedUser });
+    res.json({
+      message: "Cập nhật thông tin thành công",
+      user: {
+        _id: updatedUser._id,
+        name: updatedUser.name,
+        email: updatedUser.email,
+        role: updatedUser.role,
+      },
+    });
   } catch (error) {
     console.error("Update profile error:", error);
     res.status(500).json({ message: "Lỗi server: " + error.message });
   }
 });
+
 module.exports = router;

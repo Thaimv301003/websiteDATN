@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import Hero from "../components/Layout/Hero";
-import GenderCollectionSection from "../components/Products/GenderCollectionSection";
+import CategoryCollectionSection from "../components/Products/CategoryCollectionSection";
 import NewArrivals from "../components/Products/NewArrivals";
 import ProductGrid from "../components/Products/ProductGrid";
 import FeaturedCollection from "../components/Products/FeaturedCollection";
@@ -18,16 +18,12 @@ const Home = () => {
   const [topSellersError, setTopSellersError] = useState(null);
 
   useEffect(() => {
-    // Fetch products for a specific collection
     dispatch(
       fetchProductsByFilters({
-        gender: "Nữ",
-        category: "Phần Trên",
         limit: 8,
       })
     );
 
-    // Fetch top 3 best-selling products
     const fetchTopSellers = async () => {
       setTopSellersLoading(true);
       try {
@@ -49,59 +45,67 @@ const Home = () => {
   return (
     <div>
       <Hero />
-      <GenderCollectionSection />
+      <CategoryCollectionSection />
       <NewArrivals />
 
       {/* Best Sellers */}
-      <div className="container mx-auto max-w-[1000px] py-6">
-        <h2 className="text-2xl text-center font-bold mb-3">Bán Chạy Nhất</h2>
+      <div className="container mx-auto max-w-[1200px] py-10 px-6">
+        <h2 className="text-2xl md:text-3xl text-center font-bold mb-6 text-slate-900">
+          Sản Phẩm Bán Chạy Nhất
+        </h2>
         {topSellersLoading ? (
           <p className="text-center">Đang tải...</p>
         ) : topSellersError ? (
           <p className="text-red-500 text-center">Lỗi: {topSellersError}</p>
         ) : (
-          <div className="grid grid-cols-3 gap-4 justify-items-center">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 justify-items-center">
             {Array.isArray(topSellers) && topSellers.length > 0 ? (
-              topSellers.map((product, index) => (
+              topSellers.map((product) => (
                 <Link
-                  key={index}
+                  key={product._id}
                   to={`/product/${product._id}`}
-                  className="block w-full max-w-[300px]"
+                  className="block w-full"
                 >
-                  <div className="bg-white p-6 rounded-lg shadow hover:shadow-lg transition">
-                    {/* Ảnh sản phẩm */}
-                    <div className="w-full h-80 mb-4">
-                      <img
-                        src={
-                          product.images?.[0]?.url || "/placeholder-image.jpg"
-                        }
-                        alt={
-                          product.images?.[0]?.altText ||
-                          product.name ||
-                          "Sản phẩm"
-                        }
-                        className="w-full h-full object-cover rounded-lg"
-                      />
+                  <div className="bg-white border border-gray-200 p-5 rounded-2xl shadow-sm hover:shadow-lg transition h-full flex flex-col justify-between">
+                    <div>
+                      <div className="w-full h-64 mb-4 bg-slate-900 rounded-xl flex items-center justify-center p-4">
+                        <img
+                          src={
+                            product.images?.[0]?.url || "/images/products/tivi.svg"
+                          }
+                          alt={
+                            product.images?.[0]?.altText ||
+                            product.name ||
+                            "Sản phẩm"
+                          }
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                      <div className="flex items-center justify-between text-xs mb-1.5">
+                        <span className="font-semibold text-[#0B3D91]">
+                          {product.brand || "HuaQuei"}
+                        </span>
+                        <span className="bg-amber-100 text-amber-800 px-2 py-0.5 rounded font-semibold">
+                          Đã bán {product.totalSold || 0}
+                        </span>
+                      </div>
+                      <h3 className="text-base font-semibold mb-2 text-gray-900 line-clamp-2">
+                        {product.name || "Không có tên"}
+                      </h3>
                     </div>
 
-                    {/* Tên sản phẩm */}
-                    <h3 className="text-base font-medium mb-2 text-gray-900 truncate">
-                      {product.name || "Không có tên"}
-                    </h3>
-
-                    {/* Giá sản phẩm */}
-                    <div className="flex items-center gap-2">
-                      {product.discountPrice ? (
+                    <div className="flex items-center gap-2 pt-2 border-t border-gray-100">
+                      {product.discountPrice > 0 ? (
                         <>
-                          <span className="text-gray-400 line-through text-sm">
-                            {product.price.toLocaleString("vi-VN")} VND
-                          </span>
-                          <span className="text-red-500 font-semibold text-base">
+                          <span className="text-red-600 font-bold text-base">
                             {product.discountPrice.toLocaleString("vi-VN")} VND
+                          </span>
+                          <span className="text-gray-400 line-through text-xs">
+                            {product.price.toLocaleString("vi-VN")} VND
                           </span>
                         </>
                       ) : (
-                        <span className="text-gray-700 font-medium text-base">
+                        <span className="text-gray-900 font-bold text-base">
                           {product.price.toLocaleString("vi-VN")} VND
                         </span>
                       )}
@@ -116,13 +120,14 @@ const Home = () => {
         )}
       </div>
 
-      {/* Women's Top Clothing */}
-      <div className="container mx-auto max-w-[1800px] py-6">
-        <h2 className="text-2xl text-center font-bold mb-4">
-          Trang phục phần trên dành cho nữ
+      {/* Featured Electronics Grid */}
+      <div className="container mx-auto max-w-[1600px] py-10 px-6">
+        <h2 className="text-2xl md:text-3xl text-center font-bold mb-6 text-slate-900">
+          Sản Phẩm Điện Máy Nổi Bật
         </h2>
         <ProductGrid products={products} loading={loading} error={error} />
       </div>
+
       <FeaturedCollection />
       <FeaturesSection />
     </div>

@@ -3,6 +3,10 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 dotenv.config();
 
+const http = require("http");
+const jwt = require("jsonwebtoken");
+const { Server } = require("socket.io");
+
 const connectDB = require("./config/db");
 const userRoutes = require("./routes/userRoutes");
 const productRoutes = require("./routes/productRoutes");
@@ -16,9 +20,8 @@ const productAdminRoutes = require("./routes/productAdminRoutes");
 const adminOrderRoutes = require("./routes/adminOrderRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 
-const http = require("http");
-const { Server } = require("socket.io");
 const Chat = require("./models/Chat");
+const User = require("./models/User");
 
 const app = express();
 app.use(express.urlencoded({ extended: true }));
@@ -27,14 +30,14 @@ app.use(cors());
 
 const PORT = process.env.PORT || 3000;
 
-//connect to mongodb
+// Kết nối MongoDB
 connectDB();
 
 app.get("/", (req, res) => {
-  res.send("WELLCOME TO RABBITSTORE API");
+  res.send("WELCOME TO DIEN MAY HUAQUEI API");
 });
 
-//API routes
+// API routes
 app.use("/api/users", userRoutes);
 app.use("/api/products", productRoutes);
 app.use("/api/cart", cartRoutes);
@@ -44,53 +47,91 @@ app.use("/api/upload", uploadRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api", subscribeRoute);
 
-//admin
+// Admin routes
 app.use("/api/admin/users", adminRoutes);
 app.use("/api/admin/products", productAdminRoutes);
 app.use("/api/admin/orders", adminOrderRoutes);
 
 // Khởi tạo HTTP Server và Socket.io
 const server = http.createServer(app);
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
 const io = new Server(server, {
   cors: {
-    origin: ["http://localhost:5173", "http://localhost:5174"],
+    origin: allowedOrigins,
     methods: ["GET", "POST"],
     credentials: true,
   },
 });
 
+// Xác thực Socket.io bằng JWT
+io.use(async (socket, next) => {
+  try {
+    const token =
+      socket.handshake.auth?.token ||
+      (socket.handshake.headers?.authorization || "").replace(/^Bearer\s+/i, "");
+
+    if (!token) {
+      return next(new Error("Thiếu token xác thực Socket"));
+    }
+
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const user = await User.findById(decoded.user.id).select("-password");
+    if (!user) {
+      return next(new Error("Người dùng không tồn tại"));
+    }
+
+    socket.user = user;
+    next();
+  } catch (err) {
+    next(new Error("Token Socket không hợp lệ"));
+  }
+});
+
 io.on("connection", (socket) => {
-  console.log("Client connected:", socket.id);
+  const currentUser = socket.user;
+  console.log("Client connected:", socket.id, currentUser.email);
 
-  // User join room riêng
-  socket.on("join_room", (userId) => {
-    socket.join(`room_${userId}`);
-    console.log(`User ${userId} joined room_${userId}`);
+  socket.on("join_room", (targetUserId) => {
+    const roomUserId =
+      currentUser.role === "admin" && targetUserId
+        ? targetUserId
+        : currentUser._id.toString();
+    socket.join(`room_${roomUserId}`);
   });
 
-  // Admin join room chung
   socket.on("join_admin", () => {
+    if (currentUser.role !== "admin") return;
     socket.join("admin_room");
-    console.log("Admin joined admin_room");
   });
 
-  // Xử lý gửi tin nhắn
-  socket.on("sendMessage", async ({ userId, text, senderId, senderName, senderRole }) => {
+  socket.on("sendMessage", async ({ userId, text }) => {
     try {
-      let chat = await Chat.findOne({ user: userId });
+      if (!text || !text.trim()) return;
+
+      const senderRole = currentUser.role === "admin" ? "admin" : "customer";
+      const targetUserId =
+        senderRole === "admin" ? userId : currentUser._id.toString();
+      if (!targetUserId) return;
+
+      let chat = await Chat.findOne({ user: targetUserId });
       if (!chat) {
         chat = new Chat({
-          user: userId,
-          userName: senderRole === "customer" ? senderName : "Khách hàng",
+          user: targetUserId,
+          userName: senderRole === "customer" ? currentUser.name : "Khách hàng",
           messages: [],
         });
       }
 
       const newMessage = {
-        sender: senderId,
-        senderName,
+        sender: currentUser._id,
+        senderName: currentUser.name,
         senderRole,
-        text,
+        text: text.trim(),
       };
 
       chat.messages.push(newMessage);
@@ -107,20 +148,17 @@ io.on("connection", (socket) => {
       await chat.save();
       const savedMessage = chat.messages[chat.messages.length - 1];
 
-      // Gửi tin nhắn real-time
-      io.to(`room_${userId}`).emit("messageReceived", {
-        userId,
+      io.to(`room_${targetUserId}`).emit("messageReceived", {
+        userId: targetUserId,
         message: savedMessage,
       });
 
       io.to("admin_room").emit("messageReceived", {
-        userId,
+        userId: targetUserId,
         message: savedMessage,
         userName: chat.userName,
         unreadByAdmin: chat.unreadByAdmin,
       });
-
-      console.log(`Message broadcasted for room_${userId}`);
     } catch (err) {
       console.error("Lỗi khi xử lý socket sendMessage:", err);
     }
@@ -132,5 +170,5 @@ io.on("connection", (socket) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Server is running on http://localhost:${PORT}`);
+  console.log(`Server Điện máy HuaQuei đang chạy tại http://localhost:${PORT}`);
 });

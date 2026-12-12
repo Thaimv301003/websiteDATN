@@ -1,44 +1,47 @@
 import React from "react";
 import {
-  HiArrowPathRoundedSquare,
   HiOutlineCreditCard,
-  HiShoppingBag,
+  HiOutlineShieldCheck,
+  HiOutlineTruck,
 } from "react-icons/hi2";
 
 const FeaturesSection = () => {
   return (
-    <section className="py-16 px-6 bg-white">
-      <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-        {/* feature 1 */}
-        <div className="flex flex-col items-center">
-          <div className="p-4 rounded-full mb-4">
-            <HiShoppingBag className="text-xl" />
+    <section className="py-14 px-6 bg-white border-t">
+      <div className="container mx-auto max-w-[1600px] grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div className="flex flex-col items-center p-4">
+          <div className="p-4 rounded-full bg-blue-50 text-[#0B3D91] mb-4">
+            <HiOutlineTruck className="text-2xl" />
           </div>
-          <h4 className="tracking-tighter mb-2">
-            MIỄN PHÍ VẬT CHUYỂN TOÀN QUỐC
+          <h4 className="font-bold tracking-tight mb-2 text-slate-900">
+            MIỄN PHÍ GIAO HÀNG & LẮP ĐẶT
           </h4>
-          <p className="text-gray-600 text-sm tracking-tighter">
-            Với các đơn trến 300.000 VND
+          <p className="text-gray-600 text-sm">
+            Áp dụng cho đơn hàng điện máy từ 5.000.000 VND
           </p>
         </div>
-        {/* feature 2*/}
-        <div className="flex flex-col items-center">
-          <div className="p-4 rounded-full mb-4">
-            <HiArrowPathRoundedSquare className="text-xl" />
+
+        <div className="flex flex-col items-center p-4">
+          <div className="p-4 rounded-full bg-blue-50 text-[#0B3D91] mb-4">
+            <HiOutlineShieldCheck className="text-2xl" />
           </div>
-          <h4 className="tracking-tighter mb-2">30 NGÀY HOÀN TRẢ</h4>
-          <p className="text-gray-600 text-sm tracking-tighter">
-            Cam kết hoàn tiền
+          <h4 className="font-bold tracking-tight mb-2 text-slate-900">
+            BẢO HÀNH CHÍNH HÃNG ĐẾN 36 THÁNG
+          </h4>
+          <p className="text-gray-600 text-sm">
+            1 đổi 1 trong 30 ngày nếu có lỗi kỹ thuật từ nhà sản xuất
           </p>
         </div>
-        {/* feature 3 */}
-        <div className="flex flex-col items-center">
-          <div className="p-4 rounded-full mb-4">
-            <HiOutlineCreditCard className="text-xl" />
+
+        <div className="flex flex-col items-center p-4">
+          <div className="p-4 rounded-full bg-blue-50 text-[#0B3D91] mb-4">
+            <HiOutlineCreditCard className="text-2xl" />
           </div>
-          <h4 className="tracking-tighter mb-2">THANH TOÁN BẢO MẬT</h4>
-          <p className="text-gray-600 text-sm tracking-tighter">
-            Thanh toán an toàn 100%
+          <h4 className="font-bold tracking-tight mb-2 text-slate-900">
+            THANH TOÁN LINH HOẠT & BẢO MẬT
+          </h4>
+          <p className="text-gray-600 text-sm">
+            Hỗ trợ COD, VietQR chuyển khoản tự động, ZaloPay & PayPal
           </p>
         </div>
       </div>

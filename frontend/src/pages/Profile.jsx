@@ -53,9 +53,8 @@ const Profile = () => {
       if (password.length < 6) {
         return "Mật khẩu mới phải có ít nhất 6 ký tự!";
       }
-      const passwordRegex = /^[a-zA-Z0-9]+$/;
-      if (!passwordRegex.test(password)) {
-        return "Mật khẩu mới chỉ được chứa chữ cái và số!";
+      if (/\s/.test(password)) {
+        return "Mật khẩu mới không được chứa khoảng trắng!";
       }
     }
     return "";

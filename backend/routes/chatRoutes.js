@@ -1,6 +1,5 @@
 const express = require("express");
 const Chat = require("../models/Chat");
-const User = require("../models/User");
 const { protect, admin } = require("../middleware/authMiddleware");
 
 const router = express.Router();
@@ -61,10 +60,17 @@ router.get("/admin/room/:userId", protect, admin, async (req, res) => {
 });
 
 // @route   POST /api/chat/mark-read/:userId
-// @desc    Đánh dấu đã đọc bởi admin hoặc user
+// @desc    Đánh dấu đã đọc bởi admin hoặc chính user đó
 // @access  Private
 router.post("/mark-read/:userId", protect, async (req, res) => {
   try {
+    if (
+      req.user.role !== "admin" &&
+      req.user._id.toString() !== req.params.userId
+    ) {
+      return res.status(403).json({ message: "Không có quyền truy cập phòng chat này" });
+    }
+
     const chat = await Chat.findOne({ user: req.params.userId });
     if (!chat) {
       return res.status(404).json({ message: "Không tìm thấy phòng chat" });

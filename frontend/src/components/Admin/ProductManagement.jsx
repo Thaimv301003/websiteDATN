@@ -248,8 +248,8 @@ const ProductManagement = () => {
         )}
       </div>
 
-      {/* Animation CSS inject tự động */}
-      <style jsx>{`
+      {/* Animation CSS */}
+      <style>{`
         @keyframes slideInRight {
           from {
             transform: translateX(100%);

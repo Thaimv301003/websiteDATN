@@ -1,4 +1,3 @@
-// backend/routes/adminOrderRoutes.js
 const express = require("express");
 const mongoose = require("mongoose");
 const Order = require("../models/Order");
@@ -10,7 +9,9 @@ const router = express.Router();
 // GET: Lấy tất cả đơn hàng
 router.get("/", protect, admin, async (req, res) => {
   try {
-    const orders = await Order.find({}).populate("user", "name email").sort({ createdAt: -1 });
+    const orders = await Order.find({})
+      .populate("user", "name email")
+      .sort({ createdAt: -1 });
     res.json(orders);
   } catch (error) {
     console.error("Lỗi GET /api/admin/orders:", error);
@@ -21,8 +22,12 @@ router.get("/", protect, admin, async (req, res) => {
 // GET: Lấy đơn hàng theo ID
 router.get("/:id", protect, admin, async (req, res) => {
   try {
-    const order = await Order.findById(req.params.id).populate("user", "name email");
-    if (!order) return res.status(404).json({ message: "Không tìm thấy đơn hàng" });
+    const order = await Order.findById(req.params.id).populate(
+      "user",
+      "name email"
+    );
+    if (!order)
+      return res.status(404).json({ message: "Không tìm thấy đơn hàng" });
     res.json(order);
   } catch (error) {
     console.error("Lỗi GET /:id:", error);
@@ -41,11 +46,13 @@ router.put("/:id", protect, admin, async (req, res) => {
     }
 
     const order = await Order.findById(id);
-    if (!order) return res.status(404).json({ message: "Không tìm thấy đơn hàng" });
+    if (!order)
+      return res.status(404).json({ message: "Không tìm thấy đơn hàng" });
 
+    const previousStatus = order.status;
     order.status = status || order.status;
 
-    if (status === "Delivered") {
+    if (status === "Delivered" && previousStatus !== "Delivered") {
       order.isDelivered = true;
       order.deliveredAt = Date.now();
       order.isPaid = true;
@@ -69,7 +76,7 @@ router.put("/:id", protect, admin, async (req, res) => {
   }
 });
 
-// POST: HỦY ĐƠN HÀNG BỞI ADMIN
+// POST: HỦY ĐƠN HÀNG BỞI ADMIN & hoàn tồn kho
 router.post("/:id/cancel", protect, admin, async (req, res) => {
   try {
     const { id } = req.params;
@@ -80,10 +87,20 @@ router.post("/:id/cancel", protect, admin, async (req, res) => {
     }
 
     const order = await Order.findById(id);
-    if (!order) return res.status(404).json({ message: "Không tìm thấy đơn hàng" });
+    if (!order)
+      return res.status(404).json({ message: "Không tìm thấy đơn hàng" });
 
     if (!["Processing", "Shipped"].includes(order.status)) {
-      return res.status(400).json({ message: "Chỉ hủy được đơn đang xử lý hoặc đang giao" });
+      return res
+        .status(400)
+        .json({ message: "Chỉ hủy được đơn đang xử lý hoặc đang giao" });
+    }
+
+    // Hoàn trả tồn kho
+    for (const item of order.orderItems) {
+      await Product.findByIdAndUpdate(item.productId, {
+        $inc: { countInStock: item.quantity },
+      });
     }
 
     order.status = "Cancelled";
@@ -102,7 +119,8 @@ router.post("/:id/cancel", protect, admin, async (req, res) => {
 router.delete("/:id", protect, admin, async (req, res) => {
   try {
     const order = await Order.findById(req.params.id);
-    if (!order) return res.status(404).json({ message: "Không tìm thấy đơn hàng" });
+    if (!order)
+      return res.status(404).json({ message: "Không tìm thấy đơn hàng" });
 
     await order.deleteOne();
     res.json({ message: "Xóa đơn hàng thành công" });

@@ -1,92 +1,45 @@
-# BIỂU ĐỒ USE CASE CHO ADMIN
+# BIỂU ĐỒ USE CASE CHO ADMIN — ĐIỆN MÁY HUAQUEI
 
-Biểu đồ use case cho actor Quản trị viên trong hệ thống Rabbit Store:
+## Mô tả Actor
+- **Quản trị viên (Admin):** Tài khoản có `role = "admin"`, được bảo vệ bởi middleware `protect` và `admin` ở backend cùng `ProtectedRoute` ở frontend (`/admin/*`).
+
+## Sơ đồ Use Case Quản trị (Mermaid)
 
 ```mermaid
 flowchart LR
-    admin["Quản trị viên"]
+    Admin["Quản trị viên (Admin)"]
 
-    subgraph system["Hệ thống Rabbit Store"]
-        UC1["Đăng nhập"]
-        UC2["Truy cập trang quản trị"]
-        UC3["Xem dashboard"]
-
-        UC4["Quản lý người dùng"]
-        UC4_1["Xem danh sách người dùng"]
-        UC4_2["Thêm người dùng"]
-        UC4_3["Cập nhật người dùng"]
-        UC4_4["Xóa người dùng"]
-
-        UC5["Quản lý sản phẩm"]
-        UC5_1["Xem danh sách sản phẩm"]
-        UC5_2["Thêm sản phẩm"]
-        UC5_3["Cập nhật sản phẩm"]
-        UC5_4["Xóa sản phẩm"]
-        UC5_5["Upload hình ảnh sản phẩm"]
-
-        UC6["Quản lý đơn hàng"]
-        UC6_1["Xem danh sách đơn hàng"]
-        UC6_2["Xem chi tiết đơn hàng"]
-        UC6_3["Cập nhật trạng thái đơn hàng"]
-        UC6_4["Hủy đơn hàng"]
-        UC6_5["Xóa đơn hàng"]
+    subgraph "Phân hệ Quản trị Điện máy HuaQuei"
+        UA1["Xem Dashboard & Thống kê doanh thu theo ngày"]
+        UA2["Quản lý người dùng (CRUD & phân quyền)"]
+        UA3["Quản lý sản phẩm điện máy (CRUD + Thông số kỹ thuật + Bảo hành)"]
+        UA4["Tải ảnh sản phẩm lên Cloudinary"]
+        UA5["Quản lý đơn hàng (Xem chi tiết, cập nhật trạng thái)"]
+        UA6["Hủy đơn hàng & Hoàn tồn kho"]
+        UA7["Tư vấn khách hàng qua Chat trực tuyến (AdminChatPage)"]
     end
 
-    admin --> UC1
-    admin --> UC2
-    admin --> UC3
-    admin --> UC4
-    admin --> UC5
-    admin --> UC6
-
-    UC2 -. "yêu cầu" .-> UC1
-
-    UC4 -. "bao gồm" .-> UC4_1
-    UC4 -. "bao gồm" .-> UC4_2
-    UC4 -. "bao gồm" .-> UC4_3
-    UC4 -. "bao gồm" .-> UC4_4
-
-    UC5 -. "bao gồm" .-> UC5_1
-    UC5 -. "bao gồm" .-> UC5_2
-    UC5 -. "bao gồm" .-> UC5_3
-    UC5 -. "bao gồm" .-> UC5_4
-    UC5 -. "bao gồm" .-> UC5_5
-
-    UC6 -. "bao gồm" .-> UC6_1
-    UC6 -. "bao gồm" .-> UC6_2
-    UC6 -. "bao gồm" .-> UC6_3
-    UC6 -. "bao gồm" .-> UC6_4
-    UC6 -. "bao gồm" .-> UC6_5
+    Admin --- UA1
+    Admin --- UA2
+    Admin --- UA3
+    Admin --- UA4
+    Admin --- UA5
+    Admin --- UA6
+    Admin --- UA7
 ```
 
-## Mô tả actor
+## Danh sách Use Case của Admin
 
-| Actor | Mô tả |
-| --- | --- |
-| Quản trị viên | Người dùng có role `admin`, được phép truy cập khu vực quản trị và thực hiện các chức năng quản lý dữ liệu hệ thống. |
-
-## Danh sách use case của admin
-
-| STT | Use case | Mô tả |
-| --- | --- | --- |
-| 1 | Đăng nhập | Admin đăng nhập bằng email và mật khẩu để nhận JWT. |
-| 2 | Truy cập trang quản trị | Hệ thống kiểm tra token và role admin trước khi cho phép truy cập `/admin`. |
-| 3 | Xem dashboard | Admin xem trang tổng quan quản trị. |
-| 4 | Xem danh sách người dùng | Admin xem toàn bộ người dùng trong hệ thống. |
-| 5 | Thêm người dùng | Admin tạo tài khoản mới cho người dùng hoặc admin khác. |
-| 6 | Cập nhật người dùng | Admin chỉnh sửa tên, email, mật khẩu hoặc vai trò người dùng. |
-| 7 | Xóa người dùng | Admin xóa tài khoản người dùng khỏi hệ thống. |
-| 8 | Xem danh sách sản phẩm | Admin xem toàn bộ sản phẩm đang có trong hệ thống. |
-| 9 | Thêm sản phẩm | Admin tạo sản phẩm mới với thông tin tên, mô tả, giá, SKU, tồn kho, danh mục, size, màu sắc và hình ảnh. |
-| 10 | Cập nhật sản phẩm | Admin chỉnh sửa thông tin sản phẩm. |
-| 11 | Xóa sản phẩm | Admin xóa sản phẩm không còn kinh doanh. |
-| 12 | Upload hình ảnh sản phẩm | Admin tải ảnh sản phẩm lên Cloudinary thông qua API upload. |
-| 13 | Xem danh sách đơn hàng | Admin xem danh sách tất cả đơn hàng trong hệ thống. |
-| 14 | Xem chi tiết đơn hàng | Admin xem thông tin chi tiết của một đơn hàng. |
-| 15 | Cập nhật trạng thái đơn hàng | Admin cập nhật trạng thái như Processing, Shipped hoặc Delivered. |
-| 16 | Hủy đơn hàng | Admin hủy đơn hàng khi đơn đang ở trạng thái được phép hủy. |
-| 17 | Xóa đơn hàng | Admin xóa đơn hàng khỏi hệ thống. |
+| Mã UC | Tên Use Case | Endpoint / Màn hình | Mô tả chi tiết |
+|---|---|---|---|
+| UA-01 | Thống kê tổng quan & doanh thu | `AdminHomePage` | Hiển thị tổng doanh thu đơn `Delivered`, tổng đơn hàng, tổng sản phẩm và lọc doanh thu theo khoảng ngày bằng Flatpickr |
+| UA-02 | Quản lý tài khoản người dùng | `/api/admin/users` (`UserManagement`) | Xem danh sách, thêm tài khoản, sửa tên/email/mật khẩu/vai trò (`customer`/`admin`), xóa tài khoản (chặn tự xóa chính mình) |
+| UA-03 | Quản lý sản phẩm điện máy | `/api/admin/products` (`ProductManagement`, `CreateProductpage`, `EditProductpage`) | Tạo, sửa, xóa sản phẩm với các trường điện máy: danh mục, hãng, SKU, modelCode, bảo hành (`warrantyMonths`), xuất xứ, phiên bản (`variants`), màu sắc và bảng thông số kỹ thuật động (`specifications`) |
+| UA-04 | Upload hình ảnh sản phẩm | `POST /api/upload` | Chỉ Admin mới được phép upload ảnh (`image/*`, tối đa 5MB) qua Multer + Streamifier lên Cloudinary |
+| UA-05 | Vận hành & cập nhật đơn hàng | `/api/admin/orders` (`OrderManagement`, `Orderdetailpage`) | Xem thông tin giao lắp (`needInstallation`), chi tiết sản phẩm, chuyển trạng thái `Processing` -> `Shipped` -> `Delivered` (chỉ tăng `totalSold` đúng 1 lần khi sang `Delivered`) |
+| UA-06 | Hủy đơn hàng & hoàn kho | `POST /api/admin/orders/:id/cancel` | Hủy đơn ở trạng thái `Processing` hoặc `Shipped` kèm lý do và tự động cộng lại `countInStock` cho từng sản phẩm |
+| UA-07 | Hỗ trợ Chat trực tuyến | `/api/chat/admin/*` (`AdminChatPage`) | Xem danh sách phòng chat có thông báo chưa đọc, xem lịch sử hội thoại và phản hồi real-time qua Socket.io |
 
 ## Ghi chú phân quyền
-
-Các chức năng quản trị đều yêu cầu người dùng đã đăng nhập và có role `admin`. Backend kiểm tra quyền thông qua middleware `protect` và `admin`. Nếu người dùng chưa đăng nhập hoặc không có quyền admin, hệ thống sẽ từ chối truy cập.
+- Mọi API dưới `/api/admin/*`, `/api/upload` và `/api/chat/admin/*` đều yêu cầu JWT hợp lệ (`protect`) và `req.user.role === "admin"` (`admin`).
+- Kết nối Socket.io của Admin phải vượt qua middleware xác thực JWT trước khi được phép tham gia phòng `admin_room`.

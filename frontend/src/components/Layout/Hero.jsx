@@ -1,30 +1,86 @@
 import React from "react";
-import heroImg from "../../assets/rabbit-hero.webp";
 import { Link } from "react-router-dom";
+
 const Hero = () => {
   return (
-    <section className="relative">
-      <img
-        src={heroImg}
-        alt="Rabbit"
-        className="w-full h-[400px] md:h-[600px] lg:h-[750px]
-    object-cover"
-      />
-      <div className="absolute inset-0 bg-black/5 flex items-center justify-center">
-        <div className="text-center text-white p-6">
-          <h1 className="text-4xl md:text-9xl font-bold tracking-tighter uppercase mb-4">
-            Kì nghỉ <br /> Sẵn sàng
+    <section className="relative bg-gradient-to-br from-slate-950 via-[#0B3D91] to-sky-700 text-white overflow-hidden">
+      <div className="container mx-auto max-w-[1600px] px-6 py-16 md:py-24 lg:py-28 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <span className="inline-block bg-amber-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+            Siêu thị điện máy chính hãng
+          </span>
+          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight mb-5">
+            Điện máy HuaQuei
+            <span className="block text-sky-300 mt-1">
+              Công Nghệ Cho Mọi Nhà
+            </span>
           </h1>
-          <p className="text-sm tracking-tighter md:text-lg mb-6">
-            Khám phá các trang phục sẵn sàng cho kì nghỉ của chúng tôi với khả
-            năng giao hàng nhanh toàn quốc.
+          <p className="text-base md:text-lg text-slate-200 mb-8 max-w-xl leading-relaxed">
+            Chuyên cung cấp Tivi 4K/OLED, Tủ lạnh Inverter, Máy giặt, Điều hòa và
+            thiết bị gia dụng thông minh. Bảo hành chính hãng đến 36 tháng, giao
+            hàng và lắp đặt tận nơi toàn quốc.
           </p>
-          <Link
-            to="/collections/all"
-            className="bg-white text-gray-950 px-6 py-2 rounded-sm text-lg"
-          >
-            Mua Ngay
-          </Link>
+          <div className="flex flex-wrap gap-4">
+            <Link
+              to="/collections/all"
+              className="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-7 py-3.5 rounded-lg text-base transition shadow-lg"
+            >
+              Khám phá sản phẩm
+            </Link>
+            <Link
+              to="/collections/all?category=Tivi"
+              className="border border-white/40 hover:bg-white/10 text-white font-semibold px-7 py-3.5 rounded-lg text-base transition"
+            >
+              Xem Tivi & Âm thanh
+            </Link>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-4">
+          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col justify-between">
+            <img
+              src="/images/products/tivi.svg"
+              alt="Smart Tivi 4K"
+              className="w-full h-36 object-contain mb-3"
+            />
+            <div>
+              <p className="text-xs text-sky-300 font-semibold uppercase">Giải trí 4K</p>
+              <p className="font-bold text-base">Smart Tivi QLED & OLED</p>
+            </div>
+          </div>
+          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col justify-between">
+            <img
+              src="/images/products/tulanh.svg"
+              alt="Tủ lạnh Inverter"
+              className="w-full h-36 object-contain mb-3"
+            />
+            <div>
+              <p className="text-xs text-sky-300 font-semibold uppercase">Tiết kiệm điện</p>
+              <p className="font-bold text-base">Tủ lạnh Side by Side</p>
+            </div>
+          </div>
+          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col justify-between">
+            <img
+              src="/images/products/maygiat.svg"
+              alt="Máy giặt lồng ngang"
+              className="w-full h-36 object-contain mb-3"
+            />
+            <div>
+              <p className="text-xs text-sky-300 font-semibold uppercase">Giặt hơi nước</p>
+              <p className="font-bold text-base">Máy giặt AI Inverter</p>
+            </div>
+          </div>
+          <div className="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 flex flex-col justify-between">
+            <img
+              src="/images/products/dieuhoa.svg"
+              alt="Điều hòa Inverter"
+              className="w-full h-36 object-contain mb-3"
+            />
+            <div>
+              <p className="text-xs text-sky-300 font-semibold uppercase">Làm lạnh nhanh</p>
+              <p className="font-bold text-base">Điều hòa Gas R32</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>

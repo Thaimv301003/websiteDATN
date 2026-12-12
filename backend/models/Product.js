@@ -31,6 +31,22 @@ const reviewSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+const specificationSchema = new mongoose.Schema(
+  {
+    label: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+    value: {
+      type: String,
+      required: true,
+      trim: true,
+    },
+  },
+  { _id: false }
+);
+
 const productSchema = new mongoose.Schema(
   {
     name: {
@@ -58,6 +74,11 @@ const productSchema = new mongoose.Schema(
       type: String,
       unique: true,
       required: true,
+      trim: true,
+    },
+    modelCode: {
+      type: String,
+      trim: true,
     },
     category: {
       type: String,
@@ -65,26 +86,32 @@ const productSchema = new mongoose.Schema(
     },
     brand: {
       type: String,
+      required: true,
     },
-    sizes: {
+    variants: {
       type: [String],
       required: true,
+      default: ["Tiêu chuẩn"],
     },
     colors: {
       type: [String],
       required: true,
+      default: ["Đen"],
     },
     collections: {
       type: String,
       required: true,
     },
-    material: {
-      type: String,
+    warrantyMonths: {
+      type: Number,
+      required: true,
+      default: 24,
     },
-    gender: {
+    origin: {
       type: String,
-      enum: ["Nam", "Nữ"],
+      default: "Việt Nam",
     },
+    specifications: [specificationSchema],
     images: [
       {
         url: {
@@ -102,7 +129,7 @@ const productSchema = new mongoose.Schema(
     },
     isPublished: {
       type: Boolean,
-      default: false,
+      default: true,
     },
     rating: {
       type: Number,
@@ -137,7 +164,7 @@ const productSchema = new mongoose.Schema(
     totalSold: {
       type: Number,
       default: 0,
-    }, // Thêm trường totalSold
+    },
   },
   { timestamps: true }
 );

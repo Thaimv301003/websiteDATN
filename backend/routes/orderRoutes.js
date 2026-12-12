@@ -1,4 +1,3 @@
-// backend/routes/orderRoutes.js
 const express = require("express");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
@@ -53,7 +52,6 @@ router.get("/:id", protect, async (req, res) => {
       return res.status(403).json({ message: "Không có quyền" });
     }
 
-    // Kiểm tra xem từng item đã được review trong đơn hàng này chưa
     const orderItemsWithReviewStatus = await Promise.all(
       order.orderItems.map(async (item) => {
         const product = await Product.findById(item.productId).select("reviews");
@@ -70,8 +68,9 @@ router.get("/:id", protect, async (req, res) => {
           image: item.image,
           price: item.price,
           discountPrice: item.discountPrice,
-          size: item.size,
+          variant: item.variant,
           color: item.color,
+          warrantyMonths: item.warrantyMonths || 24,
           quantity: item.quantity,
           isReviewed,
         };
@@ -89,7 +88,7 @@ router.get("/:id", protect, async (req, res) => {
 });
 
 // @route   POST /api/orders/:id/cancel
-// @desc    Hủy đơn hàng (chỉ khi Processing)
+// @desc    Hủy đơn hàng (chỉ khi Processing) & hoàn tồn kho
 // @access  Private
 router.post("/:id/cancel", protect, async (req, res) => {
   try {
@@ -115,6 +114,13 @@ router.post("/:id/cancel", protect, async (req, res) => {
       return res
         .status(400)
         .json({ message: "Chỉ có thể hủy đơn hàng đang xử lý" });
+    }
+
+    // Hoàn trả tồn kho
+    for (const item of order.orderItems) {
+      await Product.findByIdAndUpdate(item.productId, {
+        $inc: { countInStock: item.quantity },
+      });
     }
 
     order.status = "Cancelled";

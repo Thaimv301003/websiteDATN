@@ -1,53 +1,30 @@
 # CHƯƠNG 1. TỔNG QUAN VỀ ĐỀ TÀI
 
-**1.1 Lý do chọn đề tài**
+## 1.1. Đặt vấn đề và lý do chọn đề tài
 
-Trong những năm gần đây, thương mại điện tử tại Việt Nam phát triển mạnh mẽ và trở thành một kênh mua bán quen thuộc đối với người tiêu dùng. Cùng với sự phổ biến của Internet, điện thoại thông minh, ví điện tử và các nền tảng mạng xã hội, thói quen mua sắm của khách hàng đã có nhiều thay đổi. Người mua không chỉ đến cửa hàng trực tiếp mà còn có xu hướng tìm kiếm sản phẩm, so sánh giá, xem hình ảnh, đọc thông tin mô tả và đặt hàng trực tuyến.
+Trong những năm gần đây, thị trường bán lẻ hàng điện máy tại Việt Nam (Tivi, Tủ lạnh, Máy giặt, Điều hòa, Thiết bị gia dụng và Âm thanh) phát triển mạnh mẽ cùng với tốc độ đô thị hóa và nhu cầu nâng cao chất lượng sống của hộ gia đình. Người tiêu dùng ngày càng có xu hướng tìm hiểu thông số kỹ thuật, so sánh mức tiêu thụ điện năng (công nghệ Inverter), kiểm tra chính sách bảo hành và đặt mua trực tuyến trước khi quyết định giao nhận, lắp đặt tại nhà.
 
-Thời trang là một trong những nhóm sản phẩm có nhu cầu tiêu dùng lớn và thường xuyên. Các mặt hàng như quần áo, phụ kiện, giày dép luôn thay đổi theo xu hướng, mùa vụ, độ tuổi và phong cách cá nhân. Điều này tạo ra nhiều cơ hội cho các cửa hàng thời trang phát triển kênh bán hàng online. Tuy nhiên, lĩnh vực này cũng có mức độ cạnh tranh cao, đòi hỏi cửa hàng phải có hệ thống giới thiệu sản phẩm rõ ràng, hình ảnh trực quan, thao tác mua hàng thuận tiện và khả năng quản lý đơn hàng hiệu quả.
+Đối với **Cửa hàng Điện máy HuaQuei**, quy mô danh mục thiết bị điện máy ngày càng đa dạng theo nhiều hãng sản xuất (HuaQuei, Samsung, LG, Sony, Panasonic, Daikin, Electrolux, Toshiba) và nhiều phiên bản công suất/dung tích/kích thước khác nhau. Việc bán hàng thủ công qua sổ sách, bảng tính hoặc tin nhắn mạng xã hội gặp nhiều hạn chế: khó kiểm soát tồn kho theo mã SKU/Model, mất nhiều thời gian gửi thông số kỹ thuật và báo giá cho khách, khó theo dõi tiến độ giao lắp đặt cũng như lịch sử bảo hành của từng đơn hàng.
 
-Trong thực tế, nhiều cửa hàng nhỏ và vừa vẫn còn quản lý sản phẩm, đơn hàng hoặc khách hàng bằng phương pháp thủ công, qua tin nhắn mạng xã hội hoặc bảng tính đơn giản. Cách làm này dễ dẫn đến sai sót khi số lượng sản phẩm và đơn hàng tăng lên, ví dụ như nhầm lẫn tồn kho, thiếu thông tin khách hàng, khó theo dõi trạng thái đơn hàng hoặc mất nhiều thời gian khi cập nhật sản phẩm mới.
+Xuất phát từ nhu cầu thực tế đó, đề tài **"Phân tích thiết kế và xây dựng website bán hàng điện máy cho cửa hàng điện máy HuaQuei"** được thực hiện nhằm xây dựng một hệ thống thương mại điện tử full-stack hiện đại, trực quan, chuẩn hóa quy trình từ tư vấn — đặt mua — thanh toán — giao lắp — bảo hành — đánh giá và quản trị tập trung.
 
-Từ thực trạng trên, việc xây dựng một website bán hàng thời trang là cần thiết. Website giúp cửa hàng số hóa quy trình bán hàng, quản lý dữ liệu tập trung, hỗ trợ khách hàng mua sắm thuận tiện hơn và giúp quản trị viên dễ dàng vận hành hệ thống. Vì vậy, em lựa chọn đề tài “Xây dựng website bán hàng thời trang Rabbit Store” nhằm áp dụng kiến thức đã học vào việc xây dựng một hệ thống thương mại điện tử có tính thực tế, bao gồm các chức năng như xem sản phẩm, tìm kiếm, lọc sản phẩm, giỏ hàng, thanh toán, quản lý đơn hàng và quản trị hệ thống.
+## 1.2. Mục tiêu của đề tài
 
-**1.2 Mục tiêu của đề tài**
+- **Về mặt nghiệp vụ:** Xây dựng website bán lẻ điện máy đáp ứng đầy đủ quy trình mua sắm trực tuyến cho khách hàng (tìm kiếm theo tên/model/SKU, lọc theo danh mục, thương hiệu, thời hạn bảo hành, màu sắc, khoảng giá; xem bảng thông số kỹ thuật chi tiết; chọn phiên bản; đăng ký yêu cầu kỹ thuật viên lắp đặt tận nơi; thanh toán linh hoạt COD/PayPal/ZaloPay/VietQR-SePay; chat tư vấn trực tuyến với nhân viên; theo dõi/hủy đơn hàng và đánh giá sản phẩm sau khi nhận hàng).
+- **Về mặt quản trị:** Cung cấp phân hệ quản trị tách biệt cho cửa hàng Điện máy HuaQuei nhằm quản lý tài khoản người dùng, quản lý kho sản phẩm điện máy (thông số kỹ thuật động, thời hạn bảo hành, phiên bản, ảnh Cloudinary), vận hành đơn hàng (cập nhật trạng thái, hoàn tồn kho khi hủy đơn), thống kê doanh thu theo khoảng thời gian và trực tiếp tư vấn khách hàng qua hệ thống chat thời gian thực.
+- **Về mặt kỹ thuật:** Áp dụng kiến trúc Client-Server với Frontend SPA (React 19, Vite, Redux Toolkit, Tailwind CSS) và Backend RESTful API + WebSocket (Node.js, Express 5, MongoDB, Mongoose, JWT, Socket.io), đảm bảo tách bạch dữ liệu, bảo mật xác thực và kiểm tra tồn kho/giá phía máy chủ.
 
-Mục tiêu tổng quát của đề tài là xây dựng một website bán hàng thời trang có thể đáp ứng các nghiệp vụ cơ bản của một cửa hàng trực tuyến. Hệ thống cần hỗ trợ khách hàng trong quá trình tìm kiếm, lựa chọn, đặt mua sản phẩm và hỗ trợ quản trị viên trong việc quản lý sản phẩm, người dùng và đơn hàng.
+## 1.3. Đối tượng và phạm vi nghiên cứu
 
-Các mục tiêu cụ thể của đề tài gồm:
+- **Đối tượng khảo sát và triển khai:** Cửa hàng Điện máy HuaQuei, kinh doanh 6 nhóm ngành hàng chính: Tivi, Tủ lạnh, Máy giặt, Điều hòa, Gia dụng và Âm thanh.
+- **Đối tượng sử dụng hệ thống:**
+  1. **Khách vãng lai (Guest):** Xem sản phẩm, lọc/tìm kiếm, xem thông số kỹ thuật, thêm sản phẩm vào giỏ hàng tạm (`guestId`).
+  2. **Khách hàng đã đăng nhập (Customer):** Hợp nhất giỏ hàng khi đăng nhập, đặt hàng có tùy chọn lắp đặt tận nơi, thanh toán trực tuyến, theo dõi/hủy đơn `Processing`, đánh giá sản phẩm đã giao (`Delivered`), chat trực tuyến với nhân viên hỗ trợ.
+  3. **Quản trị viên (Admin):** Toàn quyền quản trị người dùng, sản phẩm, đơn hàng, doanh thu và phòng chat hỗ trợ khách hàng.
 
-- Xây dựng giao diện website bán hàng thời trang thân thiện, dễ sử dụng và phù hợp với nhu cầu mua sắm trực tuyến.
-- Cho phép khách hàng đăng ký, đăng nhập, xem thông tin sản phẩm, tìm kiếm, lọc sản phẩm theo nhiều tiêu chí và xem chi tiết từng sản phẩm.
-- Xây dựng chức năng giỏ hàng, cho phép khách hàng thêm sản phẩm, cập nhật số lượng, xóa sản phẩm và kiểm tra tổng tiền trước khi thanh toán.
-- Xây dựng quy trình checkout và đặt hàng, lưu lại thông tin giao hàng, phương thức thanh toán, trạng thái thanh toán và trạng thái xử lý đơn hàng.
-- Xây dựng chức năng quản lý tài khoản người dùng, phân quyền giữa khách hàng và quản trị viên.
-- Xây dựng khu vực quản trị cho admin, hỗ trợ quản lý người dùng, quản lý sản phẩm, upload hình ảnh sản phẩm và quản lý đơn hàng.
-- Thiết kế cơ sở dữ liệu phù hợp với nghiệp vụ bán hàng thời trang, bao gồm các thông tin về người dùng, sản phẩm, giỏ hàng, checkout và đơn hàng.
-- Áp dụng mô hình client-server, sử dụng React cho frontend, Node.js/Express cho backend và MongoDB cho cơ sở dữ liệu.
-- Đảm bảo các API quan trọng được xác thực bằng JWT, mật khẩu người dùng được mã hóa và các chức năng quản trị được kiểm tra quyền truy cập.
+## 1.4. Phương pháp thực hiện
 
-**1.3 Giới hạn và phạm vi**
-
-Trong phạm vi đề tài, hệ thống tập trung xây dựng các chức năng cốt lõi của một website bán hàng thời trang. Đối tượng sử dụng chính của hệ thống gồm khách vãng lai, khách hàng đã đăng nhập và quản trị viên.
-
-Đối với khách vãng lai, hệ thống cho phép xem trang chủ, xem danh sách sản phẩm, tìm kiếm, lọc sản phẩm, xem chi tiết sản phẩm và thêm sản phẩm vào giỏ hàng. Đối với khách hàng đã đăng nhập, hệ thống hỗ trợ thêm các chức năng như quản lý giỏ hàng, checkout, đặt hàng, xem lịch sử đơn hàng, xem chi tiết đơn hàng và hủy đơn hàng khi đơn còn ở trạng thái đang xử lý. Đối với quản trị viên, hệ thống cung cấp các chức năng quản lý người dùng, quản lý sản phẩm và quản lý đơn hàng.
-
-Về mặt kỹ thuật, đề tài được triển khai dưới dạng ứng dụng web full-stack. Frontend được xây dựng bằng React, React Router, Redux Toolkit, Axios và Tailwind CSS. Backend được xây dựng bằng Node.js, Express, Mongoose và MongoDB. Hệ thống có sử dụng JWT để xác thực người dùng, bcryptjs để mã hóa mật khẩu, Cloudinary/Multer để hỗ trợ upload hình ảnh và tích hợp một số phương thức thanh toán trực tuyến.
-
-Do giới hạn về thời gian và phạm vi đồ án, hệ thống chưa tập trung vào các chức năng nâng cao như gợi ý sản phẩm cá nhân hóa, chatbot chăm sóc khách hàng, hệ thống mã giảm giá phức tạp, tích hợp đơn vị vận chuyển tự động, thống kê doanh thu chuyên sâu, đánh giá sản phẩm hoặc bình luận sản phẩm. Các chức năng này có thể được bổ sung trong các phiên bản phát triển tiếp theo.
-
-**1.4 Kết quả dự kiến đạt được**
-
-Sau khi hoàn thành đề tài, hệ thống dự kiến đạt được các kết quả sau:
-
-- Xây dựng được một website bán hàng thời trang có giao diện rõ ràng, hỗ trợ người dùng xem sản phẩm, tìm kiếm, lọc sản phẩm và xem chi tiết sản phẩm.
-- Xây dựng được chức năng đăng ký, đăng nhập, xác thực người dùng và phân quyền giữa khách hàng với quản trị viên.
-- Xây dựng được chức năng giỏ hàng, cho phép thêm sản phẩm theo size, màu sắc, số lượng, cập nhật số lượng và xóa sản phẩm khỏi giỏ hàng.
-- Xây dựng được quy trình checkout và đặt hàng, lưu trữ thông tin giao hàng, phương thức thanh toán, tổng tiền và trạng thái đơn hàng.
-- Xây dựng được khu vực quản trị để admin quản lý người dùng, sản phẩm và đơn hàng.
-- Thiết kế được cơ sở dữ liệu MongoDB gồm các collection chính như users, products, carts, checkouts, orders và subscribers.
-- Xây dựng được backend API phục vụ các nghiệp vụ chính của hệ thống, có kiểm tra dữ liệu đầu vào và bảo vệ các route yêu cầu đăng nhập.
-- Vận dụng được các công nghệ đã học và tìm hiểu như React, Redux Toolkit, Node.js, Express, MongoDB, Mongoose, JWT, bcryptjs, Cloudinary và các thư viện hỗ trợ thanh toán.
-- Hoàn thiện được sản phẩm ở mức có thể chạy thử, kiểm thử các luồng nghiệp vụ chính và làm cơ sở để phát triển thêm các chức năng nâng cao trong tương lai.
-
-Nhìn chung, kết quả dự kiến của đề tài không chỉ là một website có thể sử dụng cho hoạt động bán hàng thời trang cơ bản, mà còn là sản phẩm thể hiện quá trình phân tích, thiết kế, xây dựng và kiểm thử một hệ thống web full-stack theo hướng thực tế.
+1. **Khảo sát thực tế và thu thập yêu cầu** tại cửa hàng Điện máy HuaQuei để xác định cấu trúc sản phẩm điện máy (model, thông số kỹ thuật, bảo hành, lắp đặt) và các nghiệp vụ bán hàng.
+2. **Phân tích và thiết kế hệ thống:** Xây dựng biểu đồ Use Case tổng quát, Use Case quản trị, thiết kế kiến trúc ứng dụng và thiết kế 7 collection cơ sở dữ liệu MongoDB.
+3. **Lập trình hệ thống:** Phát triển Backend API & Socket.io server trên Node.js/Express và Frontend SPA trên React/Redux Toolkit.
+4. **Kiểm thử và đánh giá:** Xây dựng kịch bản kiểm thử các luồng đăng ký/đăng nhập, lọc sản phẩm, giỏ hàng, thanh toán VietQR/ZaloPay/PayPal/COD, hoàn tồn kho khi hủy đơn, đánh giá và chat thời gian thực.

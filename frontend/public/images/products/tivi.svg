@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="70" y1="130" x2="530" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="32" fill="url(#bg)"/>
+  <rect x="65" y="120" width="470" height="290" rx="14" fill="#020617" stroke="#475569" stroke-width="6"/>
+  <rect x="80" y="135" width="440" height="260" rx="6" fill="url(#screen)"/>
+  <circle cx="300" cy="265" r="52" fill="white" fill-opacity="0.16"/>
+  <text x="300" y="274" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="28" font-weight="bold">4K QLED</text>
+  <rect x="282" y="410" width="36" height="42" fill="#94a3b8"/>
+  <rect x="210" y="452" width="180" height="14" rx="7" fill="#cbd5e1"/>
+  <text x="300" y="530" text-anchor="middle" fill="#93c5fd" font-family="Arial, sans-serif" font-size="20" font-weight="bold">ĐIỆN MÁY HUAQUEI • TIVI</text>
+</svg>

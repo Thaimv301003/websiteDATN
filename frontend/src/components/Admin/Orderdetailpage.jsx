@@ -202,6 +202,7 @@ const OrderDetailPage = () => {
             <p><strong>Địa chỉ:</strong> {order.shippingAddress?.address}</p>
             <p><strong>Thành phố:</strong> {order.shippingAddress?.city}</p>
             <p><strong>SĐT:</strong> {order.shippingAddress?.phone || "Không có"}</p>
+            <p><strong>Lắp đặt tận nơi:</strong> {order.needInstallation ? "Có yêu cầu kỹ thuật viên" : "Không"}</p>
           </div>
 
           {/* THANH TOÁN */}
@@ -297,8 +298,9 @@ const OrderDetailPage = () => {
                 <tr>
                   <th className="py-3 px-4">Sản phẩm</th>
                   <th className="py-3 px-4">Hình ảnh</th>
-                  <th className="py-3 px-4">Size</th>
+                  <th className="py-3 px-4">Phiên bản</th>
                   <th className="py-3 px-4">Màu</th>
+                  <th className="py-3 px-4">Bảo hành</th>
                   <th className="py-3 px-4 text-center">SL</th>
                   <th className="py-3 px-4 text-right">Giá</th>
                   <th className="py-3 px-4 text-right">Giảm giá</th>
@@ -306,17 +308,18 @@ const OrderDetailPage = () => {
               </thead>
 
               <tbody className="divide-y divide-gray-200">
-                {order.orderItems.map((item) => (
-                  <tr key={item.productId} className="hover:bg-gray-50">
+                {order.orderItems.map((item, idx) => (
+                  <tr key={`${item.productId}-${idx}`} className="hover:bg-gray-50">
                     <td className="py-3 px-4 font-medium">{item.name}</td>
                     <td className="py-3 px-4">
                       <img
-                        src={item.image}
-                        className="w-14 h-14 object-cover rounded-md shadow"
+                        src={item.image || "/images/products/tivi.svg"}
+                        className="w-14 h-14 object-contain bg-slate-900 rounded-md shadow p-1"
                       />
                     </td>
-                    <td className="py-3 px-4">{item.size || "—"}</td>
+                    <td className="py-3 px-4">{item.variant || "Tiêu chuẩn"}</td>
                     <td className="py-3 px-4">{item.color || "—"}</td>
+                    <td className="py-3 px-4">{item.warrantyMonths || 24} tháng</td>
                     <td className="py-3 px-4 text-center">{item.quantity}</td>
                     <td className="py-3 px-4 text-right">
                       {item.price.toLocaleString("vi-VN")}₫

@@ -5,7 +5,6 @@ const Product = require("../models/Product");
 const { protect } = require("../middleware/authMiddleware");
 const router = express.Router();
 
-// Helper function to get a cart by userId or guestId
 const getCart = async (userId, guestId) => {
   if (userId && mongoose.Types.ObjectId.isValid(userId)) {
     return await Cart.findOne({ user: userId });
@@ -15,28 +14,25 @@ const getCart = async (userId, guestId) => {
   return null;
 };
 
+const calcTotalPrice = (products) =>
+  products.reduce((acc, item) => {
+    const unitPrice =
+      item.discountPrice && item.discountPrice > 0
+        ? item.discountPrice
+        : item.price;
+    return acc + unitPrice * item.quantity;
+  }, 0);
+
 // @route POST /api/cart
-// @desc Add product to cart
+// @desc Thêm sản phẩm điện máy vào giỏ hàng
 // @access Public
 router.post("/", async (req, res) => {
-  const {
-    productId,
-    quantity,
-    size,
-    color,
-    guestId,
-    userId,
-    name,
-    price,
-    discountPrice,
-    image,
-  } = req.body;
+  const { productId, quantity, variant, color, guestId, userId } = req.body;
 
   try {
-    // Kiểm tra dữ liệu đầu vào
-    if (!productId || !quantity || !size || !color) {
+    if (!productId || quantity === undefined || quantity === null || !variant || !color) {
       return res.status(400).json({
-        message: "Thiếu các trường bắt buộc: productId, quantity, size, color",
+        message: "Thiếu các trường bắt buộc: productId, quantity, variant, color",
       });
     }
     if (typeof quantity !== "number" || quantity <= 0) {
@@ -46,21 +42,17 @@ router.post("/", async (req, res) => {
       return res.status(400).json({ message: "productId không hợp lệ" });
     }
 
-    // Tìm sản phẩm
     const product = await Product.findById(productId);
     if (!product) {
       return res.status(404).json({ message: "Sản phẩm không tồn tại" });
     }
 
-    // Kiểm tra size và color
-    if (!product.sizes.includes(size)) {
-      return res.status(400).json({ message: "Kích thước không hợp lệ" });
+    if (!product.variants.includes(variant)) {
+      return res.status(400).json({ message: "Phiên bản sản phẩm không hợp lệ" });
     }
     if (!product.colors.includes(color)) {
       return res.status(400).json({ message: "Màu sắc không hợp lệ" });
     }
-
-    // Kiểm tra số lượng tồn kho
     if (quantity > product.countInStock) {
       return res
         .status(400)
@@ -69,58 +61,53 @@ router.post("/", async (req, res) => {
 
     let cart = await getCart(userId, guestId);
 
+    // Luôn lấy giá và thông tin chuẩn từ CSDL
+    const itemSnapshot = {
+      productId,
+      name: product.name,
+      image: (product.images && product.images[0]?.url) || "",
+      price: product.price,
+      discountPrice: product.discountPrice || 0,
+      variant,
+      color,
+      warrantyMonths: product.warrantyMonths || 24,
+      quantity,
+      countInStock: product.countInStock,
+    };
+
     if (cart) {
       const productIndex = cart.products.findIndex(
         (p) =>
           p.productId.toString() === productId &&
-          p.size === size &&
+          p.variant === variant &&
           p.color === color
       );
 
       if (productIndex > -1) {
-        // Cập nhật số lượng
-        cart.products[productIndex].quantity += quantity;
+        const nextQty = cart.products[productIndex].quantity + quantity;
+        if (nextQty > product.countInStock) {
+          return res.status(400).json({
+            message: `Tổng số lượng trong giỏ vượt quá tồn kho (${product.countInStock})`,
+          });
+        }
+        cart.products[productIndex].quantity = nextQty;
+        cart.products[productIndex].price = product.price;
+        cart.products[productIndex].discountPrice = product.discountPrice || 0;
+        cart.products[productIndex].countInStock = product.countInStock;
+        cart.products[productIndex].warrantyMonths = product.warrantyMonths || 24;
       } else {
-        // Thêm sản phẩm mới
-        cart.products.push({
-          productId,
-          name: name || product.name,
-          image: image || (product.images && product.images[0]?.url) || "",
-          price: price || product.price,
-          discountPrice: discountPrice || product.discountPrice || null,
-          size,
-          color,
-          quantity,
-          countInStock: product.countInStock,
-        });
+        cart.products.push(itemSnapshot);
       }
 
-      // Tính lại tổng giá
-      cart.totalPrice = cart.products.reduce(
-        (acc, item) => acc + (item.discountPrice || item.price) * item.quantity,
-        0
-      );
+      cart.totalPrice = calcTotalPrice(cart.products);
       await cart.save();
       return res.status(200).json(cart);
     } else {
-      // Tạo giỏ hàng mới
       const newCart = await Cart.create({
-        user: userId ? userId : undefined,
-        guestId: guestId ? guestId : "guest_" + new Date().getTime(),
-        products: [
-          {
-            productId,
-            name: name || product.name,
-            image: image || (product.images && product.images[0]?.url) || "",
-            price: price || product.price,
-            discountPrice: discountPrice || product.discountPrice || null,
-            size,
-            color,
-            quantity,
-            countInStock: product.countInStock,
-          },
-        ],
-        totalPrice: (discountPrice || product.price) * quantity,
+        user: userId || undefined,
+        guestId: guestId || "guest_" + Date.now(),
+        products: [itemSnapshot],
+        totalPrice: calcTotalPrice([itemSnapshot]),
       });
       return res.status(201).json(newCart);
     }
@@ -131,16 +118,21 @@ router.post("/", async (req, res) => {
 });
 
 // @route PUT /api/cart
-// @desc Update product quantity
+// @desc Cập nhật số lượng sản phẩm trong giỏ
 // @access Public
 router.put("/", async (req, res) => {
-  const { productId, quantity, size, color, guestId, userId } = req.body;
+  const { productId, quantity, variant, color, guestId, userId } = req.body;
 
   try {
-    // Kiểm tra dữ liệu đầu vào
-    if (!productId || !quantity || !size || !color) {
+    if (
+      !productId ||
+      quantity === undefined ||
+      quantity === null ||
+      !variant ||
+      !color
+    ) {
       return res.status(400).json({
-        message: "Thiếu các trường bắt buộc: productId, quantity, size, color",
+        message: "Thiếu các trường bắt buộc: productId, quantity, variant, color",
       });
     }
     if (typeof quantity !== "number" || quantity < 0) {
@@ -150,22 +142,12 @@ router.put("/", async (req, res) => {
       return res.status(400).json({ message: "productId không hợp lệ" });
     }
 
-    // Tìm sản phẩm
     const product = await Product.findById(productId);
     if (!product) {
       return res.status(404).json({ message: "Sản phẩm không tồn tại" });
     }
 
-    // Kiểm tra size và color
-    if (!product.sizes.includes(size)) {
-      return res.status(400).json({ message: "Kích thước không hợp lệ" });
-    }
-    if (!product.colors.includes(color)) {
-      return res.status(400).json({ message: "Màu sắc không hợp lệ" });
-    }
-
-    // Kiểm tra số lượng tồn kho
-    if (quantity > product.countInStock) {
+    if (quantity > 0 && quantity > product.countInStock) {
       return res
         .status(400)
         .json({ message: "Số lượng yêu cầu vượt quá tồn kho" });
@@ -179,7 +161,7 @@ router.put("/", async (req, res) => {
     const productIndex = cart.products.findIndex(
       (p) =>
         p.productId.toString() === productId &&
-        p.size === size &&
+        p.variant === variant &&
         p.color === color
     );
 
@@ -187,15 +169,14 @@ router.put("/", async (req, res) => {
       if (quantity > 0) {
         cart.products[productIndex].quantity = quantity;
         cart.products[productIndex].countInStock = product.countInStock;
+        cart.products[productIndex].price = product.price;
+        cart.products[productIndex].discountPrice = product.discountPrice || 0;
+        cart.products[productIndex].warrantyMonths = product.warrantyMonths || 24;
       } else {
         cart.products.splice(productIndex, 1);
       }
 
-      // Tính lại tổng giá
-      cart.totalPrice = cart.products.reduce(
-        (acc, item) => acc + (item.discountPrice || item.price) * item.quantity,
-        0
-      );
+      cart.totalPrice = calcTotalPrice(cart.products);
       await cart.save();
       return res.status(200).json(cart);
     } else {
@@ -212,17 +193,16 @@ router.put("/", async (req, res) => {
 });
 
 // @route DELETE /api/cart
-// @desc Remove product from cart
+// @desc Xóa sản phẩm khỏi giỏ hàng
 // @access Public
 router.delete("/", async (req, res) => {
-  const { productId, size, color, guestId, userId } = req.body;
+  const { productId, variant, color, guestId, userId } = req.body;
 
   try {
-    // Kiểm tra dữ liệu đầu vào
-    if (!productId || !size || !color) {
+    if (!productId || !variant || !color) {
       return res
         .status(400)
-        .json({ message: "Thiếu các trường bắt buộc: productId, size, color" });
+        .json({ message: "Thiếu các trường bắt buộc: productId, variant, color" });
     }
     if (!mongoose.Types.ObjectId.isValid(productId)) {
       return res.status(400).json({ message: "productId không hợp lệ" });
@@ -236,18 +216,13 @@ router.delete("/", async (req, res) => {
     const productIndex = cart.products.findIndex(
       (p) =>
         p.productId.toString() === productId &&
-        p.size === size &&
+        p.variant === variant &&
         p.color === color
     );
 
     if (productIndex > -1) {
       cart.products.splice(productIndex, 1);
-
-      // Tính lại tổng giá
-      cart.totalPrice = cart.products.reduce(
-        (acc, item) => acc + (item.discountPrice || item.price) * item.quantity,
-        0
-      );
+      cart.totalPrice = calcTotalPrice(cart.products);
       await cart.save();
       return res.status(200).json(cart);
     } else {
@@ -264,7 +239,7 @@ router.delete("/", async (req, res) => {
 });
 
 // @route GET /api/cart
-// @desc Get cart + TỰ ĐỘNG ĐIỀU CHỈNH số lượng nếu vượt tồn kho
+// @desc Lấy giỏ hàng + đồng bộ giá & tồn kho mới nhất
 router.get("/", async (req, res) => {
   const { userId, guestId } = req.query;
 
@@ -285,12 +260,12 @@ router.get("/", async (req, res) => {
     const removedItems = [];
     const adjustedItems = [];
 
-    // Duyệt ngược để có thể xóa an toàn
     for (let i = cart.products.length - 1; i >= 0; i--) {
       const item = cart.products[i];
-      const product = await Product.findById(item.productId).select('countInStock name');
+      const product = await Product.findById(item.productId).select(
+        "countInStock name price discountPrice warrantyMonths"
+      );
 
-      // Nếu sản phẩm không tồn tại → xóa
       if (!product) {
         removedItems.push(item.name || item.productId);
         cart.products.splice(i, 1);
@@ -298,50 +273,40 @@ router.get("/", async (req, res) => {
         continue;
       }
 
-      // Cập nhật tồn kho mới nhất
       const currentStock = product.countInStock;
+      item.price = product.price;
+      item.discountPrice = product.discountPrice || 0;
+      item.warrantyMonths = product.warrantyMonths || 24;
 
       if (currentStock === 0) {
-        // Hết hàng → xóa khỏi giỏ
         removedItems.push(item.name || "Sản phẩm");
         cart.products.splice(i, 1);
         hasChanges = true;
-      } 
-      else if (item.quantity > currentStock) {
-        // Vượt tồn kho → điều chỉnh về tối đa còn lại
+      } else if (item.quantity > currentStock) {
         adjustedItems.push({
           name: item.name || "Sản phẩm",
           oldQty: item.quantity,
-          newQty: currentStock
+          newQty: currentStock,
         });
         item.quantity = currentStock;
         item.countInStock = currentStock;
         hasChanges = true;
-      } 
-      else {
-        // Còn hàng và số lượng hợp lệ → chỉ cập nhật tồn kho mới
+      } else {
         item.countInStock = currentStock;
       }
     }
 
-    // Tính lại tổng giá
-    cart.totalPrice = cart.products.reduce(
-      (acc, item) => acc + (item.discountPrice || item.price) * item.quantity,
-      0
-    );
-
+    cart.totalPrice = calcTotalPrice(cart.products);
     await cart.save();
 
-    // Trả về giỏ hàng + thông tin điều chỉnh (nếu có)
     res.status(200).json({
       ...cart.toObject(),
       adjusted: hasChanges,
       notifications: {
         removed: removedItems.length > 0 ? removedItems : null,
         adjusted: adjustedItems.length > 0 ? adjustedItems : null,
-      }
+      },
     });
-
   } catch (error) {
     console.error("Lỗi trong GET /api/cart:", error.message, error.stack);
     return res.status(500).json({ message: "Lỗi máy chủ" });
@@ -349,13 +314,12 @@ router.get("/", async (req, res) => {
 });
 
 // @route POST /api/cart/merge
-// @desc Merge guest cart into user cart
+// @desc Hợp nhất giỏ hàng khách vãng lai vào giỏ hàng tài khoản
 // @access Private
 router.post("/merge", protect, async (req, res) => {
   const { guestId } = req.body;
 
   try {
-    // Kiểm tra guestId
     if (!guestId) {
       return res.status(400).json({ message: "Thiếu guestId" });
     }
@@ -366,7 +330,6 @@ router.post("/merge", protect, async (req, res) => {
     const guestCart = await Cart.findOne({ guestId });
     let userCart = await Cart.findOne({ user: req.user._id });
 
-    // Nếu cả guestCart và userCart không tồn tại, tạo giỏ hàng mới cho người dùng
     if (!guestCart && !userCart) {
       userCart = await Cart.create({
         user: req.user._id,
@@ -376,99 +339,82 @@ router.post("/merge", protect, async (req, res) => {
       return res.status(200).json(userCart);
     }
 
-    // Nếu chỉ có userCart, trả về userCart
     if (!guestCart && userCart) {
-      // Cập nhật countInStock cho tất cả sản phẩm
       for (const item of userCart.products) {
         const product = await Product.findById(item.productId);
         if (product) {
           item.countInStock = product.countInStock;
+          item.price = product.price;
+          item.discountPrice = product.discountPrice || 0;
         } else {
           item.countInStock = 0;
         }
       }
+      userCart.totalPrice = calcTotalPrice(userCart.products);
       await userCart.save();
       return res.status(200).json(userCart);
     }
 
-    // Nếu có guestCart
     if (guestCart) {
       if (!userCart) {
-        // Chuyển guestCart thành userCart
         guestCart.user = req.user._id;
         guestCart.guestId = undefined;
-        // Cập nhật countInStock
-        for (const item of guestCart.products) {
+        for (let i = guestCart.products.length - 1; i >= 0; i--) {
+          const item = guestCart.products[i];
           const product = await Product.findById(item.productId);
-          if (!product) {
-            return res.status(400).json({
-              message: `Sản phẩm ${item.name} không tồn tại`,
-            });
+          if (!product || product.countInStock === 0) {
+            guestCart.products.splice(i, 1);
+            continue;
           }
           if (item.quantity > product.countInStock) {
-            return res.status(400).json({
-              message: `Số lượng sản phẩm ${item.name} vượt quá tồn kho`,
-            });
+            item.quantity = product.countInStock;
           }
           item.countInStock = product.countInStock;
+          item.price = product.price;
+          item.discountPrice = product.discountPrice || 0;
         }
+        guestCart.totalPrice = calcTotalPrice(guestCart.products);
         await guestCart.save();
         return res.status(200).json(guestCart);
       } else {
-        // Hợp nhất guestCart vào userCart
         for (const guestItem of guestCart.products) {
           const product = await Product.findById(guestItem.productId);
-          if (!product) {
-            console.warn(`Sản phẩm ${guestItem.name} không tồn tại, bỏ qua`);
-            continue;
-          }
-          if (guestItem.quantity > product.countInStock) {
-            return res.status(400).json({
-              message: `Số lượng sản phẩm ${guestItem.name} vượt quá tồn kho`,
-            });
-          }
+          if (!product || product.countInStock === 0) continue;
+
           const productIndex = userCart.products.findIndex(
             (item) =>
               item.productId.toString() === guestItem.productId.toString() &&
-              item.size === guestItem.size &&
+              item.variant === guestItem.variant &&
               item.color === guestItem.color
           );
           if (productIndex > -1) {
-            userCart.products[productIndex].quantity += guestItem.quantity;
+            userCart.products[productIndex].quantity = Math.min(
+              product.countInStock,
+              userCart.products[productIndex].quantity + guestItem.quantity
+            );
             userCart.products[productIndex].countInStock = product.countInStock;
+            userCart.products[productIndex].price = product.price;
+            userCart.products[productIndex].discountPrice =
+              product.discountPrice || 0;
           } else {
             userCart.products.push({
               ...guestItem.toObject(),
+              quantity: Math.min(product.countInStock, guestItem.quantity),
               countInStock: product.countInStock,
+              price: product.price,
+              discountPrice: product.discountPrice || 0,
+              warrantyMonths: product.warrantyMonths || 24,
             });
           }
         }
-        // Cập nhật tổng giá
-        userCart.totalPrice = userCart.products.reduce(
-          (acc, item) =>
-            acc + (item.discountPrice || item.price) * item.quantity,
-          0
-        );
+        userCart.totalPrice = calcTotalPrice(userCart.products);
         await userCart.save();
-        // Xóa guestCart
-        try {
-          await Cart.findOneAndDelete({ guestId });
-        } catch (error) {
-          console.error(
-            "Lỗi khi xóa giỏ hàng khách:",
-            error.message,
-            error.stack
-          );
-        }
+        await Cart.findOneAndDelete({ guestId });
         return res.status(200).json(userCart);
       }
     }
   } catch (error) {
-    console.error(
-      "Lỗi trong POST /api/cart/merge:",
-      error.message,
-      error.stack
-    );
+    console.error("Lỗi trong POST /api/cart/merge:", error.message, error.stack);
     return res
       .status(500)
       .json({ message: "Lỗi máy chủ", error: error.message });

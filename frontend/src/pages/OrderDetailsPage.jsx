@@ -109,17 +109,18 @@ const OrderDetailsPage = () => {
               </p>
             </div>
 
-            {/* ------------------------- 
-                 THÊM PHẦN HIỂN THỊ SỐ ĐIỆN THOẠI
-               ------------------------- */}
             <div>
-              <h4 className="font-semibold mb-2">Giao hàng</h4>
+              <h4 className="font-semibold mb-2">Giao hàng & Lắp đặt</h4>
               <p>
                 Địa chỉ: {formatShippingAddress(orderDetails.shippingAddress)}
               </p>
               <p>
                 Số điện thoại:{" "}
                 {orderDetails.shippingAddress?.phone || "Không có"}
+              </p>
+              <p className="text-sm text-[#0B3D91] font-medium mt-1">
+                Lắp đặt tận nơi:{" "}
+                {orderDetails.needInstallation ? "Có yêu cầu kỹ thuật viên" : "Không"}
               </p>
             </div>
           </div>
@@ -132,7 +133,8 @@ const OrderDetailsPage = () => {
                 <thead className="bg-gray-100">
                   <tr>
                     <th className="py-2 px-3 text-center">Hình</th>
-                    <th className="py-2 px-3 text-left">Tên</th>
+                    <th className="py-2 px-3 text-left">Tên sản phẩm</th>
+                    <th className="py-2 px-3 text-left">Phiên bản / Bảo hành</th>
                     <th className="py-2 px-3 text-right">Giá</th>
                     <th className="py-2 px-3 text-center">SL</th>
                     <th className="py-2 px-3 text-right">Tổng</th>
@@ -142,26 +144,32 @@ const OrderDetailsPage = () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {orderDetails.orderItems.map((item) => {
+                  {orderDetails.orderItems.map((item, idx) => {
                     const price =
                       item.discountPrice > 0 ? item.discountPrice : item.price;
                     const total = price * item.quantity;
                     return (
-                      <tr key={item.productId} className="border-b">
+                      <tr key={`${item.productId}-${idx}`} className="border-b">
                         <td className="py-2 px-3 text-center">
                           <img
-                            src={item.image}
+                            src={item.image || "/images/products/tivi.svg"}
                             alt={item.name}
-                            className="w-10 h-10 object-cover rounded mx-auto"
+                            className="w-10 h-10 object-contain bg-slate-900 rounded mx-auto"
                           />
                         </td>
                         <td className="py-2 px-3">
                           <Link
                             to={`/product/${item.productId}`}
-                            className="text-blue-600 hover:underline"
+                            className="text-blue-600 hover:underline font-medium"
                           >
                             {item.name}
                           </Link>
+                        </td>
+                        <td className="py-2 px-3 text-xs text-gray-600">
+                          {item.variant || "Tiêu chuẩn"} • {item.color || "Đen"}
+                          <span className="block text-[#0B3D91] font-medium">
+                            BH {item.warrantyMonths || 24} tháng
+                          </span>
                         </td>
                         <td className="py-2 px-3 text-right">
                           {price.toLocaleString("vi-VN")} ₫

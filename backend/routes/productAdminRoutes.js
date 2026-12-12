@@ -6,10 +6,37 @@ const { protect, admin } = require("../middleware/authMiddleware");
 const router = express.Router();
 const isValidObjectId = (id) => mongoose.Types.ObjectId.isValid(id);
 
+const UPDATABLE_FIELDS = [
+  "name",
+  "description",
+  "price",
+  "discountPrice",
+  "countInStock",
+  "sku",
+  "modelCode",
+  "category",
+  "brand",
+  "variants",
+  "colors",
+  "collections",
+  "warrantyMonths",
+  "origin",
+  "specifications",
+  "images",
+  "isFeatured",
+  "isPublished",
+  "tags",
+  "metaTitle",
+  "metaDescription",
+  "metaKeywords",
+  "dimensions",
+  "weight",
+];
+
 // @route GET /api/admin/products
 router.get("/", protect, admin, async (req, res) => {
   try {
-    const products = await Product.find({});
+    const products = await Product.find({}).sort({ createdAt: -1 });
     res.json(products);
   } catch (error) {
     console.error("Error fetching products:", error);
@@ -20,16 +47,57 @@ router.get("/", protect, admin, async (req, res) => {
 // @route POST /api/admin/products
 router.post("/", protect, admin, async (req, res) => {
   try {
-    console.log("Request body:", req.body); // Log dữ liệu nhận được
-    const { name, description, price, countInStock, sku } = req.body;
-    if (!name || !description || !price || !countInStock || !sku) {
-      return res.status(400).json({ message: "Thiếu các trường bắt buộc: name, description, price, countInStock, sku" });
+    const {
+      name,
+      description,
+      price,
+      countInStock,
+      sku,
+      category,
+      brand,
+      variants,
+      colors,
+      collections,
+      warrantyMonths,
+    } = req.body;
+
+    if (
+      !name ||
+      !description ||
+      price === undefined ||
+      price === null ||
+      countInStock === undefined ||
+      countInStock === null ||
+      !sku
+    ) {
+      return res.status(400).json({
+        message: "Thiếu các trường bắt buộc: name, description, price, countInStock, sku",
+      });
     }
-    const existingProduct = await Product.findOne({ sku });
+
+    const existingProduct = await Product.findOne({ sku: sku.trim() });
     if (existingProduct) {
       return res.status(400).json({ message: "Mã SKU đã tồn tại" });
     }
-    const product = new Product({ ...req.body, user: req.user._id });
+
+    const payload = {};
+    for (const field of UPDATABLE_FIELDS) {
+      if (req.body[field] !== undefined) {
+        payload[field] = req.body[field];
+      }
+    }
+
+    payload.sku = sku.trim();
+    payload.category = category || "Gia dụng";
+    payload.brand = brand || "HuaQuei";
+    payload.collections = collections || "Gia Dụng Thông Minh";
+    payload.warrantyMonths = Number(warrantyMonths) || 24;
+    payload.variants =
+      Array.isArray(variants) && variants.length > 0 ? variants : ["Tiêu chuẩn"];
+    payload.colors =
+      Array.isArray(colors) && colors.length > 0 ? colors : ["Đen"];
+
+    const product = new Product({ ...payload, user: req.user._id });
     const created = await product.save();
     res.status(201).json(created);
   } catch (error) {
@@ -49,7 +117,20 @@ router.put("/:id", protect, admin, async (req, res) => {
     if (!product) {
       return res.status(404).json({ message: "Không tìm thấy sản phẩm" });
     }
-    Object.assign(product, req.body);
+
+    for (const field of UPDATABLE_FIELDS) {
+      if (req.body[field] !== undefined) {
+        product[field] = req.body[field];
+      }
+    }
+
+    if (!Array.isArray(product.variants) || product.variants.length === 0) {
+      product.variants = ["Tiêu chuẩn"];
+    }
+    if (!Array.isArray(product.colors) || product.colors.length === 0) {
+      product.colors = ["Đen"];
+    }
+
     const updated = await product.save();
     res.json(updated);
   } catch (error) {

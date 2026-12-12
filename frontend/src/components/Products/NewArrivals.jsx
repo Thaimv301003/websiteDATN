@@ -7,10 +7,9 @@ const NewArrivals = () => {
   const scrollRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(false);
+  const [scrollLeft, setScrollLeft] = useState(0);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
-
   const [newArrivals, setNewArrivals] = useState([]);
 
   useEffect(() => {
@@ -40,24 +39,19 @@ const NewArrivals = () => {
     scrollRef.current.scrollLeft = scrollLeft - walk;
   };
 
-  const hanleMouseUpOrLeave = () => {
-    setIsDragging(false);
-  };
+  const handleMouseUpOrLeave = () => setIsDragging(false);
 
   const scroll = (direction) => {
-    const scrollAmount = direction === "left" ? -300 : 300;
-    scrollRef.current.scrollBy({ left: scrollAmount, behaviour: "smooth" });
+    const scrollAmount = direction === "left" ? -340 : 340;
+    scrollRef.current?.scrollBy({ left: scrollAmount, behavior: "smooth" });
   };
 
-  // update scroll buttons
   const updateScrollButtons = () => {
     const container = scrollRef.current;
-
     if (container) {
       const leftScroll = container.scrollLeft;
       const rightScrollable =
-        container.scrollWidth > leftScroll + container.clientWidth;
-
+        container.scrollWidth > leftScroll + container.clientWidth + 1;
       setCanScrollLeft(leftScroll > 0);
       setCanScrollRight(rightScrollable);
     }
@@ -73,22 +67,22 @@ const NewArrivals = () => {
   }, [newArrivals]);
 
   return (
-    <section className="py-16 px-4 lg:px-0">
-      <div className="container mx-auto text-center mb-10 relative px-6 ">
-        <h2 className="text-3xl font-bold mb-4">Khám Phá Các Sản Phẩm Mới</h2>
-        <p className="text-lg text-gray-600 mb-8">
-          Tìm hiểu các phong cách mới nhất để bạn luôn theo kịp xu hướng thịnh
-          hành.
+    <section className="py-12 px-4 lg:px-0">
+      <div className="container mx-auto max-w-[1600px] text-center mb-10 relative px-6">
+        <h2 className="text-2xl md:text-3xl font-bold mb-2 text-slate-900">
+          Sản Phẩm Điện Máy Mới Về
+        </h2>
+        <p className="text-base text-gray-600 mb-6">
+          Cập nhật các model mới nhất, công nghệ tiết kiệm điện và bảo hành chính hãng.
         </p>
 
-        {/* scroll buttons */}
-        <div className="absolute right-0 bottom-[-30px] flex space-x-2">
+        <div className="flex justify-end space-x-2">
           <button
             onClick={() => scroll("left")}
             disabled={!canScrollLeft}
             className={`p-2 rounded border ${
               canScrollLeft
-                ? "bg-white text-black"
+                ? "bg-white text-black hover:bg-gray-100"
                 : "bg-gray-200 text-gray-400 cursor-not-allowed"
             }`}
           >
@@ -96,9 +90,10 @@ const NewArrivals = () => {
           </button>
           <button
             onClick={() => scroll("right")}
+            disabled={!canScrollRight}
             className={`p-2 rounded border ${
               canScrollRight
-                ? "bg-white text-black"
+                ? "bg-white text-black hover:bg-gray-100"
                 : "bg-gray-200 text-gray-400 cursor-not-allowed"
             }`}
           >
@@ -107,35 +102,58 @@ const NewArrivals = () => {
         </div>
       </div>
 
-      {/* scrollable content  */}
       <div
         ref={scrollRef}
-        className={`container mx-auto  overflow-x-scroll flex space-x-6 relative 
-                ${isDragging ? "cursor-grabbing" : "cursor-grab"}`}
+        className={`container mx-auto max-w-[1600px] px-6 overflow-x-auto flex space-x-6 relative ${
+          isDragging ? "cursor-grabbing" : "cursor-grab"
+        }`}
         onMouseDown={handleMouseDown}
         onMouseMove={handleMouseMove}
-        onMouseUp={hanleMouseUpOrLeave}
-        onMouseLeave={hanleMouseUpOrLeave}
+        onMouseUp={handleMouseUpOrLeave}
+        onMouseLeave={handleMouseUpOrLeave}
       >
         {newArrivals.map((product) => (
           <div
             key={product._id}
-            className="min-w-[100%] sm:min-w-[50%] lg:min-w-[30%] relative rounded-lg overflow-hidden shadow"
+            className="min-w-[85%] sm:min-w-[45%] lg:min-w-[28%] bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col"
           >
-            <img
-              src={product.images[0]?.url}
-              alt={product.images[0]?.altText || product.name}
-              className="w-full h-[500px] object-cover rounded-lg"
-              draggable="false"
-            />
-            <div className="absolute bottom-0 left-0 right-0 bg/50 backdrop-blur-md text-gray-900 p-4 rounded-b-lg">
-              <Link to={`/product/${product._id}`} className="block">
-                <h4 className="font-medium">{product.name}</h4>
-                <p className="mt-1">
-                  {product.price.toLocaleString("vi-VN")} VND
-                </p>
-              </Link>
-            </div>
+            <Link to={`/product/${product._id}`} className="block">
+              <div className="bg-slate-900 h-64 flex items-center justify-center p-4">
+                <img
+                  src={product.images?.[0]?.url || "/images/products/tivi.svg"}
+                  alt={product.images?.[0]?.altText || product.name}
+                  className="w-full h-full object-contain"
+                  draggable="false"
+                />
+              </div>
+              <div className="p-4">
+                <div className="flex items-center justify-between text-xs text-gray-500 mb-1.5">
+                  <span className="font-semibold text-[#0B3D91]">{product.brand}</span>
+                  <span className="bg-blue-50 text-[#0B3D91] px-2 py-0.5 rounded font-medium">
+                    BH {product.warrantyMonths || 24}T
+                  </span>
+                </div>
+                <h4 className="font-semibold text-gray-900 truncate mb-2">
+                  {product.name}
+                </h4>
+                <div className="flex items-center gap-2">
+                  {product.discountPrice > 0 ? (
+                    <>
+                      <span className="text-red-600 font-bold">
+                        {product.discountPrice.toLocaleString("vi-VN")} VND
+                      </span>
+                      <span className="text-gray-400 line-through text-xs">
+                        {product.price.toLocaleString("vi-VN")} VND
+                      </span>
+                    </>
+                  ) : (
+                    <span className="text-gray-900 font-bold">
+                      {product.price.toLocaleString("vi-VN")} VND
+                    </span>
+                  )}
+                </div>
+              </div>
+            </Link>
           </div>
         ))}
       </div>

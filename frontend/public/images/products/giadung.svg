@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#312e81"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="32" fill="url(#bg)"/>
+  <rect x="180" y="120" width="240" height="310" rx="48" fill="#1e293b" stroke="#94a3b8" stroke-width="5"/>
+  <rect x="215" y="155" width="170" height="58" rx="14" fill="#0f172a"/>
+  <circle cx="255" cy="184" r="10" fill="#fbbf24"/>
+  <circle cx="300" cy="184" r="10" fill="#38bdf8"/>
+  <circle cx="345" cy="184" r="10" fill="#34d399"/>
+  <rect x="210" y="240" width="180" height="150" rx="22" fill="#334155"/>
+  <rect x="265" y="295" width="70" height="18" rx="9" fill="#f8fafc"/>
+  <text x="300" y="530" text-anchor="middle" fill="#c7d2fe" font-family="Arial, sans-serif" font-size="20" font-weight="bold">ĐIỆN MÁY HUAQUEI • GIA DỤNG</text>
+</svg>

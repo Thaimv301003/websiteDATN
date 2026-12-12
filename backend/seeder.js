@@ -8,39 +8,35 @@ const products = require("./products");
 
 dotenv.config();
 
-//connect to mongoDB
-mongoose.connect(process.env.MONGO_URI);
-
-//function to seed data
-
 const seedData = async () => {
   try {
+    await mongoose.connect(process.env.MONGO_URI);
+
     await Product.deleteMany();
     await User.deleteMany();
     await Cart.deleteMany();
 
-    //creat a default admin User
+    // Tạo tài khoản Admin mặc định cho Điện máy HuaQuei
     const createdUser = await User.create({
-      name: "Admin User",
-      email: "admin@example.com",
+      name: "Quản trị viên HuaQuei",
+      email: "admin@huaquei.vn",
       password: "123456",
       role: "admin",
     });
 
-    //asign the default user ID to each Product
     const userID = createdUser._id;
 
-    const sampleProducts = products.map((product) => {
-      return { ...product, user: userID };
-    });
+    const sampleProducts = products.map((product) => ({
+      ...product,
+      user: userID,
+    }));
 
-    //insert the products into the database
     await Product.insertMany(sampleProducts);
 
-    console.log("product data seeded successfully");
-    process.exit();
+    console.log(`Đã khởi tạo ${sampleProducts.length} sản phẩm Điện máy HuaQuei thành công!`);
+    process.exit(0);
   } catch (error) {
-    console.error("Error seeding the data:", error);
+    console.error("Lỗi khi seed dữ liệu:", error);
     process.exit(1);
   }
 };

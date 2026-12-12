@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#3b0764"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" rx="32" fill="url(#bg)"/>
+  <rect x="195" y="100" width="210" height="360" rx="26" fill="#09090b" stroke="#a855f7" stroke-width="5"/>
+  <circle cx="300" cy="200" r="46" fill="#18181b" stroke="#c084fc" stroke-width="6"/>
+  <circle cx="300" cy="200" r="18" fill="#a855f7"/>
+  <circle cx="300" cy="345" r="68" fill="#18181b" stroke="#e879f9" stroke-width="8"/>
+  <circle cx="300" cy="345" r="28" fill="#7e22ce"/>
+  <text x="300" y="530" text-anchor="middle" fill="#e9d5ff" font-family="Arial, sans-serif" font-size="20" font-weight="bold">ĐIỆN MÁY HUAQUEI • ÂM THANH</text>
+</svg>

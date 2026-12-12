@@ -4,48 +4,43 @@ import { useNavigate } from "react-router-dom";
 import { createProduct } from "../../redux/slices/adminProductSlice";
 import axios from "axios";
 
-const colors = [
-  "Trắng",
-  "Đen",
-  "Xanh Dương",
-  "Xám",
-  "Xanh Đậm",
-  "Xanh Nhạt",
-  "Xanh Lá",
-  "Xanh Ô Liu",
-  "Đỏ",
-  "Xám Nhạt",
-  "Xám Đậm",
-  "Xanh Lục",
-  "Hồng Phấn",
-  "Be",
-  "Nâu",
-  "Nâu Nhạt",
-  "Kaki",
+const categories = ["Tivi", "Tủ lạnh", "Máy giặt", "Điều hòa", "Gia dụng", "Âm thanh"];
+const brands = [
+  "HuaQuei",
+  "Samsung",
+  "LG",
+  "Sony",
+  "Panasonic",
+  "Daikin",
+  "Electrolux",
+  "Toshiba",
 ];
-
+const collectionsList = [
+  "Phòng Khách",
+  "Nhà Bếp",
+  "Giặt Sấy",
+  "Làm Mát",
+  "Gia Dụng Thông Minh",
+  "Giải Trí",
+];
+const colors = [
+  "Đen",
+  "Bạc",
+  "Trắng",
+  "Xám Titan",
+  "Xanh Đen",
+  "Vàng Đồng",
+  "Inox",
+];
 const colorMap = {
-  Trắng: "#FFFFFF",
-  Đen: "#000000",
-  "Xanh Dương": "#0000FF",
-  Xám: "#808080",
-  "Xanh Đậm": "#003087",
-  "Xanh Nhạt": "#ADD8E6",
-  "Xanh Lá": "#008000",
-  "Xanh Ô Liu": "#808000",
-  Đỏ: "#FF0000",
-  "Xám Nhạt": "#D3D3D3",
-  "Xám Đậm": "#A9A9A9",
-  "Xanh Lục": "#008000",
-  "Hồng Phấn": "#FFB6C1",
-  Be: "#F5F5DC",
-  Nâu: "#A52A2A",
-  "Nâu Nhạt": "#DEB887",
-  Kaki: "#C3B091",
+  Đen: "#111827",
+  Bạc: "#C0C0C0",
+  Trắng: "#F9FAFB",
+  "Xám Titan": "#4B5563",
+  "Xanh Đen": "#1E3A5F",
+  "Vàng Đồng": "#B48A5A",
+  Inox: "#9CA3AF",
 };
-
-const sizeOrder = ["XS", "S", "M", "L", "XL", "XXL"];
-const sizes = ["XS", "S", "M", "L", "XL", "XXL"];
 
 const CreateProductPage = () => {
   const dispatch = useDispatch();
@@ -56,18 +51,19 @@ const CreateProductPage = () => {
     description: "",
     price: 0,
     discountPrice: 0,
-    countInStock: 0,
+    countInStock: 10,
     sku: "",
-    category: "",
-    brand: "",
-    sizes: [],
-    colors: [],
-    collections: "",
-    material: "",
-    gender: "",
+    modelCode: "",
+    category: "Tivi",
+    brand: "HuaQuei",
+    colors: ["Đen"],
+    collections: "Phòng Khách",
+    warrantyMonths: 24,
+    origin: "Việt Nam",
+    specifications: [{ label: "", value: "" }],
     images: [],
   });
-
+  const [variantsInput, setVariantsInput] = useState("Tiêu chuẩn");
   const [uploading, setUploading] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -76,14 +72,27 @@ const CreateProductPage = () => {
     setProductData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSizeChange = (value, checked) => {
+  const handleSpecChange = (index, field, value) => {
     setProductData((prev) => {
-      let newSizes = checked
-        ? [...prev.sizes, value]
-        : prev.sizes.filter((s) => s !== value);
-      newSizes.sort((a, b) => sizeOrder.indexOf(a) - sizeOrder.indexOf(b));
-      return { ...prev, sizes: newSizes };
+      const nextSpecs = prev.specifications.map((item, idx) =>
+        idx === index ? { ...item, [field]: value } : item
+      );
+      return { ...prev, specifications: nextSpecs };
     });
+  };
+
+  const addSpecRow = () => {
+    setProductData((prev) => ({
+      ...prev,
+      specifications: [...prev.specifications, { label: "", value: "" }],
+    }));
+  };
+
+  const removeSpecRow = (index) => {
+    setProductData((prev) => ({
+      ...prev,
+      specifications: prev.specifications.filter((_, idx) => idx !== index),
+    }));
   };
 
   const handleImageUpload = async (e) => {
@@ -95,10 +104,16 @@ const CreateProductPage = () => {
 
     try {
       setUploading(true);
+      const token = localStorage.getItem("userToken");
       const { data } = await axios.post(
         `${import.meta.env.VITE_BACKEND_URL}/api/upload`,
         formData,
-        { headers: { "Content-Type": "multipart/form-data" } }
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+            Authorization: `Bearer ${token}`,
+          },
+        }
       );
 
       const imageUrl = data.imageUrl || data.url || data.path;
@@ -123,8 +138,8 @@ const CreateProductPage = () => {
     if (
       !productData.name ||
       !productData.description ||
-      !productData.price ||
-      !productData.countInStock ||
+      productData.price === "" ||
+      productData.countInStock === "" ||
       !productData.sku
     ) {
       setMessage("Vui lòng điền đầy đủ các trường bắt buộc!");
@@ -132,22 +147,39 @@ const CreateProductPage = () => {
       return;
     }
 
+    const parsedVariants = variantsInput
+      .split(",")
+      .map((v) => v.trim())
+      .filter(Boolean);
+
+    const cleanSpecs = productData.specifications.filter(
+      (s) => s.label.trim() && s.value.trim()
+    );
+
+    const payload = {
+      ...productData,
+      variants: parsedVariants.length > 0 ? parsedVariants : ["Tiêu chuẩn"],
+      colors: productData.colors.length > 0 ? productData.colors : ["Đen"],
+      warrantyMonths: Number(productData.warrantyMonths) || 24,
+      specifications: cleanSpecs,
+    };
+
     try {
-      await dispatch(createProduct(productData)).unwrap();
+      await dispatch(createProduct(payload)).unwrap();
       navigate("/admin/products", {
-        state: { message: "Thêm mới sản phẩm thành công!", type: "success" },
+        state: { message: "Thêm mới sản phẩm điện máy thành công!", type: "success" },
       });
     } catch (err) {
-      setMessage(`Thêm mới thất bại! ${err.message || "Lỗi không xác định"}`);
+      setMessage(`Thêm mới thất bại! ${err || "Lỗi không xác định"}`);
       setTimeout(() => setMessage(""), 4000);
     }
   };
 
-  const handleCancel = () => navigate("/admin/products");
-
   return (
-    <div className="max-w-5xl mx-auto p-6 bg-white shadow-md rounded-md">
-      <h2 className="text-3xl font-bold mb-6">Thêm mới sản phẩm</h2>
+    <div className="max-w-5xl mx-auto p-6 bg-white shadow-md rounded-xl">
+      <h2 className="text-3xl font-bold mb-6 text-slate-900">
+        Thêm mới sản phẩm điện máy
+      </h2>
 
       {message && (
         <div
@@ -162,37 +194,33 @@ const CreateProductPage = () => {
       )}
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Tất cả phần giống hệt EditProductPage, chỉ thay handleSizeChange */}
-        {/* (Code giống hệt file Edit, chỉ khác tiêu đề và id checkbox) */}
-        {/* Ở đây mình viết đầy đủ để bạn copy luôn */}
-
         <div>
-          <label className="block font-semibold mb-2">Tên sản phẩm</label>
+          <label className="block font-semibold mb-2">Tên sản phẩm *</label>
           <input
             type="text"
             name="name"
             value={productData.name}
             onChange={handleChange}
-            className="w-full border border-gray-300 rounded-md p-2"
+            className="w-full border border-gray-300 rounded-md p-2.5"
             required
           />
         </div>
 
         <div>
-          <label className="block font-semibold mb-2">Mô tả</label>
+          <label className="block font-semibold mb-2">Mô tả *</label>
           <textarea
             name="description"
             value={productData.description}
             onChange={handleChange}
-            rows={5}
-            className="w-full border border-gray-300 rounded-md p-2"
+            rows={4}
+            className="w-full border border-gray-300 rounded-md p-2.5"
             required
           />
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
-            <label className="block font-semibold mb-2">Giá</label>
+            <label className="block font-semibold mb-2">Giá gốc (VND) *</label>
             <input
               type="number"
               value={productData.price}
@@ -202,12 +230,12 @@ const CreateProductPage = () => {
                   price: Number(e.target.value),
                 }))
               }
-              className="w-full border border-gray-300 rounded-md p-2"
+              className="w-full border border-gray-300 rounded-md p-2.5"
               required
             />
           </div>
           <div>
-            <label className="block font-semibold mb-2">Giá giảm</label>
+            <label className="block font-semibold mb-2">Giá khuyến mãi</label>
             <input
               type="number"
               value={productData.discountPrice}
@@ -217,18 +245,14 @@ const CreateProductPage = () => {
                   discountPrice: Number(e.target.value),
                 }))
               }
-              className="w-full border border-gray-300 rounded-md p-2"
+              className="w-full border border-gray-300 rounded-md p-2.5"
             />
           </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block font-semibold mb-2">
-              Số lượng trong kho
-            </label>
+            <label className="block font-semibold mb-2">Tồn kho *</label>
             <input
               type="number"
+              min={0}
               value={productData.countInStock}
               onChange={(e) =>
                 setProductData((prev) => ({
@@ -236,35 +260,52 @@ const CreateProductPage = () => {
                   countInStock: Number(e.target.value),
                 }))
               }
-              className="w-full border border-gray-300 rounded-md p-2"
-              required
-            />
-          </div>
-          <div>
-            <label className="block font-semibold mb-2">Mã SP (SKU)</label>
-            <input
-              type="text"
-              name="sku"
-              value={productData.sku}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-md p-2"
+              className="w-full border border-gray-300 rounded-md p-2.5"
               required
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block font-semibold mb-2">Mã SP (SKU) *</label>
+            <input
+              type="text"
+              name="sku"
+              value={productData.sku}
+              onChange={handleChange}
+              placeholder="VD: HQ-TV-025"
+              className="w-full border border-gray-300 rounded-md p-2.5"
+              required
+            />
+          </div>
+          <div>
+            <label className="block font-semibold mb-2">Mã Model</label>
+            <input
+              type="text"
+              name="modelCode"
+              value={productData.modelCode}
+              onChange={handleChange}
+              placeholder="VD: HQ-55Q80C"
+              className="w-full border border-gray-300 rounded-md p-2.5"
+            />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label className="block font-semibold mb-2">Danh mục</label>
             <select
               name="category"
               value={productData.category}
               onChange={handleChange}
-              className="w-full border border-gray-300 rounded-md p-2"
+              className="w-full border border-gray-300 rounded-md p-2.5"
             >
-              <option value="">Chọn danh mục</option>
-              <option value="Phần Trên">Phần Trên</option>
-              <option value="Phần Dưới">Phần Dưới</option>
+              {categories.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
             </select>
           </div>
           <div>
@@ -273,54 +314,70 @@ const CreateProductPage = () => {
               name="brand"
               value={productData.brand}
               onChange={handleChange}
-              className="w-full border border-gray-300 rounded-md p-2"
+              className="w-full border border-gray-300 rounded-md p-2.5"
             >
-              <option value="">Chọn thương hiệu</option>
-              <option value="Việt Tiến">Việt Tiến</option>
-              <option value="NEM">NEM</option>
-              <option value="K&K Fashion">K&K Fashion</option>
-              <option value="Coolmate">Coolmate</option>
-              <option value="Canifa">Canifa</option>
+              {brands.map((b) => (
+                <option key={b} value={b}>
+                  {b}
+                </option>
+              ))}
             </select>
           </div>
           <div>
-            <label className="block font-semibold mb-2">Giới tính</label>
+            <label className="block font-semibold mb-2">Nhóm không gian</label>
             <select
-              name="gender"
-              value={productData.gender}
+              name="collections"
+              value={productData.collections}
               onChange={handleChange}
-              className="w-full border border-gray-300 rounded-md p-2"
+              className="w-full border border-gray-300 rounded-md p-2.5"
             >
-              <option value="">Chọn giới tính</option>
-              <option value="Nam">Nam</option>
-              <option value="Nữ">Nữ</option>
+              {collectionsList.map((col) => (
+                <option key={col} value={col}>
+                  {col}
+                </option>
+              ))}
             </select>
           </div>
         </div>
 
-        <div>
-          <label className="block font-semibold mb-3">Kích cỡ</label>
-          <div className="flex flex-wrap gap-6">
-            {sizes.map((size) => (
-              <div key={size} className="flex items-center gap-3">
-                <input
-                  type="checkbox"
-                  id={`create-size-${size}`}
-                  value={size}
-                  checked={productData.sizes.includes(size)}
-                  onChange={(e) =>
-                    handleSizeChange(e.target.value, e.target.checked)
-                  }
-                  className="h-5 w-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500"
-                />
-                <label
-                  htmlFor={`create-size-${size}`}
-                  className="text-lg font-medium cursor-pointer"
-                >
-                  {size}
-                </label>
-              </div>
-            ))}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label className="block font-semibold mb-2">
+              Bảo hành chính hãng (tháng)
+            </label>
+            <select
+              name="warrantyMonths"
+              value={productData.warrantyMonths}
+              onChange={handleChange}
+              className="w-full border border-gray-300 rounded-md p-2.5"
+            >
+              <option value={6}>6 tháng</option>
+              <option value={12}>12 tháng</option>
+              <option value={24}>24 tháng</option>
+              <option value={36}>36 tháng</option>
+            </select>
+          </div>
+          <div>
+            <label className="block font-semibold mb-2">Xuất xứ</label>
+            <input
+              type="text"
+              name="origin"
+              value={productData.origin}
+              onChange={handleChange}
+              className="w-full border border-gray-300 rounded-md p-2.5"
+            />
+          </div>
+          <div>
+            <label className="block font-semibold mb-2">
+              Phiên bản (cách nhau dấu phẩy)
+            </label>
+            <input
+              type="text"
+              value={variantsInput}
+              onChange={(e) => setVariantsInput(e.target.value)}
+              placeholder="VD: 43 inch, 55 inch, 65 inch"
+              className="w-full border border-gray-300 rounded-md p-2.5"
+            />
           </div>
         </div>
 
@@ -342,17 +399,17 @@ const CreateProductPage = () => {
                         : prev.colors.filter((c) => c !== value),
                     }));
                   }}
-                  className="h-4 w-4 text-blue-500 focus:ring-blue-400 border-gray-300"
+                  className="h-4 w-4 text-[#0B3D91]"
                   id={`create-color-${color}`}
                 />
                 <label
                   htmlFor={`create-color-${color}`}
-                  className="flex items-center gap-2 cursor-pointer"
+                  className="flex items-center gap-2 cursor-pointer text-sm"
                 >
                   <div
-                    className="w-7 h-7 rounded-full border border-gray-400 shadow-sm"
+                    className="w-6 h-6 rounded-full border border-gray-400"
                     style={{ backgroundColor: colorMap[color] || "#ccc" }}
-                  ></div>
+                  />
                   <span>{color}</span>
                 </label>
               </div>
@@ -360,44 +417,56 @@ const CreateProductPage = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div>
-            <label className="block font-semibold mb-2">Bộ sưu tập</label>
-            <input
-              type="text"
-              name="collections"
-              value={productData.collections}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-md p-2"
-            />
-          </div>
-          <div>
-            <label className="block font-semibold mb-2">Chất liệu</label>
-            <select
-              name="material"
-              value={productData.material}
-              onChange={handleChange}
-              className="w-full border border-gray-300 rounded-md p-2"
+        {/* Specifications */}
+        <div>
+          <div className="flex items-center justify-between mb-2">
+            <label className="font-semibold">Thông số kỹ thuật</label>
+            <button
+              type="button"
+              onClick={addSpecRow}
+              className="text-sm bg-blue-50 text-[#0B3D91] px-3 py-1 rounded font-semibold hover:bg-blue-100"
             >
-              <option value="">Chọn chất liệu</option>
-              <option value="Vải cotton">Vải cotton</option>
-              <option value="Len">Len</option>
-              <option value="Vải denim">Vải denim</option>
-              <option value="Vải lụa">Vải lụa</option>
-              <option value="Vải lanh">Vải lanh</option>
-              <option value="Vải nỉ">Vải nỉ</option>
-            </select>
+              + Thêm thông số
+            </button>
+          </div>
+          <div className="space-y-2">
+            {productData.specifications.map((spec, idx) => (
+              <div key={idx} className="flex gap-2">
+                <input
+                  type="text"
+                  placeholder="Tên thông số (VD: Công suất)"
+                  value={spec.label}
+                  onChange={(e) => handleSpecChange(idx, "label", e.target.value)}
+                  className="w-2/5 border border-gray-300 rounded-md p-2 text-sm"
+                />
+                <input
+                  type="text"
+                  placeholder="Giá trị (VD: 1800W)"
+                  value={spec.value}
+                  onChange={(e) => handleSpecChange(idx, "value", e.target.value)}
+                  className="flex-1 border border-gray-300 rounded-md p-2 text-sm"
+                />
+                <button
+                  type="button"
+                  onClick={() => removeSpecRow(idx)}
+                  className="px-3 py-2 bg-red-50 text-red-600 rounded text-sm hover:bg-red-100"
+                >
+                  Xóa
+                </button>
+              </div>
+            ))}
           </div>
         </div>
 
+        {/* Upload images */}
         <div>
-          <label className="block font-semibold mb-2">Đăng tải ảnh</label>
+          <label className="block font-semibold mb-2">Hình ảnh sản phẩm</label>
           <div className="flex items-center gap-4">
             <label
               htmlFor="file-upload-create"
-              className="cursor-pointer bg-blue-500 text-white px-5 py-2 rounded-md hover:bg-blue-600"
+              className="cursor-pointer bg-[#0B3D91] text-white px-5 py-2 rounded-md hover:bg-blue-900 text-sm font-semibold"
             >
-              Chọn tệp
+              Chọn tệp ảnh
             </label>
             <input
               id="file-upload-create"
@@ -407,7 +476,7 @@ const CreateProductPage = () => {
               className="hidden"
             />
             {uploading && (
-              <span className="text-blue-600">Đang tải ảnh...</span>
+              <span className="text-blue-600 text-sm">Đang tải ảnh lên Cloudinary...</span>
             )}
           </div>
           <div className="flex flex-wrap gap-4 mt-4">
@@ -416,7 +485,7 @@ const CreateProductPage = () => {
                 <img
                   src={image.url}
                   alt="Product"
-                  className="w-24 h-24 object-cover rounded-md shadow"
+                  className="w-24 h-24 object-contain bg-slate-900 rounded-md shadow p-1"
                 />
                 <button
                   type="button"
@@ -444,7 +513,7 @@ const CreateProductPage = () => {
           </button>
           <button
             type="button"
-            onClick={handleCancel}
+            onClick={() => navigate("/admin/products")}
             className="flex-1 bg-gray-500 text-white py-3 rounded-md hover:bg-gray-600 transition text-lg font-semibold"
           >
             Hủy

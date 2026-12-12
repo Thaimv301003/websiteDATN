@@ -2,6 +2,7 @@ const express = require("express");
 const multer = require("multer");
 const cloudinary = require("cloudinary").v2;
 const streamifier = require("streamifier");
+const { protect, admin } = require("../middleware/authMiddleware");
 
 require("dotenv").config();
 
@@ -14,15 +15,24 @@ cloudinary.config({
 });
 
 const storage = multer.memoryStorage();
-const upload = multer({ storage });
+const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype && file.mimetype.startsWith("image/")) {
+      cb(null, true);
+    } else {
+      cb(new Error("Chỉ chấp nhận tệp hình ảnh (image/*)"));
+    }
+  },
+});
 
-router.post("/", upload.single("image"), async (req, res) => {
+router.post("/", protect, admin, upload.single("image"), async (req, res) => {
   try {
     if (!req.file) {
       return res.status(400).json({ message: "Không có tệp nào được tải lên" });
     }
 
-    // Kiểm tra cấu hình Cloudinary
     if (
       !cloudinary.config().cloud_name ||
       !cloudinary.config().api_key ||

@@ -19,21 +19,8 @@ const CollectionPage = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const currentPage = parseInt(searchParams.get("page")) || 1;
 
-  const isFirstLoad = useRef(true);
-
   useEffect(() => {
     const queryParams = Object.fromEntries([...searchParams]);
-
-    if (isFirstLoad.current) {
-      isFirstLoad.current = false;
-      if (Object.keys(queryParams).length > 0) {
-        const cleanParams =
-          collection && collection !== "all" ? { collection } : {};
-        setSearchParams(cleanParams, { replace: true });
-        return;
-      }
-    }
-
     const page = parseInt(queryParams.page) || 1;
 
     dispatch(
@@ -44,7 +31,7 @@ const CollectionPage = () => {
         limit: 12,
       })
     );
-  }, [dispatch, collection, searchParams, setSearchParams]);
+  }, [dispatch, collection, searchParams]);
 
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
 
@@ -67,36 +54,43 @@ const CollectionPage = () => {
     window.scrollTo(0, 0);
   };
 
+  const activeCategory = searchParams.get("category");
+  const activeSearch = searchParams.get("search");
+  const pageTitle = activeSearch
+    ? `KẾT QUẢ TÌM KIẾM: "${activeSearch}"`
+    : activeCategory
+    ? `DANH MỤC: ${activeCategory.toUpperCase()}`
+    : collection && collection !== "all"
+    ? collection.toUpperCase()
+    : "TẤT CẢ SẢN PHẨM ĐIỆN MÁY";
+
   return (
-    <div className="flex flex-col lg:flex-row">
-      {/* Mobile filter button */}
+    <div className="flex flex-col lg:flex-row max-w-[1800px] mx-auto">
       <button
         onClick={toggleSidebar}
         className="lg:hidden border p-2 flex justify-center items-center mb-4"
       >
-        <FaFilter className="mr-2" /> Bộ lọc
+        <FaFilter className="mr-2" /> Bộ lọc điện máy
       </button>
 
-      {/* Filter Sidebar */}
       <div
         ref={sidebarRef}
         className={`${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
-        } fixed inset-y-0 z-50 left-0 w-64 bg-white overflow-y-auto transition-transform duration-300 lg:static lg:translate-x-0`}
+        } fixed inset-y-0 z-50 left-0 w-64 bg-white overflow-y-auto transition-transform duration-300 lg:static lg:translate-x-0 border-r`}
       >
         <FilterSidebar />
       </div>
 
-      {/* Main Content */}
-      <div className="flex-grow p-4">
-        {/* TIÊU ĐỀ CỐ ĐỊNH */}
-        <h2 className="text-2xl uppercase font-medium mb-4">BỘ SƯU TẬP</h2>
+      <div className="flex-grow p-6">
+        <h2 className="text-2xl uppercase font-bold mb-4 text-slate-900">
+          {pageTitle}
+        </h2>
 
         <SortOption />
 
         <ProductGrid products={products} loading={loading} error={error} />
 
-        {/* Pagination */}
         {pagination.totalPages > 1 && (
           <div className="flex justify-center items-center mt-8 space-x-2">
             <button
@@ -126,7 +120,7 @@ const CollectionPage = () => {
                       onClick={() => goToPage(pageNum)}
                       className={`px-3 py-1 rounded ${
                         pagination.currentPage === pageNum
-                          ? "bg-black text-white"
+                          ? "bg-[#0B3D91] text-white"
                           : "bg-white border hover:bg-gray-100"
                       }`}
                     >
@@ -163,11 +157,13 @@ const CollectionPage = () => {
           </div>
         )}
 
-        <p className="text-center text-sm text-gray-600 mt-4">
-          Hiển thị {(currentPage - 1) * 12 + 1} -{" "}
-          {Math.min(currentPage * 12, pagination.totalProducts)} trong tổng số{" "}
-          {pagination.totalProducts} sản phẩm
-        </p>
+        {pagination.totalProducts > 0 && (
+          <p className="text-center text-sm text-gray-600 mt-4">
+            Hiển thị {(currentPage - 1) * 12 + 1} -{" "}
+            {Math.min(currentPage * 12, pagination.totalProducts)} trong tổng số{" "}
+            {pagination.totalProducts} sản phẩm
+          </p>
+        )}
       </div>
     </div>
   );

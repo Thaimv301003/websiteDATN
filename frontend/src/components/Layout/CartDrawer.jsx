@@ -16,12 +16,10 @@ const CartDrawer = ({ drawerOpen, toggleCartDrawer }) => {
 
   useEffect(() => {
     if (drawerOpen) {
-      // Lưu guestId nếu chưa có
       if (!guestId && !userId) {
         localStorage.setItem("guestId", currentGuestId);
       }
 
-      // Gọi fetchCart
       const promise = dispatch(
         fetchCart({
           userId: userId || undefined,
@@ -29,7 +27,6 @@ const CartDrawer = ({ drawerOpen, toggleCartDrawer }) => {
         })
       );
 
-      // Sau khi tải xong → tự động xóa sản phẩm hết hàng
       promise
         .unwrap()
         .then((data) => {
@@ -42,25 +39,16 @@ const CartDrawer = ({ drawerOpen, toggleCartDrawer }) => {
               dispatch(
                 removeFromCart({
                   productId: item.productId,
-                  size: item.size,
+                  variant: item.variant || "Tiêu chuẩn",
                   color: item.color,
                   userId,
                   guestId: userId ? undefined : currentGuestId,
                 })
               );
             });
-
-            // Thông báo người dùng
-            setTimeout(() => {
-              alert(
-                `${outOfStockItems.length} sản phẩm đã hết hàng và bị xóa khỏi giỏ.`
-              );
-            }, 500);
           }
         })
-        .catch(() => {
-          // Lỗi đã được xử lý ở Redux
-        });
+        .catch(() => {});
     }
   }, [drawerOpen, userId, guestId, currentGuestId, dispatch]);
 
@@ -100,17 +88,17 @@ const CartDrawer = ({ drawerOpen, toggleCartDrawer }) => {
         )}
       </div>
 
-      <div className="p-4 bg-white sticky bottom-0">
+      <div className="p-4 bg-white sticky bottom-0 border-t">
         {cart && cart?.products?.length > 0 && (
           <>
             <button
               onClick={handleCheckout}
-              className="w-full bg-black text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition"
+              className="w-full bg-[#0B3D91] text-white py-3 rounded-lg font-semibold hover:bg-blue-900 transition"
             >
-              Thanh toán
+              Tiến hành thanh toán
             </button>
-            <p className="text-sm tracking-tighter text-gray-500 mt-2 text-center">
-              Giao hàng, thuế và mã giảm giá được tính ở thanh toán
+            <p className="text-xs tracking-tight text-gray-500 mt-2 text-center">
+              Miễn phí vận chuyển & hỗ trợ lắp đặt tận nơi khi đặt hàng
             </p>
           </>
         )}

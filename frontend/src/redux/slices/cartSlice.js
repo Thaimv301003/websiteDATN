@@ -19,7 +19,6 @@ const loadCartFromStorage = () => {
   }
 };
 
-// Lấy giỏ hàng
 export const fetchCart = createAsyncThunk(
   "cart/fetchCart",
   async ({ userId, guestId }, { rejectWithValue }) => {
@@ -42,27 +41,22 @@ export const fetchCart = createAsyncThunk(
   }
 );
 
-// Thêm sản phẩm vào giỏ hàng
 export const addToCart = createAsyncThunk(
   "cart/addToCart",
   async (
     {
       productId,
       quantity,
-      size,
+      variant,
       color,
       guestId,
       userId,
-      name,
-      price,
-      discountPrice,
-      image,
     },
     { rejectWithValue }
   ) => {
     try {
-      if (!productId || !quantity || !size || !color) {
-        throw new Error("Thiếu các trường bắt buộc: productId, quantity, size, color");
+      if (!productId || !quantity || !variant || !color) {
+        throw new Error("Thiếu các trường bắt buộc: productId, quantity, variant, color");
       }
       if (typeof quantity !== "number" || quantity <= 0) {
         throw new Error("Số lượng phải là số dương");
@@ -72,14 +66,10 @@ export const addToCart = createAsyncThunk(
         {
           productId,
           quantity,
-          size,
+          variant,
           color,
           guestId,
           userId,
-          name,
-          price,
-          discountPrice,
-          image,
         },
         { headers: { "Content-Type": "application/json" } }
       );
@@ -92,16 +82,15 @@ export const addToCart = createAsyncThunk(
   }
 );
 
-// Cập nhật số lượng sản phẩm trong giỏ hàng
 export const updateCartItemQuantity = createAsyncThunk(
   "cart/updateCartItemQuantity",
   async (
-    { productId, quantity, guestId, userId, size, color },
+    { productId, quantity, guestId, userId, variant, color },
     { rejectWithValue }
   ) => {
     try {
-      if (!productId || !quantity || !size || !color) {
-        throw new Error("Thiếu các trường bắt buộc: productId, quantity, size, color");
+      if (!productId || quantity === undefined || quantity === null || !variant || !color) {
+        throw new Error("Thiếu các trường bắt buộc: productId, quantity, variant, color");
       }
       if (typeof quantity !== "number" || quantity < 0) {
         throw new Error("Số lượng phải là số không âm");
@@ -113,7 +102,7 @@ export const updateCartItemQuantity = createAsyncThunk(
           quantity,
           guestId,
           userId,
-          size,
+          variant,
           color,
         },
         { headers: { "Content-Type": "application/json" } }
@@ -127,18 +116,17 @@ export const updateCartItemQuantity = createAsyncThunk(
   }
 );
 
-// Xóa sản phẩm khỏi giỏ hàng
 export const removeFromCart = createAsyncThunk(
   "cart/removeFromCart",
-  async ({ productId, guestId, userId, size, color }, { rejectWithValue }) => {
+  async ({ productId, guestId, userId, variant, color }, { rejectWithValue }) => {
     try {
-      if (!productId || !size || !color) {
-        throw new Error("Thiếu các trường bắt buộc: productId, size, color");
+      if (!productId || !variant || !color) {
+        throw new Error("Thiếu các trường bắt buộc: productId, variant, color");
       }
       const response = await axios.delete(
         `${import.meta.env.VITE_BACKEND_URL}/api/cart`,
         {
-          data: { productId, guestId, userId, size, color },
+          data: { productId, guestId, userId, variant, color },
           headers: { "Content-Type": "application/json" },
         }
       );
@@ -151,7 +139,6 @@ export const removeFromCart = createAsyncThunk(
   }
 );
 
-// Hợp nhất giỏ hàng khách với giỏ hàng người dùng
 export const mergeCart = createAsyncThunk(
   "cart/mergeCart",
   async ({ guestId }, { rejectWithValue }) => {
@@ -197,7 +184,6 @@ const cartSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      // fetchCart
       .addCase(fetchCart.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -211,7 +197,6 @@ const cartSlice = createSlice({
         state.loading = false;
         state.error = action.payload || "Không thể lấy giỏ hàng";
       })
-      // addToCart
       .addCase(addToCart.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -225,7 +210,6 @@ const cartSlice = createSlice({
         state.loading = false;
         state.error = action.payload || "Không thể thêm vào giỏ hàng";
       })
-      // updateCartItemQuantity
       .addCase(updateCartItemQuantity.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -239,7 +223,6 @@ const cartSlice = createSlice({
         state.loading = false;
         state.error = action.payload || "Không thể cập nhật số lượng";
       })
-      // removeFromCart
       .addCase(removeFromCart.pending, (state) => {
         state.loading = true;
         state.error = null;
@@ -253,7 +236,6 @@ const cartSlice = createSlice({
         state.loading = false;
         state.error = action.payload || "Không thể xóa sản phẩm";
       })
-      // mergeCart
       .addCase(mergeCart.pending, (state) => {
         state.loading = true;
         state.error = null;

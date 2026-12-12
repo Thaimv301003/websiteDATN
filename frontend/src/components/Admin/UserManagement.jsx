@@ -82,7 +82,6 @@ const UserManagement = () => {
     e.preventDefault();
 
     const nameRegex = /^[\p{L}\s]+$/u;
-    const passwordRegex = /^[a-zA-Z0-9]+$/;
 
     if (!formData.name.trim()) return showNotification("Họ và tên không được để trống!", "error");
     if (formData.name.trim().length < 2) return showNotification("Tên phải ≥ 2 ký tự!", "error");
@@ -93,7 +92,7 @@ const UserManagement = () => {
 
     if (!formData.password) return showNotification("Mật khẩu không được để trống!", "error");
     if (formData.password.length < 6) return showNotification("Mật khẩu phải ≥ 6 ký tự!", "error");
-    if (!passwordRegex.test(formData.password)) return showNotification("Mật khẩu chỉ được chứa chữ cái và số!", "error");
+    if (/\s/.test(formData.password)) return showNotification("Mật khẩu không được chứa khoảng trắng!", "error");
 
     const payload = {
       name: formData.name.trim(),

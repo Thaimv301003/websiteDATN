@@ -1,102 +1,59 @@
-# BIỂU ĐỒ USE CASE TỔNG QUÁT
+# BIỂU ĐỒ USE CASE TỔNG QUÁT — WEBSITE ĐIỆN MÁY HUAQUEI
 
-Biểu đồ use case tổng quát của website bán hàng thời trang Rabbit Store:
+## Mô tả Actor
+- **Khách vãng lai (Guest):** Người dùng chưa đăng nhập, có thể duyệt, lọc, tìm kiếm thiết bị điện máy và thao tác giỏ hàng tạm (`guestId`).
+- **Khách hàng (Customer):** Người dùng đã đăng nhập, kế thừa toàn bộ quyền của Khách vãng lai và có thêm quyền hợp nhất giỏ hàng, thanh toán, quản lý đơn hàng cá nhân, đánh giá sản phẩm đã mua và chat trực tuyến với Admin.
+- **Quản trị viên (Admin):** Người vận hành cửa hàng Điện máy HuaQuei, quản lý tài khoản, sản phẩm điện máy, đơn hàng, thống kê doanh thu và tư vấn khách hàng trực tuyến.
+
+## Sơ đồ Use Case Tổng Quát (Mermaid)
 
 ```mermaid
 flowchart LR
-    guest["Khách vãng lai"]
-    customer["Khách hàng"]
-    admin["Quản trị viên"]
-    payment["Cổng thanh toán"]
+    Guest["Khách vãng lai"]
+    Customer["Khách hàng"]
+    Admin["Quản trị viên (Admin)"]
 
-    subgraph system["Hệ thống Rabbit Store"]
-        UC1["Xem trang chủ"]
-        UC2["Xem danh sách sản phẩm"]
-        UC3["Tìm kiếm, lọc, sắp xếp sản phẩm"]
-        UC4["Xem chi tiết sản phẩm"]
-        UC5["Đăng ký tài khoản"]
-        UC6["Đăng nhập"]
-        UC7["Quản lý giỏ hàng"]
-        UC8["Hợp nhất giỏ hàng"]
-        UC9["Quản lý thông tin cá nhân"]
-        UC10["Checkout"]
-        UC11["Thanh toán đơn hàng"]
-        UC12["Tạo đơn hàng"]
-        UC13["Xem lịch sử đơn hàng"]
-        UC14["Xem chi tiết đơn hàng"]
-        UC15["Hủy đơn hàng"]
-        UC16["Đăng ký nhận tin"]
-        UC17["Quản lý người dùng"]
-        UC18["Quản lý sản phẩm"]
-        UC19["Upload hình ảnh sản phẩm"]
-        UC20["Quản lý đơn hàng"]
-        UC21["Cập nhật trạng thái đơn hàng"]
-        UC22["Hủy hoặc xóa đơn hàng"]
-        UC23["Xử lý kết quả thanh toán"]
+    Customer --> Guest
+
+    subgraph "Hệ thống Website Điện máy HuaQuei"
+        UC1["Xem / Tìm kiếm / Lọc sản phẩm điện máy"]
+        UC2["Xem chi tiết & Thông số kỹ thuật"]
+        UC3["Quản lý giỏ hàng"]
+        UC4["Đăng ký / Đăng nhập / Quản lý hồ sơ"]
+        UC5["Đăng ký nhận bản tin khuyến mãi"]
+        UC6["Đặt hàng & Tùy chọn lắp đặt tận nơi"]
+        UC7["Thanh toán (COD, VietQR/SePay, ZaloPay, PayPal)"]
+        UC8["Theo dõi & Hủy đơn hàng (Processing)"]
+        UC9["Đánh giá sản phẩm (khi đơn Delivered)"]
+        UC10["Chat tư vấn trực tuyến với cửa hàng"]
+        UC11["Quản trị người dùng, sản phẩm, đơn hàng & chat"]
     end
 
-    guest --> UC1
-    guest --> UC2
-    guest --> UC3
-    guest --> UC4
-    guest --> UC5
-    guest --> UC6
-    guest --> UC7
-    guest --> UC16
+    Guest --- UC1
+    Guest --- UC2
+    Guest --- UC3
+    Guest --- UC4
+    Guest --- UC5
 
-    customer --> UC1
-    customer --> UC2
-    customer --> UC3
-    customer --> UC4
-    customer --> UC7
-    customer --> UC8
-    customer --> UC9
-    customer --> UC10
-    customer --> UC11
-    customer --> UC12
-    customer --> UC13
-    customer --> UC14
-    customer --> UC15
-    customer --> UC16
+    Customer --- UC6
+    Customer --- UC7
+    Customer --- UC8
+    Customer --- UC9
+    Customer --- UC10
 
-    admin --> UC1
-    admin --> UC2
-    admin --> UC3
-    admin --> UC4
-    admin --> UC9
-    admin --> UC17
-    admin --> UC18
-    admin --> UC19
-    admin --> UC20
-    admin --> UC21
-    admin --> UC22
-
-    payment --> UC11
-    payment --> UC23
-
-    UC10 -. "bao gồm" .-> UC11
-    UC11 -. "sau khi thành công" .-> UC12
-    UC18 -. "bao gồm" .-> UC19
-    UC20 -. "bao gồm" .-> UC21
-    UC20 -. "bao gồm" .-> UC22
+    Admin --- UC11
+    Admin --- UC10
 ```
 
-## Mô tả actor
+## Danh sách Use Case chính
 
-| Actor | Mô tả |
-| --- | --- |
-| Khách vãng lai | Người truy cập website nhưng chưa đăng nhập. Có thể xem sản phẩm, tìm kiếm, lọc sản phẩm, thao tác giỏ hàng tạm thời, đăng ký và đăng nhập. |
-| Khách hàng | Người dùng đã đăng nhập. Có thể quản lý giỏ hàng, checkout, thanh toán, xem lịch sử đơn hàng, xem chi tiết đơn hàng và hủy đơn hàng khi còn được phép. |
-| Quản trị viên | Người dùng có quyền admin. Có thể quản lý người dùng, sản phẩm, hình ảnh sản phẩm và đơn hàng. |
-| Cổng thanh toán | Hệ thống bên ngoài như PayPal hoặc ZaloPay, tham gia xử lý và trả kết quả thanh toán. |
-
-## Danh sách use case chính
-
-| Nhóm chức năng | Use case |
-| --- | --- |
-| Sản phẩm | Xem trang chủ, xem danh sách sản phẩm, tìm kiếm/lọc/sắp xếp, xem chi tiết sản phẩm |
-| Tài khoản | Đăng ký, đăng nhập, quản lý thông tin cá nhân |
-| Giỏ hàng | Thêm sản phẩm, cập nhật số lượng, xóa sản phẩm, xem giỏ hàng, hợp nhất giỏ hàng |
-| Checkout và thanh toán | Checkout, thanh toán đơn hàng, tạo đơn hàng, xử lý kết quả thanh toán |
-| Đơn hàng khách hàng | Xem lịch sử đơn hàng, xem chi tiết đơn hàng, hủy đơn hàng |
-| Quản trị | Quản lý người dùng, quản lý sản phẩm, upload hình ảnh sản phẩm, quản lý đơn hàng, cập nhật trạng thái đơn hàng, hủy hoặc xóa đơn hàng |
+| Mã UC | Tên Use Case | Actor chính | Mô tả nghiệp vụ |
+|---|---|---|---|
+| UC-01 | Tìm kiếm & lọc điện máy | Khách vãng lai, Khách hàng | Tìm theo tên, hãng, SKU, modelCode; lọc theo danh mục (Tivi, Tủ lạnh, Máy giặt, Điều hòa, Gia dụng, Âm thanh), thương hiệu, bảo hành tối thiểu, màu sắc và mức giá |
+| UC-02 | Xem chi tiết & thông số | Khách vãng lai, Khách hàng | Xem ảnh, giá bán/giá giảm, phiên bản (`variants`), màu sắc, thời hạn bảo hành, xuất xứ và bảng thông số kỹ thuật |
+| UC-03 | Quản lý giỏ hàng & Merge | Khách vãng lai, Khách hàng | Thêm/sửa số lượng/xóa sản phẩm theo `variant` + `color`; tự kiểm tra tồn kho và hợp nhất giỏ khách khi đăng nhập |
+| UC-04 | Đăng ký, đăng nhập & hồ sơ | Khách vãng lai, Khách hàng | Xác thực bằng JWT, đổi mật khẩu (xác minh mật khẩu cũ) và cập nhật tên |
+| UC-05 | Đặt hàng & Thanh toán | Khách hàng | Nhập địa chỉ, chọn dịch vụ lắp đặt tận nơi (`needInstallation`), tạo phiên Checkout phía server và thanh toán qua COD / VietQR-SePay / ZaloPay / PayPal |
+| UC-06 | Theo dõi & Hủy đơn hàng | Khách hàng | Xem danh sách đơn, chi tiết từng đơn và hủy đơn kèm lý do khi ở trạng thái `Processing` (tự động hoàn tồn kho) |
+| UC-07 | Đánh giá sản phẩm | Khách hàng | Gửi số sao (1-5) và nhận xét cho sản phẩm thuộc đơn hàng đã giao (`Delivered`) |
+| UC-08 | Chat tư vấn trực tuyến | Khách hàng, Admin | Nhắn tin real-time qua Socket.io trong phòng chat riêng, lưu lịch sử và trạng thái chưa đọc |

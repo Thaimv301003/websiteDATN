@@ -21,14 +21,18 @@ const checkoutItemSchema = new mongoose.Schema(
     },
     discountPrice: {
       type: Number,
-      default: 0, // Thêm trường discountPrice
+      default: 0,
     },
     quantity: {
       type: Number,
       required: true,
     },
-    size: String,
+    variant: String,
     color: String,
+    warrantyMonths: {
+      type: Number,
+      default: 24,
+    },
   },
   { _id: false }
 );
@@ -45,6 +49,10 @@ const checkoutSchema = new mongoose.Schema(
       address: { type: String, required: true },
       city: { type: String, required: true },
       phone: { type: String, required: true },
+    },
+    needInstallation: {
+      type: Boolean,
+      default: false,
     },
     paymentMethod: {
       type: String,
