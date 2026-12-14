@@ -1,4 +1,5 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
 const { protect } = require("../middleware/authMiddleware");
@@ -92,7 +93,12 @@ router.get("/:id", protect, async (req, res) => {
 // @access  Private
 router.post("/:id/cancel", protect, async (req, res) => {
   try {
+    const { id } = req.params;
     const { reason } = req.body;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: "ID đơn hàng không hợp lệ" });
+    }
 
     if (!reason || reason.trim() === "") {
       return res
@@ -100,36 +106,40 @@ router.post("/:id/cancel", protect, async (req, res) => {
         .json({ message: "Vui lòng cung cấp lý do hủy đơn" });
     }
 
-    const order = await Order.findById(req.params.id);
+    // Cập nhật nguyên tử để tránh cộng đúp tồn kho khi gửi đồng thời nhiều request
+    const cancelledOrder = await Order.findOneAndUpdate(
+      { _id: id, user: req.user._id, status: "Processing" },
+      {
+        $set: {
+          status: "Cancelled",
+          cancelReason: reason.trim(),
+          cancelledAt: new Date(),
+        },
+      },
+      { new: true }
+    );
 
-    if (!order) {
-      return res.status(404).json({ message: "Không tìm thấy đơn hàng" });
-    }
-
-    if (order.user.toString() !== req.user._id.toString()) {
-      return res.status(403).json({ message: "Không có quyền hủy đơn này" });
-    }
-
-    if (order.status !== "Processing") {
+    if (!cancelledOrder) {
+      const existingOrder = await Order.findById(id);
+      if (!existingOrder) {
+        return res.status(404).json({ message: "Không tìm thấy đơn hàng" });
+      }
+      if (existingOrder.user.toString() !== req.user._id.toString()) {
+        return res.status(403).json({ message: "Không có quyền hủy đơn này" });
+      }
       return res
         .status(400)
         .json({ message: "Chỉ có thể hủy đơn hàng đang xử lý" });
     }
 
     // Hoàn trả tồn kho
-    for (const item of order.orderItems) {
+    for (const item of cancelledOrder.orderItems) {
       await Product.findByIdAndUpdate(item.productId, {
         $inc: { countInStock: item.quantity },
       });
     }
 
-    order.status = "Cancelled";
-    order.cancelReason = reason.trim();
-    order.cancelledAt = new Date();
-
-    await order.save();
-
-    res.json({ message: "Hủy đơn hàng thành công", order });
+    res.json({ message: "Hủy đơn hàng thành công", order: cancelledOrder });
   } catch (error) {
     console.error("Lỗi khi hủy đơn:", error);
     res.status(500).json({ message: "Lỗi server" });
