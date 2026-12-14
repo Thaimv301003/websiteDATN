@@ -14,6 +14,7 @@ const VietQRModal = ({ checkoutId, onClose }) => {
   const [error, setError] = useState("");
   const [timeLeft, setTimeLeft] = useState(COUNTDOWN_SECONDS);
   const [paid, setPaid] = useState(false);
+  const [needRefund, setNeedRefund] = useState(false);
   const intervalRef = useRef(null);
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -34,7 +35,18 @@ const VietQRModal = ({ checkoutId, onClose }) => {
             },
           }
         );
-        if (!cancelled) setQrData(res.data);
+        if (!cancelled) {
+          setQrData(res.data);
+          if (res.data.reserveExpiresAt) {
+            const remaining = Math.max(
+              0,
+              Math.floor(
+                (new Date(res.data.reserveExpiresAt).getTime() - Date.now()) / 1000
+              )
+            );
+            setTimeLeft(remaining);
+          }
+        }
       } catch (err) {
         if (!cancelled) {
           setError(
@@ -53,14 +65,14 @@ const VietQRModal = ({ checkoutId, onClose }) => {
 
   // 2. Đếm ngược thời gian
   useEffect(() => {
-    if (paid || isExpired) return;
+    if (paid || needRefund || isExpired) return;
     const t = setTimeout(() => setTimeLeft((s) => s - 1), 1000);
     return () => clearTimeout(t);
-  }, [timeLeft, paid, isExpired]);
+  }, [timeLeft, paid, needRefund, isExpired]);
 
   // 3. Poll trạng thái thanh toán mỗi 3 giây (tách khỏi timeLeft để không bị reset interval)
   useEffect(() => {
-    if (!checkoutId || paid || isExpired) return;
+    if (!checkoutId || paid || needRefund || isExpired) return;
 
     const checkPaymentStatus = async () => {
       try {
@@ -72,7 +84,12 @@ const VietQRModal = ({ checkoutId, onClose }) => {
             },
           }
         );
-        if (res.data.isPaid) {
+        if (res.data.paymentStatus === "need_refund") {
+          setNeedRefund(true);
+          clearInterval(intervalRef.current);
+          dispatch(clearCart());
+          localStorage.removeItem("cart");
+        } else if (res.data.isPaid) {
           setPaid(true);
           clearInterval(intervalRef.current);
           dispatch(clearCart());
@@ -90,7 +107,26 @@ const VietQRModal = ({ checkoutId, onClose }) => {
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, [checkoutId, paid, isExpired, dispatch, navigate]);
+  }, [checkoutId, paid, needRefund, isExpired, dispatch, navigate]);
+
+  const handleClose = async () => {
+    if (!paid && !needRefund && checkoutId) {
+      try {
+        await axios.post(
+          `${import.meta.env.VITE_BACKEND_URL}/api/checkout/${checkoutId}/release`,
+          {},
+          {
+            headers: {
+              Authorization: `Bearer ${localStorage.getItem("userToken")}`,
+            },
+          }
+        );
+      } catch (err) {
+        console.error("Release stock error:", err);
+      }
+    }
+    onClose();
+  };
 
   const mm = String(Math.floor(timeLeft / 60)).padStart(2, "0");
   const ss = String(timeLeft % 60).padStart(2, "0");
@@ -99,7 +135,7 @@ const VietQRModal = ({ checkoutId, onClose }) => {
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl max-w-md w-full p-6 max-h-[90vh] overflow-y-auto relative shadow-2xl">
         <button
-          onClick={onClose}
+          onClick={handleClose}
           className="absolute top-3 right-4 text-2xl text-gray-400 hover:text-gray-700"
           aria-label="Đóng"
         >
@@ -125,7 +161,27 @@ const VietQRModal = ({ checkoutId, onClose }) => {
 
         {qrData && !loading && (
           <>
-            {paid ? (
+            {needRefund ? (
+              <div className="py-8 text-center">
+                <div className="text-5xl mb-3">⚠️</div>
+                <p className="text-amber-700 text-lg font-semibold">
+                  Đã nhận chuyển khoản nhưng hết thời gian giữ hàng
+                </p>
+                <p className="text-sm text-gray-600 mt-2">
+                  Sản phẩm đã hết hàng sau khi phiên giữ chỗ kết thúc. Giao dịch
+                  đã được ghi nhận trạng thái cần hoàn tiền, nhân viên Điện máy
+                  HuaQuei sẽ liên hệ hỗ trợ hoàn tiền cho bạn trong thời gian
+                  sớm nhất.
+                </p>
+                <button
+                  type="button"
+                  onClick={handleClose}
+                  className="mt-5 px-5 py-2.5 bg-[#0B3D91] text-white rounded-lg text-sm font-medium hover:bg-blue-900 transition"
+                >
+                  Đóng
+                </button>
+              </div>
+            ) : paid ? (
               <div className="py-10 text-center">
                 <div className="text-5xl mb-3">✅</div>
                 <p className="text-emerald-700 text-lg font-semibold">

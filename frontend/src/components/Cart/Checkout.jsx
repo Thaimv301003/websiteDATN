@@ -15,6 +15,7 @@ const Checkout = () => {
   const [showPaymentOptions, setShowPaymentOptions] = useState(false);
   const [showVietQR, setShowVietQR] = useState(false);
   const [vietqrCheckoutId, setVietqrCheckoutId] = useState(null);
+  const [submitting, setSubmitting] = useState(false);
   const [needInstallation, setNeedInstallation] = useState(true);
   const [shippingAddress, setShippingAddress] = useState({
     firstName: "",
@@ -106,7 +107,11 @@ const Checkout = () => {
       }
       throw new Error("Không nhận được checkoutId từ phản hồi API");
     } catch (err) {
-      alert(`Có lỗi xảy ra khi tạo đơn thanh toán: ${err || "Vui lòng thử lại."}`);
+      alert(
+        `Có lỗi xảy ra khi tạo đơn thanh toán: ${
+          err?.message || err || "Vui lòng thử lại."
+        }`
+      );
       return null;
     }
   };
@@ -133,6 +138,8 @@ const Checkout = () => {
   };
 
   const handleCODPayment = async () => {
+    if (submitting) return;
+    setSubmitting(true);
     try {
       const checkoutId = await createCheckoutSession("COD");
       if (!checkoutId) return;
@@ -143,10 +150,14 @@ const Checkout = () => {
       );
     } catch (error) {
       alert("Thanh toán COD thất bại: " + error.message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
   const handleVietQRPayment = async () => {
+    if (submitting) return;
+    setSubmitting(true);
     try {
       const newCheckoutId = await createCheckoutSession("VietQR");
       if (!newCheckoutId) return;
@@ -154,10 +165,14 @@ const Checkout = () => {
       setShowVietQR(true);
     } catch (err) {
       alert("Lỗi VietQR: " + err.message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
   const handleZaloPayPayment = async () => {
+    if (submitting) return;
+    setSubmitting(true);
     try {
       const checkoutId = await createCheckoutSession("ZaloPay");
       if (!checkoutId) return;
@@ -182,6 +197,8 @@ const Checkout = () => {
       }
     } catch (err) {
       alert("Lỗi ZaloPay: " + err.message);
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -375,15 +392,17 @@ const Checkout = () => {
               <button
                 type="button"
                 onClick={handleCODPayment}
-                className="w-full bg-green-600 text-white py-3.5 rounded-xl font-semibold hover:bg-green-700 transition"
+                disabled={submitting}
+                className="w-full bg-green-600 text-white py-3.5 rounded-xl font-semibold hover:bg-green-700 disabled:opacity-60 disabled:cursor-not-allowed transition"
               >
-                Thanh toán trực tiếp khi nhận hàng (COD)
+                {submitting ? "Đang xử lý..." : "Thanh toán trực tiếp khi nhận hàng (COD)"}
               </button>
 
               <button
                 type="button"
                 onClick={handleZaloPayPayment}
-                className="w-full bg-gradient-to-r from-[#0165E1] to-[#014bb3] text-white py-3.5 rounded-xl font-semibold hover:opacity-90 transition shadow"
+                disabled={submitting}
+                className="w-full bg-gradient-to-r from-[#0165E1] to-[#014bb3] text-white py-3.5 rounded-xl font-semibold hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition shadow"
               >
                 Thanh toán bằng ví ZaloPay
               </button>
@@ -391,7 +410,8 @@ const Checkout = () => {
               <button
                 type="button"
                 onClick={handleVietQRPayment}
-                className="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 text-white py-3.5 rounded-xl font-semibold hover:opacity-90 transition shadow"
+                disabled={submitting}
+                className="w-full bg-gradient-to-r from-emerald-600 to-emerald-700 text-white py-3.5 rounded-xl font-semibold hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition shadow"
               >
                 Thanh toán QR ngân hàng (VietQR / SePay)
               </button>

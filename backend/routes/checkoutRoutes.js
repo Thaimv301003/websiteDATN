@@ -1,37 +1,33 @@
 const express = require("express");
+const mongoose = require("mongoose");
 const Checkout = require("../models/Checkout");
 const Cart = require("../models/Cart");
 const Order = require("../models/Order");
 const Product = require("../models/Product");
 const { protect } = require("../middleware/authMiddleware");
 const CryptoJS = require("crypto-js");
+const {
+  deductStockAtomic,
+  restoreStockAtomic,
+  releaseExpiredReservations,
+  reserveCheckoutStock,
+  releaseCheckoutStock,
+} = require("../utils/stockReservation");
 
 const router = express.Router();
 
-// Helper trừ tồn kho an toàn (kiểm tra tất cả trước khi trừ)
-const deductStockSafely = async (items) => {
-  const loadedProducts = [];
-  for (const item of items) {
-    const product = await Product.findById(item.productId);
-    if (!product) {
-      throw Object.assign(new Error(`Không tìm thấy sản phẩm: ${item.productId}`), {
-        statusCode: 404,
-      });
-    }
-    if (product.countInStock < item.quantity) {
-      throw Object.assign(
-        new Error(`Sản phẩm "${product.name}" không đủ tồn kho (còn ${product.countInStock})`),
-        { statusCode: 400 }
-      );
-    }
-    loadedProducts.push({ product, quantity: item.quantity });
-  }
-
-  for (const { product, quantity } of loadedProducts) {
-    product.countInStock -= quantity;
-    await product.save();
-  }
-};
+const mapCheckoutItemsToOrderItems = (checkoutItems = []) =>
+  checkoutItems.map((item) => ({
+    productId: item.productId,
+    name: item.name,
+    image: item.image,
+    price: item.price,
+    discountPrice: item.discountPrice || 0,
+    variant: item.variant,
+    color: item.color,
+    warrantyMonths: item.warrantyMonths || 24,
+    quantity: item.quantity,
+  }));
 
 // @route POST /api/checkout
 // @desc Tạo phiên checkout mới (tính giá & kiểm tra tồn kho phía server)
@@ -60,7 +56,10 @@ router.post("/", protect, async (req, res) => {
   }
 
   try {
+    await releaseExpiredReservations();
+
     const verifiedItems = [];
+    const requestedQtyByProduct = new Map();
     let computedTotalPrice = 0;
 
     for (const item of checkoutItems) {
@@ -71,7 +70,11 @@ router.post("/", protect, async (req, res) => {
           .json({ message: `Không tìm thấy sản phẩm: ${item.name || item.productId}` });
       }
       const qty = Number(item.quantity) || 1;
-      if (qty <= 0 || product.countInStock < qty) {
+      const productKey = product._id.toString();
+      const totalRequestedForProduct = (requestedQtyByProduct.get(productKey) || 0) + qty;
+      requestedQtyByProduct.set(productKey, totalRequestedForProduct);
+
+      if (qty <= 0 || product.countInStock < totalRequestedForProduct) {
         return res.status(400).json({
           message: `Sản phẩm "${product.name}" không đủ số lượng trong kho`,
         });
@@ -155,65 +158,108 @@ router.put("/:id/pay", protect, async (req, res) => {
 });
 
 // @route POST /api/checkout/:id/finalize
-// @desc Hoàn tất checkout và tạo đơn hàng chính thức
+// @desc Hoàn tất checkout và tạo đơn hàng chính thức (chống race condition)
 // @access Private
 router.post("/:id/finalize", protect, async (req, res) => {
   try {
-    const checkout = await Checkout.findById(req.params.id);
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: "ID phiên thanh toán không hợp lệ" });
+    }
+
+    await releaseExpiredReservations();
+
+    const checkout = await Checkout.findOneAndUpdate(
+      { _id: id, user: req.user._id, isFinalized: false },
+      { $set: { isFinalized: true, finalizedAt: new Date() } },
+      { new: true }
+    );
 
     if (!checkout) {
-      return res.status(404).json({ message: "Không tìm thấy phiên thanh toán" });
-    }
-
-    if (checkout.user.toString() !== req.user._id.toString()) {
-      return res.status(403).json({ message: "Không có quyền hoàn tất đơn hàng này" });
-    }
-
-    if (checkout.isFinalized) {
+      const existing = await Checkout.findById(id);
+      if (!existing) {
+        return res.status(404).json({ message: "Không tìm thấy phiên thanh toán" });
+      }
+      if (existing.user.toString() !== req.user._id.toString()) {
+        return res.status(403).json({ message: "Không có quyền hoàn tất đơn hàng này" });
+      }
       return res.status(400).json({ message: "Phiên thanh toán đã được hoàn tất trước đó" });
     }
 
-    try {
-      await deductStockSafely(checkout.checkoutItems);
-    } catch (stockErr) {
-      return res
-        .status(stockErr.statusCode || 400)
-        .json({ message: stockErr.message });
+    const wasReserved = Boolean(checkout.stockReserved);
+
+    if (!wasReserved) {
+      try {
+        await deductStockAtomic(checkout.checkoutItems);
+      } catch (stockErr) {
+        await Checkout.findByIdAndUpdate(checkout._id, {
+          $set: { isFinalized: false, finalizedAt: null },
+        });
+        return res
+          .status(stockErr.statusCode || 400)
+          .json({ message: stockErr.message });
+      }
     }
 
-    const finalOrder = await Order.create({
-      user: checkout.user,
-      orderItems: checkout.checkoutItems.map((item) => ({
-        productId: item.productId,
-        name: item.name,
-        image: item.image,
-        price: item.price,
-        discountPrice: item.discountPrice || 0,
-        variant: item.variant,
-        color: item.color,
-        warrantyMonths: item.warrantyMonths || 24,
-        quantity: item.quantity,
-      })),
-      shippingAddress: checkout.shippingAddress,
-      needInstallation: Boolean(checkout.needInstallation),
-      paymentMethod: checkout.paymentMethod,
-      totalPrice: checkout.totalPrice,
-      isPaid: checkout.isPaid,
-      paidAt: checkout.paidAt,
-      isDelivered: false,
-      paymentStatus: checkout.paymentStatus,
-      paymentDetails: checkout.paymentDetails || null,
-    });
+    let finalOrder;
+    try {
+      finalOrder = await Order.create({
+        user: checkout.user,
+        orderItems: mapCheckoutItemsToOrderItems(checkout.checkoutItems),
+        shippingAddress: checkout.shippingAddress,
+        needInstallation: Boolean(checkout.needInstallation),
+        paymentMethod: checkout.paymentMethod,
+        totalPrice: checkout.totalPrice,
+        isPaid: checkout.isPaid,
+        paidAt: checkout.paidAt,
+        isDelivered: false,
+        paymentStatus: checkout.paymentStatus,
+        paymentDetails: checkout.paymentDetails || null,
+      });
+    } catch (orderErr) {
+      if (!wasReserved) {
+        await restoreStockAtomic(checkout.checkoutItems);
+      }
+      await Checkout.findByIdAndUpdate(checkout._id, {
+        $set: { isFinalized: false, finalizedAt: null },
+      });
+      throw orderErr;
+    }
 
-    checkout.isFinalized = true;
-    checkout.finalizedAt = Date.now();
-    await checkout.save();
+    if (wasReserved) {
+      await Checkout.findByIdAndUpdate(checkout._id, {
+        $set: { stockReserved: false, reserveExpiresAt: null },
+      });
+    }
 
     await Cart.findOneAndDelete({ user: checkout.user });
 
     res.status(201).json(finalOrder);
   } catch (error) {
     console.error("Finalize checkout error:", error);
+    return res.status(500).json({ message: `Server error: ${error.message}` });
+  }
+});
+
+// @route POST /api/checkout/:id/release
+// @desc Chủ động giải phóng tồn kho đang giữ chỗ khi khách đóng/hủy giao dịch QR
+// @access Private
+router.post("/:id/release", protect, async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ message: "ID phiên thanh toán không hợp lệ" });
+    }
+
+    const released = await releaseCheckoutStock(id, req.user._id);
+    return res.json({
+      released,
+      message: released
+        ? "Đã giải phóng tồn kho giữ chỗ"
+        : "Không có giữ chỗ cần giải phóng",
+    });
+  } catch (error) {
+    console.error("Release checkout stock error:", error);
     return res.status(500).json({ message: `Server error: ${error.message}` });
   }
 });
@@ -233,20 +279,31 @@ const validateZaloPayConfig = () =>
   ZALOPAY_CONFIG.app_id && ZALOPAY_CONFIG.key1 && ZALOPAY_CONFIG.key2;
 
 router.post("/zalopay/create", protect, async (req, res) => {
+  let checkoutIdRef = null;
+  let reservedNewly = false;
+
   try {
     if (!validateZaloPayConfig()) {
       return res.status(500).json({ message: "Thiếu cấu hình ZaloPay" });
     }
 
     const { checkoutId } = req.body;
-    if (!checkoutId) {
-      return res.status(400).json({ message: "Thiếu checkoutId" });
+    if (!checkoutId || !mongoose.Types.ObjectId.isValid(checkoutId)) {
+      return res.status(400).json({ message: "checkoutId không hợp lệ" });
+    }
+    checkoutIdRef = checkoutId;
+
+    let reserveResult;
+    try {
+      reserveResult = await reserveCheckoutStock(checkoutId, req.user._id);
+    } catch (reserveErr) {
+      return res
+        .status(reserveErr.statusCode || 400)
+        .json({ message: reserveErr.message });
     }
 
-    const checkout = await Checkout.findById(checkoutId);
-    if (!checkout || checkout.user.toString() !== req.user._id.toString()) {
-      return res.status(404).json({ message: "Checkout không tồn tại" });
-    }
+    const { checkout, alreadyReserved } = reserveResult;
+    reservedNewly = !alreadyReserved;
 
     const items = checkout.checkoutItems.map((item) => ({
       itemid: item.productId.toString(),
@@ -290,11 +347,21 @@ router.post("/zalopay/create", protect, async (req, res) => {
 
     const result = await response.json();
     if (result.return_code === 1) {
-      res.json({ success: true, order_url: result.order_url });
+      res.json({
+        success: true,
+        order_url: result.order_url,
+        reserveExpiresAt: checkout.reserveExpiresAt,
+      });
     } else {
+      if (reservedNewly) {
+        await releaseCheckoutStock(checkoutId, req.user._id);
+      }
       res.status(400).json({ message: result.return_message || "Lỗi ZaloPay" });
     }
   } catch (err) {
+    if (reservedNewly && checkoutIdRef) {
+      await releaseCheckoutStock(checkoutIdRef, req.user._id).catch(() => {});
+    }
     console.error(err);
     res.status(500).json({ message: "Server error" });
   }
@@ -324,37 +391,56 @@ router.post("/zalopay/callback", async (req, res) => {
     const checkoutId = embedData.checkoutId;
 
     let createdOrderId = null;
+    const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
 
-    if (checkoutId) {
-      const checkout = await Checkout.findById(checkoutId);
+    if (checkoutId && mongoose.Types.ObjectId.isValid(checkoutId)) {
+      const checkout = await Checkout.findOneAndUpdate(
+        { _id: checkoutId, isFinalized: false },
+        { $set: { isFinalized: true, finalizedAt: new Date() } },
+        { new: true }
+      );
 
-      if (checkout && !checkout.isFinalized) {
-        checkout.paymentStatus = "paid";
-        checkout.isPaid = true;
-        checkout.paidAt = Date.now();
-        await checkout.save();
+      if (checkout) {
+        if (!checkout.stockReserved) {
+          try {
+            await deductStockAtomic(checkout.checkoutItems);
+          } catch (stockErr) {
+            checkout.isPaid = true;
+            checkout.paidAt = Date.now();
+            checkout.paymentStatus = "need_refund";
+            checkout.paymentDetails = {
+              ...(checkout.paymentDetails || {}),
+              gateway: "ZaloPay",
+              apptransid: result.app_trans_id,
+              note: "Thanh toán sau khi hết giữ chỗ và sản phẩm đã hết hàng - cần hoàn tiền",
+            };
+            checkout.markModified("paymentDetails");
+            await checkout.save();
 
-        for (const item of checkout.checkoutItems) {
-          const product = await Product.findById(item.productId);
-          if (product && product.countInStock >= item.quantity) {
-            product.countInStock -= item.quantity;
-            await product.save();
+            return res.json({
+              return_code: 1,
+              return_message: "need_refund",
+              redirecturl: `${frontendUrl}/order-confirmation?needRefund=true&method=ZaloPay`,
+            });
           }
         }
 
+        checkout.paymentStatus = "paid";
+        checkout.isPaid = true;
+        checkout.paidAt = Date.now();
+        checkout.stockReserved = false;
+        checkout.reserveExpiresAt = null;
+        checkout.paymentDetails = {
+          ...(checkout.paymentDetails || {}),
+          gateway: "ZaloPay",
+          apptransid: result.app_trans_id,
+        };
+        checkout.markModified("paymentDetails");
+        await checkout.save();
+
         const newOrder = await Order.create({
           user: checkout.user,
-          orderItems: checkout.checkoutItems.map((item) => ({
-            productId: item.productId,
-            name: item.name,
-            image: item.image,
-            price: item.price,
-            discountPrice: item.discountPrice || 0,
-            variant: item.variant,
-            color: item.color,
-            warrantyMonths: item.warrantyMonths || 24,
-            quantity: item.quantity,
-          })),
+          orderItems: mapCheckoutItemsToOrderItems(checkout.checkoutItems),
           shippingAddress: checkout.shippingAddress,
           needInstallation: Boolean(checkout.needInstallation),
           paymentMethod: checkout.paymentMethod,
@@ -362,23 +448,14 @@ router.post("/zalopay/callback", async (req, res) => {
           isPaid: true,
           paidAt: checkout.paidAt,
           paymentStatus: "paid",
-          paymentDetails: {
-            gateway: "ZaloPay",
-            apptransid: result.app_trans_id,
-          },
+          paymentDetails: checkout.paymentDetails,
         });
 
         createdOrderId = newOrder._id;
-
-        checkout.isFinalized = true;
-        checkout.finalizedAt = Date.now();
-        await checkout.save();
-
         await Cart.findOneAndDelete({ user: checkout.user });
       }
     }
 
-    const frontendUrl = process.env.FRONTEND_URL || "http://localhost:5173";
     return res.json({
       return_code: 1,
       return_message: "success",
@@ -416,17 +493,20 @@ router.post("/sepay/create", protect, async (req, res) => {
     }
 
     const { checkoutId } = req.body;
-    if (!checkoutId) {
-      return res.status(400).json({ message: "Thiếu checkoutId" });
+    if (!checkoutId || !mongoose.Types.ObjectId.isValid(checkoutId)) {
+      return res.status(400).json({ message: "checkoutId không hợp lệ" });
     }
 
-    const checkout = await Checkout.findById(checkoutId);
-    if (!checkout || checkout.user.toString() !== req.user._id.toString()) {
-      return res.status(404).json({ message: "Checkout không tồn tại" });
+    let reserveResult;
+    try {
+      reserveResult = await reserveCheckoutStock(checkoutId, req.user._id);
+    } catch (reserveErr) {
+      return res
+        .status(reserveErr.statusCode || 400)
+        .json({ message: reserveErr.message });
     }
-    if (checkout.isFinalized) {
-      return res.status(400).json({ message: "Đơn đã thanh toán" });
-    }
+
+    const { checkout } = reserveResult;
 
     const content = buildTransferContent(checkoutId);
     const amount = Math.round(checkout.totalPrice);
@@ -444,6 +524,7 @@ router.post("/sepay/create", protect, async (req, res) => {
       bankId: SEPAY_CONFIG.bankId,
       accountNo: SEPAY_CONFIG.accountNo,
     };
+    checkout.markModified("paymentDetails");
     await checkout.save();
 
     return res.json({
@@ -455,6 +536,7 @@ router.post("/sepay/create", protect, async (req, res) => {
       accountNo: SEPAY_CONFIG.accountNo,
       accountName: SEPAY_CONFIG.accountName,
       checkoutId: checkoutId.toString(),
+      reserveExpiresAt: checkout.reserveExpiresAt,
     });
   } catch (err) {
     console.error("Sepay create error:", err);
@@ -515,6 +597,34 @@ router.post("/sepay/webhook", async (req, res) => {
       return res.json({ success: true, message: "Amount mismatch" });
     }
 
+    if (!checkout.stockReserved) {
+      try {
+        await deductStockAtomic(checkout.checkoutItems);
+      } catch (stockErr) {
+        checkout.paymentStatus = "need_refund";
+        checkout.isPaid = true;
+        checkout.paidAt = Date.now();
+        checkout.paymentDetails = {
+          ...(checkout.paymentDetails || {}),
+          gateway: "VietQR-Sepay",
+          sepayTxId: id,
+          referenceCode,
+          paidAmount: transferAmount,
+          note: "Thanh toán sau khi hết giữ chỗ và sản phẩm đã hết hàng - cần hoàn tiền",
+        };
+        checkout.markModified("paymentDetails");
+        await checkout.save();
+
+        return res.json({
+          success: true,
+          needRefund: true,
+          message: "Hết hàng sau khi hết giữ chỗ - đã đánh dấu cần hoàn tiền",
+        });
+      }
+    }
+
+    checkout.stockReserved = false;
+    checkout.reserveExpiresAt = null;
     checkout.paymentStatus = "paid";
     checkout.isPaid = true;
     checkout.paidAt = Date.now();
@@ -525,29 +635,12 @@ router.post("/sepay/webhook", async (req, res) => {
       referenceCode,
       paidAmount: transferAmount,
     };
+    checkout.markModified("paymentDetails");
     await checkout.save();
-
-    for (const item of checkout.checkoutItems) {
-      const product = await Product.findById(item.productId);
-      if (product && product.countInStock >= item.quantity) {
-        product.countInStock -= item.quantity;
-        await product.save();
-      }
-    }
 
     const newOrder = await Order.create({
       user: checkout.user,
-      orderItems: checkout.checkoutItems.map((item) => ({
-        productId: item.productId,
-        name: item.name,
-        image: item.image,
-        price: item.price,
-        discountPrice: item.discountPrice || 0,
-        variant: item.variant,
-        color: item.color,
-        warrantyMonths: item.warrantyMonths || 24,
-        quantity: item.quantity,
-      })),
+      orderItems: mapCheckoutItemsToOrderItems(checkout.checkoutItems),
       shippingAddress: checkout.shippingAddress,
       needInstallation: Boolean(checkout.needInstallation),
       paymentMethod: checkout.paymentMethod,
@@ -569,7 +662,14 @@ router.post("/sepay/webhook", async (req, res) => {
 
 router.get("/sepay/status/:checkoutId", protect, async (req, res) => {
   try {
-    const checkout = await Checkout.findById(req.params.checkoutId);
+    const { checkoutId } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(checkoutId)) {
+      return res.status(400).json({ message: "checkoutId không hợp lệ" });
+    }
+
+    await releaseExpiredReservations();
+
+    const checkout = await Checkout.findById(checkoutId);
     if (!checkout || checkout.user.toString() !== req.user._id.toString()) {
       return res.status(404).json({ message: "Checkout không tồn tại" });
     }
@@ -577,6 +677,8 @@ router.get("/sepay/status/:checkoutId", protect, async (req, res) => {
       isPaid: checkout.isPaid,
       isFinalized: checkout.isFinalized,
       paymentStatus: checkout.paymentStatus,
+      stockReserved: checkout.stockReserved,
+      reserveExpiresAt: checkout.reserveExpiresAt,
     });
   } catch (err) {
     console.error("Sepay status error:", err);

@@ -12,6 +12,7 @@ const jwt = require("jsonwebtoken");
 const { Server } = require("socket.io");
 
 const connectDB = require("./config/db");
+const { startReservationSweeper } = require("./utils/stockReservation");
 const userRoutes = require("./routes/userRoutes");
 const productRoutes = require("./routes/productRoutes");
 const cartRoutes = require("./routes/cartRoutes");
@@ -172,6 +173,7 @@ io.on("connection", (socket) => {
 
 const startServer = async () => {
   await connectDB();
+  startReservationSweeper(30000);
   server.listen(PORT, () => {
     console.log(`Server Điện máy HuaQuei đang chạy tại http://localhost:${PORT}`);
   });

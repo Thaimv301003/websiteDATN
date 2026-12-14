@@ -71,11 +71,19 @@ const checkoutSchema = new mongoose.Schema(
     },
     paymentStatus: {
       type: String,
-      enum: ["paid", "unpaid"],
+      enum: ["paid", "unpaid", "need_refund"],
       required: true,
     },
     paymentDetails: {
       type: mongoose.Schema.Types.Mixed,
+    },
+    stockReserved: {
+      type: Boolean,
+      default: false,
+    },
+    reserveExpiresAt: {
+      type: Date,
+      default: null,
     },
     isFinalized: {
       type: Boolean,
@@ -87,5 +95,7 @@ const checkoutSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+checkoutSchema.index({ stockReserved: 1, isFinalized: 1, reserveExpiresAt: 1 });
 
 module.exports = mongoose.model("Checkout", checkoutSchema);
